@@ -14,8 +14,13 @@ class ReplyMessageView extends StatefulWidget {
     required this.messageConfig,
     required this.builder,
     required this.onChange,
+    this.initialReplyMessage = const ReplyMessage(),
     super.key,
   });
+
+  /// The reply shown when this view is created, so a view added while a
+  /// reply is active starts with that reply instead of empty.
+  final ReplyMessage initialReplyMessage;
 
   /// Provides configuration for sending message.
   final SendMessageConfiguration? sendMessageConfig;
@@ -34,8 +39,8 @@ class ReplyMessageView extends StatefulWidget {
 }
 
 class ReplyMessageViewState extends State<ReplyMessageView> {
-  final ValueNotifier<ReplyMessage> replyMessage = ValueNotifier(
-    const ReplyMessage(),
+  late final ValueNotifier<ReplyMessage> replyMessage = ValueNotifier(
+    widget.initialReplyMessage,
   );
 
   ChatUser? currentUser;

@@ -1196,6 +1196,82 @@ ChatView(
 )
 ```
 
+`replyMessageBuilder` is shown above the built-in text field, and also above a
+custom text field set with `sendMessageBuilder` (see
+[Custom Text Field With Reply](#custom-text-field-with-reply)).
+
+The `margin` (bottom `17`) and bottom `padding` (`30`) in the sample above
+leave room for the built-in text field, which is drawn over the bottom of the
+preview. A custom text field is placed below the preview instead, so drop that
+spacing there, or the preview ends with an empty gap.
+
+## Custom Text Field With Reply
+
+With `sendMessageBuilder`, the package draws a reply preview above your text
+field only when `replyMessageBuilder` is set. Without it, no preview is drawn
+and your text field can show the reply itself.
+
+Either way, `sendMessageBuilder` is rebuilt whenever a reply is set or closed,
+and its `replyMessage` argument is the reply to send. You can also read it with
+`ChatView.getReplyMessage(context)`. Send the message first, then close the
+preview with `ChatView.closeReplyMessageView(context)`, which clears the reply.
+
+`ChatView.closeReplyMessageView` and `ChatView.getReplyMessage` need a context
+below `ChatView`. The `context` of the screen that builds `ChatView` is above
+it, so wrap your bar in a `Builder` (or call them from inside your bar's own
+widget).
+
+```dart
+ChatView(
+  // ...
+  sendMessageBuilder: (replyMessage) => Builder(
+    // This context is below ChatView, as closeReplyMessageView needs.
+    builder: (context) => MyChatBar(
+      onSend: (text) {
+        chatController.addMessage(
+          Message(
+            id: DateTime.now().millisecondsSinceEpoch.toString(),
+            message: text,
+            createdAt: DateTime.now(),
+            sentBy: chatController.currentUser.id,
+            replyMessage: replyMessage ?? const ReplyMessage(),
+          ),
+        );
+        ChatView.closeReplyMessageView(context);
+      },
+    ),
+  ),
+  // Optional: shown above MyChatBar. No bottom margin or padding is needed.
+  replyMessageBuilder: (context, state) => Container(
+    color: Colors.white,
+    padding: const EdgeInsets.all(8),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            state.message,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.close, size: 16),
+          onPressed: () => ChatView.closeReplyMessageView(context),
+        ),
+      ],
+    ),
+  ),
+  // ...
+)
+```
+
+**Migrating:** before 4.0.0, `replyMessageBuilder` was ignored with a custom
+text field. If you set both, its preview now appears. If your
+`sendMessageBuilder` already draws its own reply banner, either keep it and
+don't set `replyMessageBuilder`, or move the banner into `replyMessageBuilder`
+and remove it from your text field. With both, two previews show. Also remove
+any bottom margin or padding added to fit the built-in text field.
+
 ## Internationalization
 ChatView supports internationalization (i18n) for various languages. You can set the locale using the `PackageString.setLocale('en')`.
 

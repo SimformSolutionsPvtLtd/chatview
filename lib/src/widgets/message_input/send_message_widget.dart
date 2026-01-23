@@ -113,13 +113,33 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
       alignment: Alignment.bottomCenter,
       child: isCustomTextField
           ? TextFieldSizeObserver(
-              child: Builder(
+              child: Column(
                 // Assign the key only when using a custom text field to measure its height,
-                // to preventing overlap with the message list.
+                // to prevent overlap with the message list.
                 key: chatViewIW?.chatTextFieldViewKey,
-                builder: (context) =>
-                    widget.sendMessageBuilder?.call(_replyMessage) ??
-                    const SizedBox.shrink(),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // The default preview is laid out to sit under
+                  // ChatUITextField, so above a custom text field only a
+                  // custom replyMessageBuilder is shown.
+                  if (widget.replyMessageBuilder != null)
+                    ReplyMessageView(
+                      key: _replyMessageTextFieldViewKey,
+                      sendMessageConfig: widget.sendMessageConfig,
+                      messageConfig: widget.messageConfig,
+                      builder: widget.replyMessageBuilder,
+                      onChange: _onCustomTextFieldReplyChange,
+                      // replyMessageBuilder can be set while a reply is
+                      // active, so start from the current reply.
+                      initialReplyMessage: _replyMessage,
+                    ),
+                  // Keeps a tall custom text field within the chat area.
+                  Flexible(
+                    child:
+                        widget.sendMessageBuilder?.call(_replyMessage) ??
+                        const SizedBox.shrink(),
+                  ),
+                ],
               ),
             )
           : SizedBox(
@@ -184,6 +204,9 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                                   messageConfig: widget.messageConfig,
                                   builder: widget.replyMessageBuilder,
                                   onChange: (value) => _replyMessage = value,
+                                  // sendMessageBuilder can be removed while a reply is
+                                  // active, so start from the current reply.
+                                  initialReplyMessage: _replyMessage,
                                 ),
                                 EditMessageView(
                                   key: _editMessageViewKey,
@@ -246,6 +269,14 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
               ),
             ),
     );
+  }
+
+  /// Rebuilds [SendMessageWidget.sendMessageBuilder] with the new reply, as the
+  /// custom text field reads the reply it sends from its builder argument.
+  void _onCustomTextFieldReplyChange(ReplyMessage value) {
+    // assignReplyMessage sets _replyMessage before this runs, so always rebuild.
+    if (!mounted) return;
+    setState(() => _replyMessage = value);
   }
 
   void _onRecordingComplete(String? path) {
@@ -372,12 +403,16 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
   }
 
   void onCloseTap() {
-    if (_replyMessageTextFieldViewKey.currentState == null) {
+    final replyMessageView = _replyMessageTextFieldViewKey.currentState;
+    // Closing an already empty view notifies nothing, so clear the reply here
+    // too, or it would still be sent with the next message.
+    if (replyMessageView == null ||
+        replyMessageView.replyMessage.value.message.isEmpty) {
       setState(() {
         _replyMessage = const ReplyMessage();
       });
     } else {
-      _replyMessageTextFieldViewKey.currentState?.onClose();
+      replyMessageView.onClose();
     }
     // Also clear edit mode if active.
     _closeEditMode();

@@ -296,6 +296,17 @@ extension StatefulWidgetExtension on State {
 
 /// Extension on State for accessing inherited widget.
 extension BuildContextExtension on BuildContext {
+  /// The size of the screen. Rebuilds only when the size changes.
+  Size get screenSize => MediaQuery.sizeOf(this);
+
+  /// A [sizeFraction] of the screen height, where `1` is the full height.
+  double heightFraction({double sizeFraction = 1}) =>
+      screenSize.height * sizeFraction;
+
+  /// A [sizeFraction] of the screen width, where `1` is the full width.
+  double widthFraction({double sizeFraction = 1}) =>
+      screenSize.width * sizeFraction;
+
   /// This method calculates and updates the height of the chat text field.
   /// It retrieves the height from the current context and updates the
   /// `chatTextFieldHeight` in the `ChatViewInheritedWidget`.

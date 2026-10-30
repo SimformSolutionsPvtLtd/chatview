@@ -251,6 +251,9 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
         valueListenable: isRecording,
         builder: (_, isRecordingValue, child) {
           return Row(
+            crossAxisAlignment:
+                textFieldConfig?.trailingActionsAlignment.crossAxisAlignment ??
+                    CrossAxisAlignment.center,
             children: [
               if (isRecordingValue && controller != null && !kIsWeb)
                 Expanded(
@@ -280,6 +283,9 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
               else
                 Expanded(
                   child: Row(
+                    crossAxisAlignment: textFieldConfig
+                            ?.leadingActionsAlignment.crossAxisAlignment ??
+                        CrossAxisAlignment.center,
                     children: [
                       ValueListenableBuilder(
                         valueListenable: _isTextNotEmptyNotifier,
@@ -585,4 +591,12 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
     }
     _isTextNotEmptyNotifier.value = inputText.trim().isNotEmpty;
   }
+}
+
+extension on TextFieldActionsAlignment {
+  CrossAxisAlignment get crossAxisAlignment => switch (this) {
+        TextFieldActionsAlignment.top => CrossAxisAlignment.start,
+        TextFieldActionsAlignment.center => CrossAxisAlignment.center,
+        TextFieldActionsAlignment.bottom => CrossAxisAlignment.end,
+      };
 }

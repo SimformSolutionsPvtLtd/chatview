@@ -113,9 +113,14 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
   late Debouncer debouncer;
 
+  /// The text at the last controller notification, to tell an edit from a
+  /// cursor or selection move.
+  late String _lastText;
+
   @override
   void initState() {
     attachListeners();
+    _lastText = widget.textEditingController.text;
     // Used to notify instead of onChanged of text field because
     // onChanged is not called when text is set programmatically.
     widget.textEditingController.addListener(_listenTextEditingController);
@@ -137,6 +142,26 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
   }
 
   @override
+  void didUpdateWidget(covariant ChatUITextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Follow a swapped controller, otherwise the listener stays on the old one.
+    if (oldWidget.textEditingController != widget.textEditingController) {
+      oldWidget.textEditingController
+          .removeListener(_listenTextEditingController);
+      widget.textEditingController.addListener(_listenTextEditingController);
+      _lastText = widget.textEditingController.text;
+    }
+    final oldThreshold =
+        oldWidget.sendMessageConfig.textFieldConfig?.compositionThresholdTime;
+    final newThreshold =
+        sendMessageConfig.textFieldConfig?.compositionThresholdTime;
+    if (oldThreshold != newThreshold) {
+      debouncer.dispose();
+      debouncer = Debouncer(newThreshold ?? const Duration(seconds: 1));
+    }
+  }
+
+  @override
   void dispose() {
     debouncer.dispose();
     composingStatus.dispose();
@@ -146,6 +171,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
       HardwareKeyboard.instance.removeHandler(handler);
     }
     widget.textEditingController.removeListener(_listenTextEditingController);
+    controller?.dispose();
     playerController.dispose();
     super.dispose();
   }
@@ -528,20 +554,28 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
   }
 
   void _listenTextEditingController() {
-    widget.textEditingController.addListener(() {
-      _onChanged(widget.textEditingController.text);
-    });
+    final text = widget.textEditingController.text;
+    // The controller also notifies when only the cursor or selection moves,
+    // which is not typing.
+    if (text == _lastText) return;
+    _lastText = text;
+    _onChanged(text);
   }
 
+  /// Sets `typing` on every edit and reverts to `typed` after the debounce;
+  /// an empty field (cleared or sent) is `typed` immediately.
+  ///
+  /// `onInterrupt` was removed: it missed edits spaced beyond the threshold.
   void _onChanged(String inputText) {
-    debouncer.run(
-      onComplete: () {
-        composingStatus.value = TypeWriterStatus.typed;
-      },
-      onInterrupt: () {
-        composingStatus.value = TypeWriterStatus.typing;
-      },
-    );
+    if (inputText.isEmpty) {
+      debouncer.cancel();
+      composingStatus.value = TypeWriterStatus.typed;
+    } else {
+      composingStatus.value = TypeWriterStatus.typing;
+      debouncer.run(
+        onComplete: () => composingStatus.value = TypeWriterStatus.typed,
+      );
+    }
     _isTextNotEmptyNotifier.value = inputText.trim().isNotEmpty;
   }
 }

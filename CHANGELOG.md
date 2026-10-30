@@ -7,6 +7,9 @@
 * **Fix**: [463](https://github.com/SimformSolutionsPvtLtd/chatview/pull/463) Implement "Seen" receipt reveal animation with fade, slide, and expand effects
 * **Fix**: [472](https://github.com/SimformSolutionsPvtLtd/chatview/pull/472) Stop the reply-tap scroll and highlight from running after the chat screen is closed
 * **Perf**: [467](https://github.com/SimformSolutionsPvtLtd/chatview/pull/467) :zap: Swipe-to-see-time now follows the finger and the message time fades in with the swipe. The reveal distance is now a fixed 120 px (was 0.2 × bubble width), and `messageTimeAnimationCurve` now applies only to the snap-back. Only the bubbles rebuild on swipe frames, not the whole message list.
+* **Fix**: [468](https://github.com/SimformSolutionsPvtLtd/chatview/pull/468) :bug: Fix use-after-dispose errors and listener leaks: the reply jump is async-safe, the text field registers its listener once, follows a swapped controller and no longer reports typing when only the cursor moves, the scroll-to-bottom button and voice messages clean up on dispose, and typing no longer scrolls the list to the bottom on every rebuild.
+* **Feat**: [468](https://github.com/SimformSolutionsPvtLtd/chatview/pull/468) :sparkles: Add `onReplyTargetNotFound` to `RepliedMessageConfiguration`, called with the message id when a tapped reply's original message cannot be found after `loadOldReplyMessage` completes. Without it, a reply target that cannot be found is now only logged in debug builds instead of thrown.
+* **Perf**: [468](https://github.com/SimformSolutionsPvtLtd/chatview/pull/468) :zap: Read the screen size with `MediaQuery.sizeOf` (via `context.screenSize`) so widgets rebuild only when the size changes, not on every `MediaQuery` change.
 
 ## 3.1.0
 

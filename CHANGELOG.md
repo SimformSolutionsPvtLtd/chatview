@@ -12,6 +12,7 @@
 * **Perf**: [468](https://github.com/SimformSolutionsPvtLtd/chatview/pull/468) :zap: Read the screen size with `MediaQuery.sizeOf` (via `context.screenSize`) so widgets rebuild only when the size changes, not on every `MediaQuery` change.
 * **Fix**: [469](https://github.com/SimformSolutionsPvtLtd/chatview/pull/469) :bug: The reaction pop-up and the list padding now survive host rebuilds, and the padding follows the text field while typing. The config inherited widgets only notify dependents when a config instance changes, and `ChatView` still notifies them when its controller is swapped.
 * **Fix**: [469](https://github.com/SimformSolutionsPvtLtd/chatview/pull/469) :bug: The text field's default text colour is now chosen from its background, so typed text is no longer white on a white field.
+* **Feat**: [473](https://github.com/SimformSolutionsPvtLtd/chatview/pull/473) :sparkles: Add `leadingActionsAlignment` and `trailingActionsAlignment` to `TextFieldConfiguration` to choose where text field actions sit when the field grows to several lines.
 
 ## 3.1.0
 

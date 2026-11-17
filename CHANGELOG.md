@@ -10,6 +10,8 @@
 * **Fix**: [468](https://github.com/SimformSolutionsPvtLtd/chatview/pull/468) :bug: Fix use-after-dispose errors and listener leaks: the reply jump is async-safe, the text field registers its listener once, follows a swapped controller and no longer reports typing when only the cursor moves, the scroll-to-bottom button and voice messages clean up on dispose, and typing no longer scrolls the list to the bottom on every rebuild.
 * **Feat**: [468](https://github.com/SimformSolutionsPvtLtd/chatview/pull/468) :sparkles: Add `onReplyTargetNotFound` to `RepliedMessageConfiguration`, called with the message id when a tapped reply's original message cannot be found after `loadOldReplyMessage` completes. Without it, a reply target that cannot be found is now only logged in debug builds instead of thrown.
 * **Perf**: [468](https://github.com/SimformSolutionsPvtLtd/chatview/pull/468) :zap: Read the screen size with `MediaQuery.sizeOf` (via `context.screenSize`) so widgets rebuild only when the size changes, not on every `MediaQuery` change.
+* **Fix**: [469](https://github.com/SimformSolutionsPvtLtd/chatview/pull/469) :bug: The reaction pop-up and the list padding now survive host rebuilds, and the padding follows the text field while typing. The config inherited widgets only notify dependents when a config instance changes, and `ChatView` still notifies them when its controller is swapped.
+* **Fix**: [469](https://github.com/SimformSolutionsPvtLtd/chatview/pull/469) :bug: The text field's default text colour is now chosen from its background, so typed text is no longer white on a white field.
 
 ## 3.1.0
 

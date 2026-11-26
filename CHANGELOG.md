@@ -5,6 +5,7 @@
 * **Fix**: [458](https://github.com/SimformSolutionsPvtLtd/chatview/pull/458) Enhance text field action animations for improved UX
 * **Refactor**: [455](https://github.com/SimformSolutionsPvtLtd/chatview/pull/455) Rework sending receipt animation with different transition
 * **Fix**: [463](https://github.com/SimformSolutionsPvtLtd/chatview/pull/463) Implement "Seen" receipt reveal animation with fade, slide, and expand effects
+* **Fix**: [472](https://github.com/SimformSolutionsPvtLtd/chatview/pull/472) Stop the reply-tap scroll and highlight from running after the chat screen is closed
 
 ## 3.1.0
 

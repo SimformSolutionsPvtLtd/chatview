@@ -2,6 +2,7 @@ include: package:flutter_lints/flutter.yaml
 
 linter:
   rules:
+    prefer_relative_imports: true
     public_member_api_docs: false
     avoid_print: true
     avoid_empty_else: true

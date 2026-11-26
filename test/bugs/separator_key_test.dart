@@ -1,10 +1,26 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/widgets/message_list/chat_group_header.dart';
+import 'package:chatview/src/widgets/message_list/message_timeline_adapter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A new message on the same day must not remount that day's separator.
 void main() {
+  // Run with `TZ=Asia/Kolkata` too: in UTC the local and UTC days match.
+  test('keys follow the local day, so UTC times on two local days differ', () {
+    final n = DateTime.now();
+    final lateYesterday = DateTime(n.year, n.month, n.day - 1, 23).toUtc();
+    final earlyToday = DateTime(n.year, n.month, n.day, 1).toUtc();
+    expect(
+      MessageTimelineAdapter.separatorKey(lateYesterday),
+      DateTime(n.year, n.month, n.day - 1),
+    );
+    expect(
+      MessageTimelineAdapter.separatorKey(earlyToday),
+      DateTime(n.year, n.month, n.day),
+    );
+  });
+
   for (final order in GroupedListOrder.values) {
     testWidgets('order: ${order.name}', (tester) async {
       tester.view

@@ -61,6 +61,9 @@ class ProfileCircleConfiguration {
   final ImageType imageType;
 
   /// Field to set default avatar image if profile image link not provided
+  ///
+  /// An http(s) URL loads from the network, a `data:image/...;base64,` URI
+  /// from memory, anything else as an asset path.
   final String defaultAvatarImage;
 
   /// Error builder to build error widget for asset image

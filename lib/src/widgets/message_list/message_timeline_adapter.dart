@@ -153,8 +153,13 @@ class MessageTimelineAdapter {
   ///
   /// Example: separators dated 09:15 and 09:40 today both have the key
   /// `DateTime(y, m, d)`.
-  static DateTime separatorKey(DateTime date) =>
-      DateTime(date.year, date.month, date.day);
+  ///
+  /// The day is the local one, like the grouping in [DateTime.isSameCalendarDay],
+  /// so two local days never share a key when timestamps are UTC.
+  static DateTime separatorKey(DateTime date) {
+    final local = date.toLocal();
+    return DateTime(local.year, local.month, local.day);
+  }
 
   /// return DateTime by checking lastMatchedDate and message created DateTime
   DateTime _groupBy(DateTime messageCreatedAt, DateTime lastMatchedDate) {

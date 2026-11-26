@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 import 'dart:async';
-import 'dart:io' show File, Platform;
+import 'dart:io' show File;
 
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:chatview_utils/chatview_utils.dart';
@@ -98,6 +98,9 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
   TextFieldConfiguration? get textFieldConfig =>
       sendMessageConfig.textFieldConfig;
 
+  /// Enabled unless explicitly disabled, including when no config is given.
+  bool get _isEnabled => textFieldConfig?.enabled ?? true;
+
   Color get _backgroundColor =>
       sendMessageConfig.textFieldBackgroundColor ?? Colors.white;
 
@@ -139,7 +142,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
     );
     super.initState();
 
-    if (!kIsWeb && (Platform.isIOS || Platform.isAndroid)) {
+    if (defaultTargetPlatform.isNativeMobile) {
       controller = RecorderController();
     }
     if (kIsWeb) {
@@ -445,7 +448,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
       return IconButton(
         color: sendMessageConfig.defaultSendButtonColor ?? Colors.green,
         style: sendMessageConfig.sendButtonStyle,
-        onPressed: (textFieldConfig?.enabled ?? true) ? _onPressed : null,
+        onPressed: _isEnabled ? _onPressed : null,
         icon: sendMessageConfig.sendButtonIcon ?? const Icon(Icons.send),
       );
     } else {
@@ -463,7 +466,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                           Icons.camera_alt_outlined,
                           color: imagePickerIconsConfig?.cameraIconColor,
                         ),
-                    onPressed: !(textFieldConfig?.enabled ?? false)
+                    onPressed: !_isEnabled
                         ? null
                         : (path, _) => widget.onImageSelected(
                               path ?? '',
@@ -476,7 +479,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                           Icons.image,
                           color: imagePickerIconsConfig?.galleryIconColor,
                         ),
-                    onPressed: !(textFieldConfig?.enabled ?? false)
+                    onPressed: !_isEnabled
                         ? null
                         : (path, _) => widget.onImageSelected(
                               path ?? '',
@@ -487,11 +490,9 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
           // Always add the voice button at the end if allowed
           if ((sendMessageConfig.allowRecordingVoice) &&
-              !kIsWeb &&
-              (Platform.isIOS || Platform.isAndroid))
+              defaultTargetPlatform.isNativeMobile)
             IconButton(
-              onPressed:
-                  (textFieldConfig?.enabled ?? true) ? _recordOrStop : null,
+              onPressed: _isEnabled ? _recordOrStop : null,
               icon: (isRecordingValue
                       ? voiceRecordingConfig.stopIcon
                       : voiceRecordingConfig.micIcon) ??
@@ -524,8 +525,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
   Future<void> _cancelRecording() async {
     assert(
-      defaultTargetPlatform == TargetPlatform.iOS ||
-          defaultTargetPlatform == TargetPlatform.android,
+      defaultTargetPlatform.isAndroidOrIOS,
       'Voice messages are only supported with android and ios platform',
     );
     if (!isRecording.value) return;
@@ -545,8 +545,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
   Future<void> _recordOrStop() async {
     assert(
-      defaultTargetPlatform == TargetPlatform.iOS ||
-          defaultTargetPlatform == TargetPlatform.android,
+      defaultTargetPlatform.isAndroidOrIOS,
       'Voice messages are only supported with android and ios platform',
     );
     if (!isRecording.value) {

@@ -37,7 +37,9 @@ class _CustomChatBarState extends State<CustomChatBar> {
   @override
   void initState() {
     super.initState();
-    if (!kIsWeb && (Platform.isIOS || Platform.isAndroid)) {
+    if (!kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.android)) {
       controller = RecorderController();
     }
     _textController.addListener(_onTextChanged);

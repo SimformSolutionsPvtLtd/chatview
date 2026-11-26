@@ -40,7 +40,6 @@ class ChatBubbleWidget extends StatefulWidget {
     required this.slideAnimation,
     required this.onSwipe,
     this.onReplyTap,
-    this.shouldHighlight = false,
     this.isFirstInGroup = true,
     this.isLastInGroup = true,
   }) : super(key: key);
@@ -59,9 +58,6 @@ class ChatBubbleWidget extends StatefulWidget {
 
   /// Provides callback when user tap on replied message upon chat bubble.
   final ValueSetter<String>? onReplyTap;
-
-  /// Flag for when user tap on replied message and highlight actual message.
-  final bool shouldHighlight;
 
   /// True when this is the oldest message in a consecutive same-sender group.
   /// Controls sender name visibility.
@@ -163,7 +159,6 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
         onLongPress: widget.onLongPress,
         onMaxDuration: _onMaxDuration,
         onReplyTap: widget.onReplyTap,
-        shouldHighlight: widget.shouldHighlight,
         isFirstInGroup: widget.isFirstInGroup,
         isLastInGroup: widget.isLastInGroup,
         messageStatusIndicator: MessageStatusIndicator(

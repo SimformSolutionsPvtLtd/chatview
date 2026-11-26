@@ -25,6 +25,7 @@
 * **Perf**: [476](https://github.com/SimformSolutionsPvtLtd/chatview/pull/476) :zap: The message view and chat bubble are split into smaller widgets. The long-press scale animation reuses its child instead of rebuilding the bubble on every frame, text and link messages cache their parsed URLs and link spans, and the seen label's transition builder is created once.
 * **Fix**: [477](https://github.com/SimformSolutionsPvtLtd/chatview/pull/477) :bug: Fix the message list: scroll notifications bubble up to the host, the pagination loader no longer needs a `Scaffold`, the footer stays mounted when the newest message is deleted, an Android back swipe no longer reveals the message time, and an error thrown by `messageSorter` is reported instead of leaving the loader up.
 * **Perf**: [477](https://github.com/SimformSolutionsPvtLtd/chatview/pull/477) :zap: The message list sorts messages and finds date separators once per stream event, keys items by message id, shows messages on the first frame, and opening the reaction pop-up or typing no longer rebuilds the list. Swipe-to-see-time moves into its own `SwipeToSeeTime` widget. Messages with equal timestamps keep their order, a new `messageSorter` passed on a host rebuild no longer remounts the list, and a bubble updates when its sender is replaced with `updateOtherUser`.
+* **Perf**: [478](https://github.com/SimformSolutionsPvtLtd/chatview/pull/478) :zap: Highlighting a replied message now rebuilds only the message gaining the highlight and the one losing it, instead of every visible bubble.
 
 ## 3.1.0
 

@@ -76,9 +76,11 @@ class LinkPreview extends StatelessWidget {
                   height: context.heightFraction(sizeFraction: 0.25),
                   width: double.infinity,
                   child: Center(
-                    child: CircularProgressIndicator(
-                      strokeWidth: 1,
-                      color: linkPreviewConfig?.loadingColor,
+                    child: RepaintBoundary(
+                      child: CircularProgressIndicator(
+                        strokeWidth: 1,
+                        color: linkPreviewConfig?.loadingColor,
+                      ),
                     ),
                   ),
                 ),

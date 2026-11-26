@@ -15,6 +15,11 @@
 * **Feat**: [473](https://github.com/SimformSolutionsPvtLtd/chatview/pull/473) :sparkles: Add `leadingActionsAlignment` and `trailingActionsAlignment` to `TextFieldConfiguration` to choose where text field actions sit when the field grows to several lines.
 * **Perf**: [474](https://github.com/SimformSolutionsPvtLtd/chatview/pull/474) :zap: Emoji detection now checks a constant set instead of decoding a JSON dataset, and stops at the first non-emoji character. A message's URLs are found once, and the last message time reuses cached date formats.
 * **Fix**: [474](https://github.com/SimformSolutionsPvtLtd/chatview/pull/474) :bug: A message that is only an emoji with a variation selector (such as `❤️`), a flag or a keycap is now shown as a bare emoji outside the bubble, like other emojis. Empty text is no longer treated as an emoji. Only emojis in the bundled set count, so skin-tone variants and newer emojis still show inside the bubble.
+* **Perf**: [475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475) :zap: The reaction pop-up, reaction chips, swipe-to-reply and the reply preview rebuild far less per frame. The pop-up background is built once, the reply bar is drawn with a border, and received reaction chips skip size measuring.
+* **Fix**: [475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475) :bug: The reply title no longer reads "Replied by null" for an unknown user, and the reply preview above the text field shows the name of the user you are replying to instead of the previous one.
+* **Fix**: [475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475) :bug: The reaction chip is re-measured on rotation.
+* **Fix**: [475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475) :bug: Both reaction pop-up styles (glass and plain) follow `ReactionPopupConfiguration.maxWidth`, and the glass border now follows the glass box exactly. The reactions bottom sheet has a lighter shadow, and the reply preview image is cached on disk.
+* **Feat**: [475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475) :sparkles: Add `moreReactions` to `ChatViewLocale`, the accessibility label of the reaction pop-up's "+" button.
 
 ## 3.1.0
 

@@ -104,6 +104,9 @@ class ChatBackgroundConfiguration {
   final Curve messageTimeAnimationCurve;
 
   /// Provides callback to sort message
+  ///
+  /// A new sorter passed at runtime applies from the next change to the
+  /// messages (a send, an update, a reaction), not to the list already shown.
   final MessageSorter? messageSorter;
 }
 

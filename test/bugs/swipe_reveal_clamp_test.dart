@@ -42,6 +42,8 @@ void main() {
         ),
       ),
     );
+    // The chat scrolls to the last message on a 300ms timer at startup.
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
   }
 

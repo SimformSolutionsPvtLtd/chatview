@@ -42,7 +42,6 @@ class MessageView extends StatefulWidget {
     this.longPressAnimationDuration,
     this.onDoubleTap,
     this.highlightColor = Colors.grey,
-    this.shouldHighlight = false,
     this.highlightScale = 1.2,
     this.messageConfig,
     this.onMaxDuration,
@@ -81,9 +80,6 @@ class MessageView extends StatefulWidget {
 
   /// Allow users to pass colour of chat bubble when user taps on replied message.
   final Color highlightColor;
-
-  /// Allow users to turn on/off highlighting chat bubble when user tap on replied message.
-  final bool shouldHighlight;
 
   /// Provides scale of highlighted image when user taps on replied image.
   final double highlightScale;
@@ -143,7 +139,6 @@ class _MessageViewState extends State<MessageView> {
           inComingChatBubbleConfig: widget.inComingChatBubbleConfig,
           outgoingChatBubbleConfig: widget.outgoingChatBubbleConfig,
           highlightColor: widget.highlightColor,
-          shouldHighlight: widget.shouldHighlight,
           highlightScale: widget.highlightScale,
           isFirstInGroup: widget.isFirstInGroup,
           isLastInGroup: widget.isLastInGroup,

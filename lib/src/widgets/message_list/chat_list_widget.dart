@@ -178,12 +178,12 @@ class _ChatListWidgetState extends State<ChatListWidget> {
                     message,
                   );
                 },
-                onUnsendTap: () {
-                  _onChatListTap();
-                  replyPopup?.onUnsendTap?.call(
-                    message,
-                  );
-                },
+                onUnsendTap: replyPopup?.onUnsendTap == null
+                    ? null
+                    : () {
+                        _onChatListTap();
+                        replyPopup?.onUnsendTap?.call(message);
+                      },
                 onReplyTap: () {
                   widget.assignReplyMessage(message);
                   if (featureActiveConfig?.enableReactionPopup ?? false) {
@@ -195,7 +195,8 @@ class _ChatListWidgetState extends State<ChatListWidget> {
                 onEditTap: (!sentByCurrentUser ||
                         !message.messageType.isText ||
                         !(featureActiveConfig?.enableMessageEditing ?? true) ||
-                        widget.assignEditMessage == null)
+                        (widget.assignEditMessage == null &&
+                            replyPopup?.onEditTap == null))
                     ? null
                     : () => _handleEditTap(message, replyPopup),
                 sentByCurrentUser: sentByCurrentUser,

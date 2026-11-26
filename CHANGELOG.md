@@ -20,6 +20,9 @@
 * **Fix**: [475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475) :bug: The reaction chip is re-measured on rotation.
 * **Fix**: [475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475) :bug: Both reaction pop-up styles (glass and plain) follow `ReactionPopupConfiguration.maxWidth`, and the glass border now follows the glass box exactly. The reactions bottom sheet has a lighter shadow, and the reply preview image is cached on disk.
 * **Feat**: [475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475) :sparkles: Add `moreReactions` to `ChatViewLocale`, the accessibility label of the reaction pop-up's "+" button.
+* **Fix**: [476](https://github.com/SimformSolutionsPvtLtd/chatview/pull/476) :bug: An image message without `onTap` now lets the tap reach the message list like a text message, and the reaction chip on a custom message hangs below it without being clipped.
+* **Fix**: [476](https://github.com/SimformSolutionsPvtLtd/chatview/pull/476) :bug: Link text now follows the system font size and can be selected when text selection is enabled, like other text. A custom message whose text is only emoji now uses `customMessageBuilder` instead of being shown as a bare emoji. A double-tap recognizer is only added when `onDoubleTap` is set, so taps are no longer delayed by about 300 ms.
+* **Perf**: [476](https://github.com/SimformSolutionsPvtLtd/chatview/pull/476) :zap: The message view and chat bubble are split into smaller widgets. The long-press scale animation reuses its child instead of rebuilding the bubble on every frame, text and link messages cache their parsed URLs and link spans, and the seen label's transition builder is created once.
 
 ## 3.1.0
 

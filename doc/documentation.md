@@ -552,6 +552,8 @@ final chatController = ChatController(
 );
 ```
 
+Give every `Message` a unique `id`: the message list uses it to find each bubble again when messages are added, sorted or updated.
+
 ## Step 2: Add the ChatView Widget
 
 ```dart

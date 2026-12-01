@@ -6,6 +6,7 @@
 * **Refactor**: [455](https://github.com/SimformSolutionsPvtLtd/chatview/pull/455) Rework sending receipt animation with different transition
 * **Fix**: [463](https://github.com/SimformSolutionsPvtLtd/chatview/pull/463) Implement "Seen" receipt reveal animation with fade, slide, and expand effects
 * **Fix**: [472](https://github.com/SimformSolutionsPvtLtd/chatview/pull/472) Stop the reply-tap scroll and highlight from running after the chat screen is closed
+* **Perf**: [467](https://github.com/SimformSolutionsPvtLtd/chatview/pull/467) :zap: Swipe-to-see-time now follows the finger and the message time fades in with the swipe. The reveal distance is now a fixed 120 px (was 0.2 × bubble width), and `messageTimeAnimationCurve` now applies only to the snap-back. Only the bubbles rebuild on swipe frames, not the whole message list.
 
 ## 3.1.0
 

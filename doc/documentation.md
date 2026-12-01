@@ -1202,6 +1202,7 @@ PackageStrings.addLocaleObject(
     sent: 'Enviado',
     read: 'Leído',
     notDelivered: 'No entregado',
+    moreReactions: 'Más reacciones',
   ),
 );
 

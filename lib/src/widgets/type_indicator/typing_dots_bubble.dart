@@ -11,6 +11,7 @@ class TypingDotsBubble extends StatelessWidget {
     required this.jumpAnimations,
     required this.dotIntervals,
     required this.repeatAnimationController,
+    required this.dotsListenable,
     this.chatBubbleConfig,
     super.key,
   });
@@ -19,6 +20,7 @@ class TypingDotsBubble extends StatelessWidget {
   final List<Interval> dotIntervals;
   final List<Animation<double>> jumpAnimations;
   final AnimationController repeatAnimationController;
+  final Listenable dotsListenable;
   final TypeIndicatorConfiguration typeIndicatorConfig;
 
   @override
@@ -46,18 +48,21 @@ class TypingDotsBubble extends StatelessWidget {
               jumpAnimation: jumpAnimations[2],
               typeIndicatorConfig: typeIndicatorConfig,
               repeatAnimationController: repeatAnimationController,
+              listenable: dotsListenable,
             ),
             AnimatedDotBuilder(
               dotInterval: dotIntervals[1],
               jumpAnimation: jumpAnimations[1],
               typeIndicatorConfig: typeIndicatorConfig,
               repeatAnimationController: repeatAnimationController,
+              listenable: dotsListenable,
             ),
             AnimatedDotBuilder(
               dotInterval: dotIntervals[2],
               jumpAnimation: jumpAnimations[0],
               typeIndicatorConfig: typeIndicatorConfig,
               repeatAnimationController: repeatAnimationController,
+              listenable: dotsListenable,
             ),
           ],
         ),

@@ -1,5 +1,5 @@
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../values/typedefs.dart';
 

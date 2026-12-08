@@ -21,7 +21,7 @@
  */
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../models/config_models/chat_view/feature_active_config.dart';
 import '../models/config_models/chat_view/profile_circle_configuration.dart';

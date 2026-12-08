@@ -1,5 +1,5 @@
 import 'package:chatview_utils/chatview_utils.dart' show Constants;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../models/config_models/chat_view/profile_circle_configuration.dart';
 import '../common/profile_circle.dart';

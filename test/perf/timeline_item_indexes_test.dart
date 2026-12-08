@@ -1,6 +1,6 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/widgets/message_list/message_timeline_adapter.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// `itemIndexes` must give the list index of every message and date separator,

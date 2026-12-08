@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../values/typedefs.dart';
 import 'last_message_status_config.dart';

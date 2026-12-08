@@ -37,6 +37,7 @@
 * **Breaking**: [487](https://github.com/SimformSolutionsPvtLtd/chatview/pull/487) :arrow_up: The minimum Dart SDK is now 3.13 and the minimum Flutter is 3.47 (was Dart 3.4). Apps on an older Flutter must upgrade before updating chatview.
 * **Chore**: [488](https://github.com/SimformSolutionsPvtLtd/chatview/pull/488) :arrow_up: Update `audio_waveforms` to 3.0.1. Voice recording and playback need iOS 13 or newer and macOS 10.15 or newer. Android voice message waveforms are drawn about 1.4× taller, so lower `scaleFactor` in `PlayerWaveStyle` if you raised it to compensate.
 * **Chore**: [489](https://github.com/SimformSolutionsPvtLtd/chatview/pull/489) :arrow_up: Update `cached_network_image` to 4.x, `emoji_picker_flutter` to 4.5.4, `image_picker` to 1.2.4, `intl` to 0.20.3 and `url_launcher` to 6.3.3.
+* **Chore**: [490](https://github.com/SimformSolutionsPvtLtd/chatview/pull/490) :recycle: Use the `material_ui` and `cupertino_ui` packages instead of the `flutter/material.dart` and `flutter/cupertino.dart` imports deprecated in Flutter 3.47.
 
 ## 3.1.0
 

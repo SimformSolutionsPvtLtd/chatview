@@ -22,7 +22,7 @@
 
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
 import '../../utils/package_strings.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PaginationLoader extends StatelessWidget {
   const PaginationLoader({required this.listenable, this.loader, super.key});

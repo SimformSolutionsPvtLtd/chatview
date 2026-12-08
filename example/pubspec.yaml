@@ -12,8 +12,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.5
-  flutter_svg: 2.1.0 # downgrade due to our minimal sdk constraint
+  cupertino_icons: ^2.0.0
+  flutter_svg: ^2.5.1
   audio_waveforms: ^3.0.1
   chatview:
     path: ../
@@ -22,7 +22,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.1
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

@@ -155,7 +155,7 @@ class Data {
     ChatUser(id: '5', name: 'Rich', profilePhoto: Data.profileImage),
   ];
 
-  static getMessageList({bool isExampleOne = true}) => [
+  static List<Message> getMessageList({bool isExampleOne = true}) => [
     Message(
       id: '1',
       message: "How's it going?",

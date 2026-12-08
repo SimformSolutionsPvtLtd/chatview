@@ -27,10 +27,7 @@ import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_view/message_input/reply_suggestions_config.dart';
 
 class SuggestionItem extends StatelessWidget {
-  const SuggestionItem({
-    required this.suggestionItemData,
-    super.key,
-  });
+  const SuggestionItem({required this.suggestionItemData, super.key});
 
   final SuggestionItemData suggestionItemData;
 
@@ -48,21 +45,22 @@ class SuggestionItem extends StatelessWidget {
         }
       },
       child: Container(
-        padding: suggestionItemData.config?.padding ??
+        padding:
+            suggestionItemData.config?.padding ??
             suggestionsListConfig?.padding ??
             const EdgeInsets.all(6),
-        decoration: suggestionItemData.config?.decoration ??
+        decoration:
+            suggestionItemData.config?.decoration ??
             suggestionsListConfig?.decoration ??
             BoxDecoration(
               color: Colors.white,
               borderRadius: const BorderRadius.all(Radius.circular(8)),
-              border: Border.all(
-                color: theme.primaryColor,
-              ),
+              border: Border.all(color: theme.primaryColor),
             ),
         child: Text(
           suggestionItemData.text,
-          style: suggestionItemData.config?.textStyle ??
+          style:
+              suggestionItemData.config?.textStyle ??
               suggestionsListConfig?.textStyle,
         ),
       ),

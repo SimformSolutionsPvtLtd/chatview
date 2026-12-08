@@ -64,10 +64,10 @@ class ChatView extends StatefulWidget {
     this.replyMessageBuilder,
     this.replySuggestionsConfig,
     this.scrollToBottomButtonConfig,
-  })  : chatBackgroundConfig =
-            chatBackgroundConfig ?? const ChatBackgroundConfiguration(),
-        chatViewStateConfig =
-            chatViewStateConfig ?? const ChatViewStateConfiguration();
+  }) : chatBackgroundConfig =
+           chatBackgroundConfig ?? const ChatBackgroundConfiguration(),
+       chatViewStateConfig =
+           chatViewStateConfig ?? const ChatViewStateConfiguration();
 
   /// Provides configuration related to user profile circle avatar.
   final ProfileCircleConfiguration? profileCircleConfig;
@@ -261,15 +261,16 @@ class _ChatViewState extends State<ChatView> {
                     image: imageUrl == null
                         ? null
                         : DecorationImage(
-                            fit: chatBackgroundConfig.backgroundImageFit ??
+                            fit:
+                                chatBackgroundConfig.backgroundImageFit ??
                                 BoxFit.fill,
                             repeat:
                                 chatBackgroundConfig.backgroundImageRepeat ??
-                                    ImageRepeat.noRepeat,
+                                ImageRepeat.noRepeat,
                             image: imageUrl.isUrl
                                 ? NetworkImage(imageUrl)
                                 : imageUrl.toMemoryImage() ??
-                                    AssetImage(imageUrl),
+                                      AssetImage(imageUrl),
                           ),
                   ),
                   padding: chatBackgroundConfig.padding,
@@ -324,11 +325,11 @@ class _ChatViewState extends State<ChatView> {
                                   // ReplyPopupConfiguration.onEditTap instead.
                                   assignEditMessage:
                                       widget.sendMessageBuilder == null &&
-                                              widget.onEditTap != null
-                                          ? (message) => _sendMessageKey
-                                              .currentState
-                                              ?.assignEditMessage(message)
-                                          : null,
+                                          widget.onEditTap != null
+                                      ? (message) => _sendMessageKey
+                                            .currentState
+                                            ?.assignEditMessage(message)
+                                      : null,
                                 ),
                               ),
                             if (featureActiveConfig.enableTextField)
@@ -338,17 +339,18 @@ class _ChatViewState extends State<ChatView> {
                                 sendMessageConfig: widget.sendMessageConfig,
                                 onSendTap:
                                     (message, replyMessage, messageType) {
-                                  if (context.suggestionsConfig
-                                          ?.autoDismissOnSelection ??
-                                      true) {
-                                    chatController.removeReplySuggestions();
-                                  }
-                                  _onSendTap(
-                                    message,
-                                    replyMessage,
-                                    messageType,
-                                  );
-                                },
+                                      if (context
+                                              .suggestionsConfig
+                                              ?.autoDismissOnSelection ??
+                                          true) {
+                                        chatController.removeReplySuggestions();
+                                      }
+                                      _onSendTap(
+                                        message,
+                                        replyMessage,
+                                        messageType,
+                                      );
+                                    },
                                 onEditTap: widget.onEditTap,
                                 messageConfig: widget.messageConfig,
                                 replyMessageBuilder: widget.replyMessageBuilder,

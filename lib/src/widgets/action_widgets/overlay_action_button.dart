@@ -187,8 +187,9 @@ class _OverlayActionButtonState
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color:
-                                  Colors.black.withAlpha((0.08 * 255).round()),
+                              color: Colors.black.withAlpha(
+                                (0.08 * 255).round(),
+                              ),
                               blurRadius: 12,
                             ),
                           ],

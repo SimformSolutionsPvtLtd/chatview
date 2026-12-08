@@ -48,7 +48,8 @@ class EmojiPickerWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.only(top: 10, left: 15, right: 15),
       decoration: BoxDecoration(
-        color: emojiPickerSheetConfig?.emojiViewConfig.backgroundColor ??
+        color:
+            emojiPickerSheetConfig?.emojiViewConfig.backgroundColor ??
             Colors.white,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -68,7 +69,8 @@ class EmojiPickerWidget extends StatelessWidget {
           Expanded(
             child: EmojiPicker(
               onEmojiSelected: (category, emoji) => onSelected(emoji.emoji),
-              config: emojiPickerSheetConfig ??
+              config:
+                  emojiPickerSheetConfig ??
                   Config(
                     emojiViewConfig: EmojiViewConfig(
                       columns: 7,

@@ -54,22 +54,22 @@ void main() {
     expect(find.byType(MessageLastSeenAgo), findsOneWidget);
   });
 
-  testWidgets('does not show while the message is not read yet',
-      (tester) async {
-    await _mount(
-      tester,
-      [_outgoing('1'), _outgoing('2', status: MessageStatus.delivered)],
-    );
+  testWidgets('does not show while the message is not read yet', (
+    tester,
+  ) async {
+    await _mount(tester, [
+      _outgoing('1'),
+      _outgoing('2', status: MessageStatus.delivered),
+    ]);
 
     expect(find.byType(MessageLastSeenAgo), findsNothing);
   });
 
   testWidgets('does not show when it is switched off', (tester) async {
-    await _mount(
-      tester,
-      [_outgoing('1'), _outgoing('2')],
-      lastSeenVisible: false,
-    );
+    await _mount(tester, [
+      _outgoing('1'),
+      _outgoing('2'),
+    ], lastSeenVisible: false);
 
     expect(find.byType(MessageLastSeenAgo), findsNothing);
   });
@@ -89,8 +89,9 @@ void main() {
     expect(find.byType(MessageLastSeenAgo), findsOneWidget);
   });
 
-  testWidgets('moves to a newer message, only one label at a time',
-      (tester) async {
+  testWidgets('moves to a newer message, only one label at a time', (
+    tester,
+  ) async {
     final controller = await _mount(tester, [_outgoing('1'), _outgoing('2')]);
     expect(find.byType(MessageLastSeenAgo), findsOneWidget);
 

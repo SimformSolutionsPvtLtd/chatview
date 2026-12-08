@@ -24,11 +24,7 @@ import 'package:flutter/material.dart' show Color, VoidCallback, Widget;
 
 class CancelRecordConfiguration {
   /// Configuration for cancel voice recording
-  const CancelRecordConfiguration({
-    this.icon,
-    this.iconColor,
-    this.onCancel,
-  });
+  const CancelRecordConfiguration({this.icon, this.iconColor, this.onCancel});
 
   /// An icon for cancelling voice recording.
   final Widget? icon;

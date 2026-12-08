@@ -11,17 +11,16 @@ Future<void> _mount(
   String? imageUrl,
   ImageType? imageType = ImageType.network,
   String defaultAvatarImage = _default,
-}) =>
-    tester.pumpWidget(
-      MaterialApp(
-        home: ProfileImageWidget(
-          imageUrl: imageUrl,
-          imageType: imageType,
-          defaultAvatarImage: defaultAvatarImage,
-          networkImageProgressIndicatorBuilder: null,
-        ),
-      ),
-    );
+}) => tester.pumpWidget(
+  MaterialApp(
+    home: ProfileImageWidget(
+      imageUrl: imageUrl,
+      imageType: imageType,
+      defaultAvatarImage: defaultAvatarImage,
+      networkImageProgressIndicatorBuilder: null,
+    ),
+  ),
+);
 
 /// A 1x1 transparent PNG.
 const _png =
@@ -48,17 +47,18 @@ void main() {
   });
 
   testWidgets(
-      'a URL default avatar is a network image, whatever the photo type',
-      (tester) async {
-    await _mount(tester, imageType: ImageType.asset);
-    expect(_networkUrl(tester), _default);
+    'a URL default avatar is a network image, whatever the photo type',
+    (tester) async {
+      await _mount(tester, imageType: ImageType.asset);
+      expect(_networkUrl(tester), _default);
 
-    await _mount(tester, imageType: ImageType.base64);
-    expect(_networkUrl(tester), _default);
+      await _mount(tester, imageType: ImageType.base64);
+      expect(_networkUrl(tester), _default);
 
-    await _mount(tester, imageType: null);
-    expect(_networkUrl(tester), _default);
-  });
+      await _mount(tester, imageType: null);
+      expect(_networkUrl(tester), _default);
+    },
+  );
 
   testWidgets('an asset path default avatar loads as an asset', (tester) async {
     await _mount(tester, defaultAvatarImage: 'assets/avatar.png');
@@ -73,17 +73,14 @@ void main() {
   });
 
   testWidgets('an asset photo loads as an asset', (tester) async {
-    await _mount(
-      tester,
-      imageUrl: 'assets/me.png',
-      imageType: ImageType.asset,
-    );
+    await _mount(tester, imageUrl: 'assets/me.png', imageType: ImageType.asset);
     expect(_networkUrl(tester), isNull);
     expect(_provider(tester), isA<AssetImage>());
   });
 
-  testWidgets('a base64 photo loads from memory, bare or as a data URI',
-      (tester) async {
+  testWidgets('a base64 photo loads from memory, bare or as a data URI', (
+    tester,
+  ) async {
     await _mount(tester, imageUrl: _png, imageType: ImageType.base64);
     expect(_provider(tester), isA<MemoryImage>());
 
@@ -100,8 +97,9 @@ void main() {
     expect(_networkUrl(tester), 'https://example.com/me.png');
   });
 
-  testWidgets('shows nothing when there is no photo and no default',
-      (tester) async {
+  testWidgets('shows nothing when there is no photo and no default', (
+    tester,
+  ) async {
     await _mount(tester, defaultAvatarImage: '');
     expect(_networkUrl(tester), isNull);
     expect(find.byType(Image), findsNothing);

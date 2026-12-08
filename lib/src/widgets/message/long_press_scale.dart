@@ -81,15 +81,16 @@ class _LongPressScaleState extends State<LongPressScale>
   /// child shrinks by at most 10%. It springs back as soon as it is there.
   void _initializeController() {
     if (!widget.enable || _controller != null) return;
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration ?? const Duration(milliseconds: 250),
-      upperBound: 0.1,
-    )..addStatusListener((status) {
-        if (status.isCompleted) {
-          unawaited(_controller?.reverse());
-        }
-      });
+    _controller =
+        AnimationController(
+          vsync: this,
+          duration: widget.duration ?? const Duration(milliseconds: 250),
+          upperBound: 0.1,
+        )..addStatusListener((status) {
+          if (status.isCompleted) {
+            unawaited(_controller?.reverse());
+          }
+        });
   }
 
   @override
@@ -102,10 +103,8 @@ class _LongPressScaleState extends State<LongPressScale>
           ? AnimatedBuilder(
               animation: controller,
               child: widget.child,
-              builder: (_, child) => Transform.scale(
-                scale: 1 - controller.value,
-                child: child,
-              ),
+              builder: (_, child) =>
+                  Transform.scale(scale: 1 - controller.value, child: child),
             )
           : widget.child,
     );

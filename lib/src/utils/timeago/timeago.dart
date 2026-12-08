@@ -111,7 +111,9 @@ String format(
     result = messages.years(years.round());
   }
 
-  return [prefix, result, suffix]
-      .where((str) => str.isNotEmpty)
-      .join(messages.wordSeparator());
+  return [
+    prefix,
+    result,
+    suffix,
+  ].where((str) => str.isNotEmpty).join(messages.wordSeparator());
 }

@@ -43,10 +43,10 @@ void main() {
     calls = [];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_channel, (call) {
-      calls.add(call.method);
-      if (call.method == 'checkPermission') return permission.future;
-      return Future.value();
-    });
+          calls.add(call.method);
+          if (call.method == 'checkPermission') return permission.future;
+          return Future.value();
+        });
   });
 
   tearDown(() {
@@ -54,8 +54,9 @@ void main() {
         .setMockMethodCallHandler(_channel, null);
   });
 
-  testWidgets('closing the chat while recording starts throws nothing',
-      (tester) async {
+  testWidgets('closing the chat while recording starts throws nothing', (
+    tester,
+  ) async {
     await _pumpChat(tester);
     await tester.tap(find.byIcon(Icons.mic));
     await tester.pump();
@@ -69,8 +70,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('closing the chat while recording throws nothing',
-      (tester) async {
+  testWidgets('closing the chat while recording throws nothing', (
+    tester,
+  ) async {
     permission.complete(true);
     await _pumpChat(tester);
     await tester.tap(find.byIcon(Icons.mic));

@@ -57,7 +57,7 @@ void main() {
       void onChange(bool o) => results.add('chip$i overflows=$o');
       final child = ValueListenableBuilder<double>(
         valueListenable: width,
-        builder: (_, w, __) => SizedBox(width: w, height: 28),
+        builder: (_, w, _) => SizedBox(width: w, height: 28),
       );
       return useNew
           ? MeasureSize(onSizeChange: onChange, child: child)
@@ -69,7 +69,7 @@ void main() {
         home: Scaffold(
           body: ListenableBuilder(
             listenable: Listenable.merge([chipCount, tick]),
-            builder: (_, __) => Row(
+            builder: (_, _) => Row(
               children: [for (var i = 0; i < chipCount.value; i++) chip(i)],
             ),
           ),
@@ -93,7 +93,9 @@ void main() {
     width.value = 40;
     await tester.pump();
     await tester.pump();
-    log('width 32->40 (all chips): new onSizeChange calls=${results.length - b2}');
+    log(
+      'width 32->40 (all chips): new onSizeChange calls=${results.length - b2}',
+    );
 
     // 4th chip added.
     final b3 = results.length;
@@ -106,8 +108,10 @@ void main() {
 
   testWidgets('OLD: callbacks per rebuild', (tester) async {
     await run(tester, useNew: false, log: (s) => debugPrint('OLD  $s'));
-    debugPrint('OLD  total post-frame callbacks=$oldCallbacks '
-        'wasted(skipped)=$oldSkipped');
+    debugPrint(
+      'OLD  total post-frame callbacks=$oldCallbacks '
+      'wasted(skipped)=$oldSkipped',
+    );
   });
 
   testWidgets('NEW: callbacks per rebuild', (tester) async {
@@ -126,6 +130,7 @@ void main() {
     final mounts = lines.where((l) => l.contains('mount')).length;
     final changed = lines.where((l) => l.contains('size changed')).length;
     debugPrint(
-        'NEW  mount=$mounts sizeChanged=$changed wasted(skipped)=$skipped');
+      'NEW  mount=$mounts sizeChanged=$changed wasted(skipped)=$skipped',
+    );
   });
 }

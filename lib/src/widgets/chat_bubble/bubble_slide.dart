@@ -26,20 +26,16 @@ import 'package:flutter/widgets.dart';
 /// Only this widget rebuilds on each swipe frame, the bubble itself is passed
 /// in as [child] and reused.
 class BubbleSlide extends StatelessWidget {
-  const BubbleSlide({
-    required this.animation,
-    required this.child,
-    super.key,
-  });
+  const BubbleSlide({required this.animation, required this.child, super.key});
 
   final Animation<Offset> animation;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: animation,
-        child: child,
-        builder: (_, child) =>
-            Transform.translate(offset: animation.value, child: child),
-      );
+    animation: animation,
+    child: child,
+    builder: (_, child) =>
+        Transform.translate(offset: animation.value, child: child),
+  );
 }

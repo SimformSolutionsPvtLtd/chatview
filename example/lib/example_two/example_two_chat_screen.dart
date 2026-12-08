@@ -87,8 +87,9 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
                           .subtract(const Duration(days: 30, minutes: 10))
                           .toIso8601String(),
                       message: "Long time no see!",
-                      createdAt: DateTime.now()
-                          .subtract(const Duration(days: 30, minutes: 10)),
+                      createdAt: DateTime.now().subtract(
+                        const Duration(days: 30, minutes: 10),
+                      ),
                       sentBy: '2',
                       status: MessageStatus.read,
                     ),
@@ -97,8 +98,9 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
                           .subtract(const Duration(days: 30, minutes: 5))
                           .toIso8601String(),
                       message: "Indeed! I was about to ping you.",
-                      createdAt: DateTime.now()
-                          .subtract(const Duration(days: 30, minutes: 5)),
+                      createdAt: DateTime.now().subtract(
+                        const Duration(days: 30, minutes: 5),
+                      ),
                       sentBy: '1',
                       status: MessageStatus.read,
                     ),
@@ -109,8 +111,9 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
                           .subtract(const Duration(minutes: 1))
                           .toIso8601String(),
                       message: "How about a movie marathon?",
-                      createdAt:
-                          DateTime.now().subtract(const Duration(minutes: 1)),
+                      createdAt: DateTime.now().subtract(
+                        const Duration(minutes: 1),
+                      ),
                       sentBy: '2',
                       status: MessageStatus.read,
                     ),
@@ -317,10 +320,7 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
         border: AppBorders.exampleTwoMessageBorder,
         borderRadius: BorderRadius.all(Radius.circular(12)),
       ),
-      padding: const EdgeInsets.symmetric(
-        vertical: 12.75,
-        horizontal: 8.75,
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 12.75, horizontal: 8.75),
       child: const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -355,10 +355,7 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
     return Align(
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 12),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 3,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
         decoration: const BoxDecoration(
           color: Colors.white,
           border: AppBorders.exampleTwoMessageBorder,
@@ -458,9 +455,8 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
   }
 
   void showSnackBar(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   String _formatTime(DateTime dateTime) {

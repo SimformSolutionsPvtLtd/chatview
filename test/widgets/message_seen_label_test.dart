@@ -1,6 +1,6 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/widgets/message_status/message_last_seen_ago.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Message _outgoing(String id, {MessageStatus status = MessageStatus.read}) =>

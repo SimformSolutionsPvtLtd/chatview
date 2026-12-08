@@ -9,7 +9,7 @@ import 'package:chatview/src/models/config_models/chat_view/type_indicator/type_
 import 'package:chatview/src/widgets/type_indicator/typing_dots_bubble.dart';
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:chatview/chatview.dart' show LastMessageStatusConfig;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
 

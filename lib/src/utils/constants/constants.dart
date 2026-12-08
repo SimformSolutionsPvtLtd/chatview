@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart'
+import 'package:flutter/widgets.dart'
     show BorderRadius, Color, Curve, Curves, Radius;
 
 const String imageUrlRegExpression =

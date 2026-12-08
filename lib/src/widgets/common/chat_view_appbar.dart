@@ -21,7 +21,7 @@
  */
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import 'profile_image_widget.dart';
@@ -99,7 +99,7 @@ class ChatViewAppBar extends StatelessWidget {
   /// Error builder to build error widget for network image
   final NetworkImageErrorBuilder? networkImageErrorBuilder;
 
-  /// Field to define image type [network, asset or base64]
+  /// Field to define image type (network, asset or base64).
   final ImageType imageType;
 
   /// Progress indicator builder for network image

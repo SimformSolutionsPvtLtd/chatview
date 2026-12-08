@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_inherited_widget.dart';

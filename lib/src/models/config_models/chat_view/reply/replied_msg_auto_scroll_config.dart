@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RepliedMsgAutoScrollConfig {
   /// Configuration for auto scrolling and highlighting a message when

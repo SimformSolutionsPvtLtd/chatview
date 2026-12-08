@@ -21,7 +21,7 @@
  */
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../models/config_models/chat_view/reactions/message_reaction_configuration.dart';
 import '../../../utils/constants/constants.dart';

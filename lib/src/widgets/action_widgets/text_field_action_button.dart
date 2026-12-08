@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A generic action button for text fields that can be used for various actions
 /// like opening the camera, or selecting images from the gallery.

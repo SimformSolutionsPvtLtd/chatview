@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../../utils/constants/constants.dart';
 import '../../../../values/enumeration.dart';
@@ -125,7 +125,7 @@ class DefaultGroupSeparatorConfiguration {
   final TextStyle? textStyle;
 
   /// Provides pattern to separate chat
-  /// Defaults to ['MMM dd, yyyy']
+  /// Defaults to `'MMM dd, yyyy'`.
   /// e.g. May 21, 2024
   final String chatSeparatorDatePattern;
 }

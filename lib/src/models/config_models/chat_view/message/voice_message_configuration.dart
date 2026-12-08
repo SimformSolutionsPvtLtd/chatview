@@ -21,7 +21,7 @@
  */
 
 import 'package:audio_waveforms/audio_waveforms.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../../values/enumeration.dart';
 import '../../../../values/typedefs.dart';

@@ -1,5 +1,5 @@
 import 'package:chatview/src/widgets/reply/swipe_to_reply.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Swiping a bubble towards the reply side moves it up to 50px, fires

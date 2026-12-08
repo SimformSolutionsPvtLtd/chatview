@@ -308,8 +308,8 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
 
   void _playOrPause() {
     assert(
-      defaultTargetPlatform.isAndroidOrIOS,
-      'Voice messages are only supported with android and ios platform',
+      defaultTargetPlatform.supportsVoiceMessages,
+      'Voice messages are only supported on Android, iOS and macOS',
     );
     if (playerState.isInitialised ||
         playerState.isPaused ||

@@ -57,7 +57,7 @@ For a live web demo, visit [Chat View Example](https://simformsolutionspvtltd.gi
 |:---------------:|:-------:|:---:|:-----:|:---:|:-----:|:-------:|
 |  Text messages  |   ✔️    | ✔️  |  ✔️   | ✔️  |  ✔️   |   ✔️    |
 | Image messages  |   ✔️    | ✔️  |  ✔️   | ✔️  |  ✔️   |   ✔️    |
-| Voice messages  |   ✔️    | ✔️  |   ❌   |  ❌  |   ❌   |    ❌    |
+| Voice messages  |   ✔️    | ✔️  |  ✔️   |  ❌  |   ❌   |    ❌    |
 | Custom messages |   ✔️    | ✔️  |  ✔️   | ✔️  |  ✔️   |   ✔️    |
 
 
@@ -119,6 +119,24 @@ minSdkVersion 21
 * Add RECORD_AUDIO permission in `AndroidManifest.xml`:
 ```xml
 <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+```
+
+#### macOS
+* Add this row in `macos/Runner/Info.plist`:
+```xml
+<key>NSMicrophoneUsageDescription</key>
+<string>This app requires Mic permission.</string>
+```
+
+* Add the microphone entitlement in `macos/Runner/DebugProfile.entitlements` and `macos/Runner/Release.entitlements`:
+```xml
+<key>com.apple.security.device.audio-input</key>
+<true/>
+```
+
+* This plugin requires macOS 10.15 or higher. Add this line in `Podfile`:
+```ruby
+platform :osx, '10.15'
 ```
 
 # ChatList - Basic Usage

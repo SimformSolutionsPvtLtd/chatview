@@ -148,7 +148,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
     );
     super.initState();
 
-    if (defaultTargetPlatform.isNativeMobile) {
+    if (defaultTargetPlatform.supportsVoiceMessages) {
       controller = RecorderController();
     }
   }
@@ -441,7 +441,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
           // Always add the voice button at the end if allowed
           if ((sendMessageConfig.allowRecordingVoice) &&
-              defaultTargetPlatform.isNativeMobile)
+              defaultTargetPlatform.supportsVoiceMessages)
             IconButton(
               onPressed: _isEnabled ? _recordOrStop : null,
               icon:
@@ -479,8 +479,8 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
   Future<void> _cancelRecording() async {
     assert(
-      defaultTargetPlatform.isAndroidOrIOS,
-      'Voice messages are only supported with android and ios platform',
+      defaultTargetPlatform.supportsVoiceMessages,
+      'Voice messages are only supported on Android, iOS and macOS',
     );
     if (!isRecording.value) return;
     await _deleteRecording(await controller?.stop());
@@ -490,8 +490,8 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
   Future<void> _recordOrStop() async {
     assert(
-      defaultTargetPlatform.isAndroidOrIOS,
-      'Voice messages are only supported with android and ios platform',
+      defaultTargetPlatform.supportsVoiceMessages,
+      'Voice messages are only supported on Android, iOS and macOS',
     );
     if (!isRecording.value) {
       if (chatListConfig

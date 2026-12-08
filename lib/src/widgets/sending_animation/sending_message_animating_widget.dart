@@ -54,12 +54,18 @@ class SendingMessageAnimatingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final indicatorColor = color ?? sendingIndicatorDefaultColor;
     return switch (type) {
-      SendingMessageAnimationType.slideOut =>
-        SlideOutIndicator(status, color: indicatorColor),
-      SendingMessageAnimationType.textLabel =>
-        SendingTextLabel(status, color: indicatorColor),
-      SendingMessageAnimationType.clockToTick =>
-        ClockToTickIndicator(status, color: indicatorColor),
+      SendingMessageAnimationType.slideOut => SlideOutIndicator(
+        status,
+        color: indicatorColor,
+      ),
+      SendingMessageAnimationType.textLabel => SendingTextLabel(
+        status,
+        color: indicatorColor,
+      ),
+      SendingMessageAnimationType.clockToTick => ClockToTickIndicator(
+        status,
+        color: indicatorColor,
+      ),
     };
   }
 }

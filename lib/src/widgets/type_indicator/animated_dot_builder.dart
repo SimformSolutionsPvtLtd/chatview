@@ -28,8 +28,9 @@ class AnimatedDotBuilder extends StatelessWidget {
       animation: listenable,
       child: SizedBox.square(dimension: typeIndicatorConfig.indicatorSize),
       builder: (context, child) {
-        final circleFlashPercent =
-            dotInterval.transform(repeatAnimationController.value);
+        final circleFlashPercent = dotInterval.transform(
+          repeatAnimationController.value,
+        );
         final circleColorPercent = sin(pi * circleFlashPercent);
         return Transform.translate(
           offset: Offset(0, jumpAnimation.value),

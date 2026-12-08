@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
 class PaginationLoader extends StatelessWidget {
-  const PaginationLoader({
-    required this.listenable,
-    this.loader,
-    super.key,
-  });
+  const PaginationLoader({required this.listenable, this.loader, super.key});
 
   final ValueNotifier<bool> listenable;
   final Widget? loader;

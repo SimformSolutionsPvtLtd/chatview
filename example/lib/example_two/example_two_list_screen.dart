@@ -97,8 +97,9 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
                       itemBuilder: (context) => [
                         PopupMenuItem(
                           value: 'dark_theme',
-                          child:
-                              Text(' ${_isDarkTheme ? 'Light' : 'Dark'} Mode'),
+                          child: Text(
+                            ' ${_isDarkTheme ? 'Light' : 'Dark'} Mode',
+                          ),
                         ),
                       ],
                       onSelected: (value) {
@@ -158,22 +159,22 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
                         _chatListController?.removeChat(chat.id),
                     muteStatusCallback: (result) =>
                         _chatListController?.updateChat(
-                      result.chat.id,
-                      (previousChat) => previousChat.copyWith(
-                        settings: previousChat.settings.copyWith(
-                          muteStatus: result.status,
+                          result.chat.id,
+                          (previousChat) => previousChat.copyWith(
+                            settings: previousChat.settings.copyWith(
+                              muteStatus: result.status,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
                     pinStatusCallback: (result) =>
                         _chatListController?.updateChat(
-                      result.chat.id,
-                      (previousChat) => previousChat.copyWith(
-                        settings: previousChat.settings.copyWith(
-                          pinStatus: result.status,
+                          result.chat.id,
+                          (previousChat) => previousChat.copyWith(
+                            settings: previousChat.settings.copyWith(
+                              pinStatus: result.status,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
                   ),
                   tileConfig: ListTileConfig(
                     lastMessageIconColor: _theme.iconColor,
@@ -195,29 +196,29 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
                     lastMessageStatusConfig: LastMessageStatusConfig(
                       statusBuilder: (status) => switch (status) {
                         MessageStatus.read => SvgPicture.asset(
-                            AppIcons.checkMark,
-                            width: 19,
-                            height: 19,
-                          ),
+                          AppIcons.checkMark,
+                          width: 19,
+                          height: 19,
+                        ),
                         MessageStatus.delivered => SvgPicture.asset(
-                            AppIcons.checkMark,
-                            width: 19,
-                            height: 19,
-                            colorFilter: const ColorFilter.mode(
-                              AppColors.uiTwoGrey,
-                              BlendMode.srcIn,
-                            ),
+                          AppIcons.checkMark,
+                          width: 19,
+                          height: 19,
+                          colorFilter: const ColorFilter.mode(
+                            AppColors.uiTwoGrey,
+                            BlendMode.srcIn,
                           ),
+                        ),
                         MessageStatus.pending => const Icon(
-                            Icons.schedule,
-                            size: 19,
-                            color: AppColors.uiTwoGrey,
-                          ),
+                          Icons.schedule,
+                          size: 19,
+                          color: AppColors.uiTwoGrey,
+                        ),
                         MessageStatus.undelivered => const Icon(
-                            Icons.error_rounded,
-                            size: 19,
-                            color: Colors.red,
-                          ),
+                          Icons.error_rounded,
+                          size: 19,
+                          color: Colors.red,
+                        ),
                       },
                     ),
                     pinIconConfig: PinIconConfig(
@@ -284,12 +285,14 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
 
                       List<ChatListItem> chats =
                           _chatListController?.chatListMap.values.toList() ??
-                              [];
+                          [];
 
                       final list = chats
-                          .where((chat) => chat.name
-                              .toLowerCase()
-                              .contains(value.toLowerCase()))
+                          .where(
+                            (chat) => chat.name.toLowerCase().contains(
+                              value.toLowerCase(),
+                            ),
+                          )
                           .toList();
                       return list;
                     },
@@ -414,12 +417,7 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
           ),
         ),
         _archiveWidget(),
-        Divider(
-          height: 1,
-          indent: 80,
-          endIndent: 0,
-          color: _theme.divider,
-        ),
+        Divider(height: 1, indent: 80, endIndent: 0, color: _theme.divider),
       ],
     );
   }
@@ -460,11 +458,7 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
           color: _theme.chipBg,
           borderRadius: const BorderRadius.all(Radius.circular(19)),
         ),
-        child: Icon(
-          Icons.add,
-          size: 20,
-          color: _theme.chipText,
-        ),
+        child: Icon(Icons.add, size: 20, color: _theme.chipText),
       ),
     );
   }
@@ -486,24 +480,30 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
         BottomNavigationBarItem(
           icon: SvgPicture.asset(
             AppIcons.calls,
-            colorFilter:
-                const ColorFilter.mode(AppColors.uiTwoGrey, BlendMode.srcIn),
+            colorFilter: const ColorFilter.mode(
+              AppColors.uiTwoGrey,
+              BlendMode.srcIn,
+            ),
           ),
           label: 'Calls',
         ),
         BottomNavigationBarItem(
           icon: SvgPicture.asset(
             AppIcons.community,
-            colorFilter:
-                const ColorFilter.mode(AppColors.uiTwoGrey, BlendMode.srcIn),
+            colorFilter: const ColorFilter.mode(
+              AppColors.uiTwoGrey,
+              BlendMode.srcIn,
+            ),
           ),
           label: 'Communities',
         ),
         BottomNavigationBarItem(
           icon: SvgPicture.asset(
             AppIcons.messages,
-            colorFilter:
-                const ColorFilter.mode(AppColors.uiTwoGrey, BlendMode.srcIn),
+            colorFilter: const ColorFilter.mode(
+              AppColors.uiTwoGrey,
+              BlendMode.srcIn,
+            ),
           ),
           activeIcon: Badge(
             label: const Text('1'),
@@ -519,8 +519,10 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
         BottomNavigationBarItem(
           icon: SvgPicture.asset(
             AppIcons.settings,
-            colorFilter:
-                const ColorFilter.mode(AppColors.uiTwoGrey, BlendMode.srcIn),
+            colorFilter: const ColorFilter.mode(
+              AppColors.uiTwoGrey,
+              BlendMode.srcIn,
+            ),
           ),
           label: 'Settings',
         ),
@@ -543,10 +545,7 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
             AppIcons.archived,
             width: 24,
             height: 24,
-            colorFilter: ColorFilter.mode(
-              _theme.searchText,
-              BlendMode.srcIn,
-            ),
+            colorFilter: ColorFilter.mode(_theme.searchText, BlendMode.srcIn),
           ),
           const SizedBox(width: 28.66),
           Expanded(
@@ -578,19 +577,22 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
     final List<ChatListItem> filteredList;
     switch (filter) {
       case 'Unread':
-        filteredList = _chatListController?.chatListMap.values
+        filteredList =
+            _chatListController?.chatListMap.values
                 .where((chat) => (chat.unreadCount ?? 0) > 0)
                 .toList() ??
             [];
         break;
       case 'Favourites':
-        filteredList = _chatListController?.chatListMap.values
+        filteredList =
+            _chatListController?.chatListMap.values
                 .where((chat) => chat.settings.pinStatus.isPinned)
                 .toList() ??
             [];
         break;
       case 'Groups':
-        filteredList = _chatListController?.chatListMap.values
+        filteredList =
+            _chatListController?.chatListMap.values
                 .where((chat) => chat.chatRoomType == ChatRoomType.group)
                 .toList() ??
             [];
@@ -603,9 +605,8 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
   }
 
   void showSnackBar(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override

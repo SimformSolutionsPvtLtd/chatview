@@ -33,10 +33,7 @@ typedef StringMessageCallBack = void Function(
 typedef ReplyMessageWithReturnWidget = Widget Function(
   ReplyMessage? replyMessage,
 );
-typedef DoubleCallBack = void Function(
-  double yPosition,
-  double xPosition,
-);
+typedef DoubleCallBack = void Function(double yPosition, double xPosition);
 typedef StringsCallBack = void Function(String emoji, String messageId);
 typedef StringWithReturnWidget = Widget Function(String separator);
 typedef DragUpdateDetailsCallback = void Function(DragUpdateDetails);
@@ -44,23 +41,15 @@ typedef MoreTapCallBack = void Function(
   Message message,
   bool sentByCurrentUser,
 );
-typedef ReactionCallback = void Function(
-  Message message,
-  String emoji,
-);
+typedef ReactionCallback = void Function(Message message, String emoji);
 typedef ReactedUserCallback = void Function(
   ChatUser reactedUser,
   String reaction,
 );
 
 /// customMessageType view for a reply of custom message type
-typedef CustomMessageReplyViewBuilder = Widget Function(
-  ReplyMessage state,
-);
-typedef MessageSorter = int Function(
-  Message message1,
-  Message message2,
-);
+typedef CustomMessageReplyViewBuilder = Widget Function(ReplyMessage state);
+typedef MessageSorter = int Function(Message message1, Message message2);
 
 /// customView for replying to any message
 typedef CustomViewForReplyMessage = Widget Function(
@@ -74,7 +63,7 @@ typedef CustomViewForReplyMessage = Widget Function(
 typedef GetMessageSeparatorWithCounts = (
   Map<int, DateTime> separators,
   DateTime lastMatchedDate,
-  Map<int, int> separatorCounts
+  Map<int, int> separatorCounts,
 );
 
 /// The sorted messages and their date separators, computed once per stream
@@ -111,10 +100,7 @@ typedef ReplyPopupBuilder = Widget Function(
   bool sentByCurrentUser,
 );
 typedef ImagePickedCallback = Future<String?> Function(String? path);
-typedef OnMessageSwipeCallback = void Function(
-  String message,
-  String sentBy,
-);
+typedef OnMessageSwipeCallback = void Function(String message, String sentBy);
 typedef ChatBubbleLongPressCallback = void Function(
   double yCordinate,
   double xCordinate,
@@ -190,31 +176,17 @@ typedef PaginationCallback = Future<void> Function(
   ChatPaginationDirection direction,
   Message message,
 );
-typedef OldReplyMessageFetchCallback = Future<void> Function(
-  String messageId,
-);
+typedef OldReplyMessageFetchCallback = Future<void> Function(String messageId);
 typedef PaginationScrollUpdateResult = ({
   ChatPaginationDirection? direction,
   Message? message,
 });
-typedef MessageStatusIconEnableCallback = bool Function(
-  Message message,
-);
-typedef MessageStatusColorResolver = Color Function(
-  MessageStatus status,
-);
-typedef MessageStatusIconResolver = IconData Function(
-  MessageStatus status,
-);
-typedef MessageStatusBuilder = Widget Function(
-  MessageStatus status,
-);
-typedef CustomVoiceActionIconCallback = Icon Function(
-  bool isMessageBySender,
-);
-typedef DurationTextStyleBuilder = TextStyle Function(
-  bool isMessageBySender,
-);
+typedef MessageStatusIconEnableCallback = bool Function(Message message);
+typedef MessageStatusColorResolver = Color Function(MessageStatus status);
+typedef MessageStatusIconResolver = IconData Function(MessageStatus status);
+typedef MessageStatusBuilder = Widget Function(MessageStatus status);
+typedef CustomVoiceActionIconCallback = Icon Function(bool isMessageBySender);
+typedef DurationTextStyleBuilder = TextStyle Function(bool isMessageBySender);
 typedef CameraActionCallback = void Function(
   String? path,
   ReplyMessage? replyMessage,

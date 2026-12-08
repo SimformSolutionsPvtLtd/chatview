@@ -78,8 +78,9 @@ void main() {
     expect(sent, isEmpty);
   });
 
-  testWidgets('Enter while IME text is composing does not send',
-      (tester) async {
+  testWidgets('Enter while IME text is composing does not send', (
+    tester,
+  ) async {
     final field = await mount(tester);
     field.controller!.value = const TextEditingValue(
       text: 'こん',
@@ -93,8 +94,9 @@ void main() {
     expect(sent, isEmpty);
   });
 
-  testWidgets('Enter does nothing when the field is not focused',
-      (tester) async {
+  testWidgets('Enter does nothing when the field is not focused', (
+    tester,
+  ) async {
     final field = await mount(tester);
     field.controller!.text = 'hi';
     FocusManager.instance.primaryFocus?.unfocus();

@@ -54,8 +54,9 @@ void main() {
   double childWidth(WidgetTester tester) =>
       tester.getRect(find.byKey(childKey)).width;
 
-  testWidgets('a long press shrinks the child, then calls onLongPress',
-      (tester) async {
+  testWidgets('a long press shrinks the child, then calls onLongPress', (
+    tester,
+  ) async {
     await mount(tester, enable: true);
     final center = tester.getCenter(find.byKey(childKey));
 
@@ -76,8 +77,9 @@ void main() {
 
   testWidgets('the child is not rebuilt while it animates', (tester) async {
     await mount(tester, enable: true);
-    final gesture =
-        await tester.startGesture(tester.getCenter(find.byKey(childKey)));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(childKey)),
+    );
     for (var i = 0; i < 40; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
@@ -89,8 +91,9 @@ void main() {
 
   testWidgets('disabled: no animation and no callback', (tester) async {
     await mount(tester, enable: false);
-    final gesture =
-        await tester.startGesture(tester.getCenter(find.byKey(childKey)));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(childKey)),
+    );
     await tester.pump(const Duration(milliseconds: 600));
     await tester.pump(const Duration(milliseconds: 100));
 
@@ -116,8 +119,9 @@ void main() {
     await tester.pump();
     expect(isEnabled(), isTrue);
 
-    final gesture =
-        await tester.startGesture(tester.getCenter(find.byKey(childKey)));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(childKey)),
+    );
     await tester.pump(const Duration(milliseconds: 600));
     await tester.pump(const Duration(milliseconds: 400));
     await gesture.up();
@@ -127,11 +131,13 @@ void main() {
     expect(longPresses, hasLength(1));
   });
 
-  testWidgets('removed while the animation runs: no callback, no error',
-      (tester) async {
+  testWidgets('removed while the animation runs: no callback, no error', (
+    tester,
+  ) async {
     await mount(tester, enable: true);
-    final gesture =
-        await tester.startGesture(tester.getCenter(find.byKey(childKey)));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(childKey)),
+    );
     await tester.pump(const Duration(milliseconds: 600));
     await tester.pump(const Duration(milliseconds: 50));
 

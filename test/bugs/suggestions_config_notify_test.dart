@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('a new replySuggestionsConfig reaches already-built items',
-      (tester) async {
+  testWidgets('a new replySuggestionsConfig reaches already-built items', (
+    tester,
+  ) async {
     final controller = ChatController(
       initialMessageList: [
         Message(
@@ -21,17 +22,17 @@ void main() {
     final taps = <String>[];
 
     Widget host(String label) => MaterialApp(
-          home: Scaffold(
-            body: ChatView(
-              chatController: controller,
-              chatViewState: ChatViewState.hasMessages,
-              replySuggestionsConfig: ReplySuggestionsConfig(
-                autoDismissOnSelection: false,
-                onTap: (_) => taps.add(label),
-              ),
-            ),
+      home: Scaffold(
+        body: ChatView(
+          chatController: controller,
+          chatViewState: ChatViewState.hasMessages,
+          replySuggestionsConfig: ReplySuggestionsConfig(
+            autoDismissOnSelection: false,
+            onTap: (_) => taps.add(label),
           ),
-        );
+        ),
+      ),
+    );
 
     await tester.pumpWidget(host('A'));
     await tester.pumpAndSettle();

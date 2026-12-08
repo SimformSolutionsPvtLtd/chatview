@@ -31,11 +31,7 @@ import 'unread_count_view.dart';
 import 'user_avatar_view.dart';
 
 class ChatListItemTile extends StatelessWidget {
-  const ChatListItemTile({
-    required this.chat,
-    required this.config,
-    super.key,
-  });
+  const ChatListItemTile({required this.chat, required this.config, super.key});
 
   /// User object to display in the chat list.
   final ChatListItem chat;
@@ -55,7 +51,8 @@ class ChatListItemTile extends StatelessWidget {
     final showUnreadCount =
         unreadCountConfig.countWidgetBuilder != null || unreadCount > 0;
     final lastMessage = chat.lastMessage;
-    final typingStatusText = typingStatusConfig.textBuilder?.call(chat) ??
+    final typingStatusText =
+        typingStatusConfig.textBuilder?.call(chat) ??
         TypingStatusConfigExtension(typingStatusConfig)
             .toTypingStatus(chat.typingUsers.toList());
     final isPinned = chat.settings.pinStatus.isPinned;
@@ -77,9 +74,11 @@ class ChatListItemTile extends StatelessWidget {
                   activeStatus: chat.userActiveStatus,
                   onTap: () => config.userAvatarConfig.onProfileTap?.call(chat),
                   config: config.userAvatarConfig,
-                  showStatus: config.showUserActiveStatusIndicator &&
-                      (config.userActiveStatusConfig.showIndicatorFor
-                              ?.call(chat.userActiveStatus) ??
+                  showStatus:
+                      config.showUserActiveStatusIndicator &&
+                      (config.userActiveStatusConfig.showIndicatorFor?.call(
+                            chat.userActiveStatus,
+                          ) ??
                           true),
                   userActiveStatusConfig: config.userActiveStatusConfig,
                 ),
@@ -106,7 +105,8 @@ class ChatListItemTile extends StatelessWidget {
                                 chat.name,
                                 maxLines: config.userNameMaxLines,
                                 overflow: config.userNameTextOverflow,
-                                style: config.userNameTextStyle ??
+                                style:
+                                    config.userNameTextStyle ??
                                     const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
@@ -123,8 +123,10 @@ class ChatListItemTile extends StatelessWidget {
                           child: isAnyUserTyping
                               ? Align(
                                   alignment: Alignment.centerLeft,
-                                  child: typingStatusConfig.widgetBuilder
-                                          ?.call(chat) ??
+                                  child:
+                                      typingStatusConfig.widgetBuilder?.call(
+                                        chat,
+                                      ) ??
                                       Text(
                                         key: ValueKey(typingStatusText),
                                         typingStatusText,
@@ -148,15 +150,17 @@ class ChatListItemTile extends StatelessWidget {
                                   lastMessageTextStyle:
                                       config.lastMessageTextStyle,
                                   highlightTextStyle: config.highlightTextStyle,
-                                  lastMessageBuilder:
-                                      config.lastMessageTileBuilder?.call(chat),
+                                  lastMessageBuilder: config
+                                      .lastMessageTileBuilder
+                                      ?.call(chat),
                                   statusConfig: config.lastMessageStatusConfig,
                                   showStatusIcon:
                                       config.showLastMessageStatus &&
-                                          (config.lastMessageStatusConfig
-                                                  .showStatusFor
-                                                  ?.call(lastMessage) ??
-                                              true),
+                                      (config
+                                              .lastMessageStatusConfig
+                                              .showStatusFor
+                                              ?.call(lastMessage) ??
+                                          true),
                                 ),
                         ),
                     ],
@@ -178,7 +182,8 @@ class ChatListItemTile extends StatelessWidget {
                             ),
                             maxLines: lastMessageTimeConfig.maxLines,
                             overflow: lastMessageTimeConfig.overflow,
-                            style: lastMessageTimeConfig.textStyle ??
+                            style:
+                                lastMessageTimeConfig.textStyle ??
                                 const TextStyle(fontSize: 12),
                           ),
                       if (hasTimeSubChild)
@@ -193,7 +198,8 @@ class ChatListItemTile extends StatelessWidget {
                         IconScaleAnimation(
                           enable: isPinned,
                           tag: 'pin',
-                          child: pinIconConfig.widget ??
+                          child:
+                              pinIconConfig.widget ??
                               Icon(
                                 Icons.push_pin,
                                 size: pinIconConfig.size,
@@ -204,7 +210,8 @@ class ChatListItemTile extends StatelessWidget {
                         IconScaleAnimation(
                           enable: isMuted,
                           tag: 'mute',
-                          child: muteIconConfig.widget ??
+                          child:
+                              muteIconConfig.widget ??
                               Icon(
                                 Icons.notifications_off,
                                 size: muteIconConfig.size,
@@ -214,8 +221,9 @@ class ChatListItemTile extends StatelessWidget {
                         if ((isPinned || isMuted) && showUnreadCount)
                           const SizedBox(width: 10),
                         if (showUnreadCount)
-                          unreadCountConfig.countWidgetBuilder
-                                  ?.call(unreadCount) ??
+                          unreadCountConfig.countWidgetBuilder?.call(
+                                unreadCount,
+                              ) ??
                               UnreadCountView(
                                 unreadCount: unreadCount,
                                 config: unreadCountConfig,

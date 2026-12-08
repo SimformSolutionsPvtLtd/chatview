@@ -20,11 +20,10 @@ class LastMessageView extends StatelessWidget {
     this.lastMessageTextOverflow,
     super.key,
   }) : assert(
-          !(lastMessageBuilder == null &&
-              lastMessageType == MessageType.custom),
-          'Ensure that lastMessageBuilder is provided for MessageType.custom'
-          ' to prevent the message preview from being empty.',
-        );
+         !(lastMessageBuilder == null && lastMessageType == MessageType.custom),
+         'Ensure that lastMessageBuilder is provided for MessageType.custom'
+         ' to prevent the message preview from being empty.',
+       );
 
   final int unreadCount;
   final Message lastMessage;
@@ -71,48 +70,48 @@ class LastMessageView extends StatelessWidget {
                 Expanded(
                   child: switch (lastMessageType) {
                     MessageType.image => Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.photo, size: 14, color: iconColor),
-                          const SizedBox(width: 5),
-                          Flexible(
-                            child: Text(
-                              PackageStrings.currentLocale.photo,
-                              maxLines: lastMessageMaxLines,
-                              overflow: lastMessageTextOverflow,
-                              style: lastMessageTextStyle?.merge(
-                                highlightText ? highlightTextStyle : null,
-                              ),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.photo, size: 14, color: iconColor),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            PackageStrings.currentLocale.photo,
+                            maxLines: lastMessageMaxLines,
+                            overflow: lastMessageTextOverflow,
+                            style: lastMessageTextStyle?.merge(
+                              highlightText ? highlightTextStyle : null,
                             ),
                           ),
-                        ],
-                      ),
-                    MessageType.text => Text(
-                        lastMessage.message,
-                        textAlign: TextAlign.left,
-                        maxLines: lastMessageMaxLines,
-                        overflow: lastMessageTextOverflow,
-                        style: lastMessageTextStyle?.merge(
-                          highlightText ? highlightTextStyle : null,
                         ),
+                      ],
+                    ),
+                    MessageType.text => Text(
+                      lastMessage.message,
+                      textAlign: TextAlign.left,
+                      maxLines: lastMessageMaxLines,
+                      overflow: lastMessageTextOverflow,
+                      style: lastMessageTextStyle?.merge(
+                        highlightText ? highlightTextStyle : null,
                       ),
+                    ),
                     MessageType.voice => Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.mic, size: 14, color: iconColor),
-                          const SizedBox(width: 5),
-                          Flexible(
-                            child: Text(
-                              PackageStrings.currentLocale.voice,
-                              maxLines: lastMessageMaxLines,
-                              overflow: lastMessageTextOverflow,
-                              style: lastMessageTextStyle?.merge(
-                                highlightText ? highlightTextStyle : null,
-                              ),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.mic, size: 14, color: iconColor),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            PackageStrings.currentLocale.voice,
+                            maxLines: lastMessageMaxLines,
+                            overflow: lastMessageTextOverflow,
+                            style: lastMessageTextStyle?.merge(
+                              highlightText ? highlightTextStyle : null,
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
+                    ),
                     // Provides the view for the custom message type in
                     // `lastMessageTileBuilder`
                     MessageType.custom || null => const SizedBox.shrink(),

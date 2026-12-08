@@ -74,5 +74,5 @@ class ProfileCircleConfiguration {
 
   /// Progress indicator builder for network image
   final NetworkImageProgressIndicatorBuilder?
-      networkImageProgressIndicatorBuilder;
+  networkImageProgressIndicatorBuilder;
 }

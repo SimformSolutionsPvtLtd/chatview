@@ -15,59 +15,56 @@ void main() {
   final base = DateTime(2026, 10, 1, 12);
 
   Message plain(String id, String text, int hour) => Message(
-        id: id,
-        message: text,
-        createdAt: base.add(Duration(hours: hour)),
-        sentBy: '2',
-      );
+    id: id,
+    message: text,
+    createdAt: base.add(Duration(hours: hour)),
+    sentBy: '2',
+  );
 
   /// Newest message replies to [targetId]; the other two stay on screen.
   List<Message> messagesReplyingTo(String targetId) => [
-        plain('0', 'target', 0),
-        plain('1', 'filler', 1),
-        Message(
-          id: '2',
-          message: 'the reply',
-          createdAt: base.add(const Duration(hours: 2)),
-          sentBy: '1',
-          replyMessage: ReplyMessage(
-            messageId: targetId,
-            message: 'target',
-            replyBy: '1',
-            replyTo: '2',
-          ),
-        ),
-      ];
+    plain('0', 'target', 0),
+    plain('1', 'filler', 1),
+    Message(
+      id: '2',
+      message: 'the reply',
+      createdAt: base.add(const Duration(hours: 2)),
+      sentBy: '1',
+      replyMessage: ReplyMessage(
+        messageId: targetId,
+        message: 'target',
+        replyBy: '1',
+        replyTo: '2',
+      ),
+    ),
+  ];
 
   ChatController controllerFor(List<Message> messages) => ChatController(
-        initialMessageList: messages,
-        scrollController: ScrollController(),
-        currentUser: ChatUser(id: '1', name: 'me'),
-        otherUsers: [ChatUser(id: '2', name: 'other')],
-      );
+    initialMessageList: messages,
+    scrollController: ScrollController(),
+    currentUser: ChatUser(id: '1', name: 'me'),
+    otherUsers: [ChatUser(id: '2', name: 'other')],
+  );
 
   Widget app(
     ChatController controller,
     OldReplyMessageFetchCallback loadOldReplyMessage,
-  ) =>
-      MaterialApp(
-        home: Scaffold(
-          body: ChatView(
-            chatController: controller,
-            chatViewState: ChatViewState.hasMessages,
-            featureActiveConfig: const FeatureActiveConfig(
-              enableTextField: false,
-            ),
-            repliedMessageConfig: RepliedMessageConfiguration(
-              loadOldReplyMessage: loadOldReplyMessage,
-              repliedMsgAutoScrollConfig: const RepliedMsgAutoScrollConfig(
-                highlightDuration: highlight,
-                highlightColor: highlightColor,
-              ),
-            ),
+  ) => MaterialApp(
+    home: Scaffold(
+      body: ChatView(
+        chatController: controller,
+        chatViewState: ChatViewState.hasMessages,
+        featureActiveConfig: const FeatureActiveConfig(enableTextField: false),
+        repliedMessageConfig: RepliedMessageConfiguration(
+          loadOldReplyMessage: loadOldReplyMessage,
+          repliedMsgAutoScrollConfig: const RepliedMsgAutoScrollConfig(
+            highlightDuration: highlight,
+            highlightColor: highlightColor,
           ),
         ),
-      );
+      ),
+    ),
+  );
 
   final highlighted = find.byWidgetPredicate(
     (w) =>
@@ -91,11 +88,11 @@ void main() {
 
   /// Taps the quoted text inside the reply preview, as a user would.
   Future<void> tapReplyPreview(WidgetTester tester) => tester.tap(
-        find.descendant(
-          of: find.byType(ReplyMessageWidget),
-          matching: find.text('target'),
-        ),
-      );
+    find.descendant(
+      of: find.byType(ReplyMessageWidget),
+      matching: find.text('target'),
+    ),
+  );
 
   /// Pumps in small steps until [finder] matches, so the check never lands
   /// after the highlight has already been cleared.

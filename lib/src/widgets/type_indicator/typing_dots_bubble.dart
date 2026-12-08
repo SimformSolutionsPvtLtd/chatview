@@ -26,7 +26,8 @@ class TypingDotsBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: chatBubbleConfig?.padding ??
+      padding:
+          chatBubbleConfig?.padding ??
           const EdgeInsets.fromLTRB(
             leftPadding3,
             0,
@@ -35,7 +36,8 @@ class TypingDotsBubble extends StatelessWidget {
           ),
       margin: chatBubbleConfig?.margin ?? const EdgeInsets.fromLTRB(5, 0, 6, 2),
       decoration: BoxDecoration(
-        borderRadius: chatBubbleConfig?.borderRadius ??
+        borderRadius:
+            chatBubbleConfig?.borderRadius ??
             BorderRadius.circular(replyBorderRadius2),
         color: chatBubbleConfig?.color ?? Colors.grey.shade500,
       ),

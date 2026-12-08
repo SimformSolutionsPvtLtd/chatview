@@ -118,8 +118,8 @@ class ReactionPopupState extends State<ReactionPopup>
             left: _xCoordinate + toolTipWidth > deviceWidth
                 ? deviceWidth - toolTipWidth
                 : centeredLeft < 0
-                    ? 0
-                    : centeredLeft,
+                ? 0
+                : centeredLeft,
             child: SizedBox(
               width: toolTipWidth,
               child: ScaleTransition(
@@ -144,10 +144,7 @@ class ReactionPopupState extends State<ReactionPopup>
           userId: currentUser!.id,
         );
       }
-      reactionPopupConfig?.userReactionCallback?.call(
-        _message!,
-        emoji,
-      );
+      reactionPopupConfig?.userReactionCallback?.call(_message!, emoji);
     }
   }
 
@@ -159,7 +156,8 @@ class ReactionPopupState extends State<ReactionPopup>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       setState(() {
-        final yPosition = yCoordinate -
+        final yPosition =
+            yCoordinate -
             (chatViewIW!.reactionPopupKey.currentContext?.size?.height ?? 0);
         _message = message;
         _xCoordinate = xCoordinate;

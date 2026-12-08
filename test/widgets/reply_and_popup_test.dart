@@ -71,8 +71,9 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
-  testWidgets('popup reaction goes to the message that was long-pressed',
-      (tester) async {
+  testWidgets('popup reaction goes to the message that was long-pressed', (
+    tester,
+  ) async {
     final controller = await _mount(tester);
 
     Future<void> longPress(String text) async {
@@ -97,8 +98,9 @@ void main() {
     expect(reactionOf('2')?.reactions, ['😂']);
   });
 
-  testWidgets('popup forgets the pressed message after it hides',
-      (tester) async {
+  testWidgets('popup forgets the pressed message after it hides', (
+    tester,
+  ) async {
     final controller = await _mount(tester);
 
     final g = await tester.startGesture(
@@ -114,8 +116,7 @@ void main() {
     // Hide, then show again without a new long-press, so no message is set.
     final showPopUp = ChatViewInheritedWidget.of(
       tester.element(find.byType(ChatGroupedListWidget)),
-    )!
-        .showPopUp;
+    )!.showPopUp;
     showPopUp.value = false;
     await tester.pump();
     showPopUp.value = true;
@@ -125,8 +126,9 @@ void main() {
     await tester.tap(find.text('👍'));
     await tester.pumpAndSettle();
 
-    final reaction =
-        controller.initialMessageList.firstWhere((m) => m.id == '0').reaction;
+    final reaction = controller.initialMessageList
+        .firstWhere((m) => m.id == '0')
+        .reaction;
     expect(reaction.reactions, isEmpty);
   });
 }

@@ -36,7 +36,7 @@ class _EndMessageFooterState extends State<EndMessageFooter>
         if (widget.typingIndicatorNotifier case final notifier?)
           ValueListenableBuilder(
             valueListenable: notifier,
-            builder: (_, showIndicator, __) => TypingIndicator(
+            builder: (_, showIndicator, _) => TypingIndicator(
               typeIndicatorConfig: chatListConfig.typeIndicatorConfig,
               chatBubbleConfig:
                   chatListConfig.chatBubbleConfig?.inComingChatBubbleConfig,

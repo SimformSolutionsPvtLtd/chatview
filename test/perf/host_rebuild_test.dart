@@ -67,12 +67,10 @@ void main() {
     return counter;
   }
 
-  testWidgets('host rebuild with the same configs does not notify',
-      (tester) async {
-    final counter = await pumpHost(
-      tester,
-      bubble: () => sharedBubble,
-    );
+  testWidgets('host rebuild with the same configs does not notify', (
+    tester,
+  ) async {
+    final counter = await pumpHost(tester, bubble: () => sharedBubble);
     _setState(() {});
     await tester.pump();
     expect(counter[0], 0);
@@ -80,10 +78,7 @@ void main() {
   });
 
   testWidgets('host rebuild with a changed config does notify', (tester) async {
-    final counter = await pumpHost(
-      tester,
-      bubble: ChatBubbleConfiguration.new,
-    );
+    final counter = await pumpHost(tester, bubble: ChatBubbleConfiguration.new);
     _setState(() {});
     await tester.pump();
     expect(counter[0], 1);

@@ -59,9 +59,7 @@ class CustomMessageView extends StatelessWidget {
               // Room for the chip to hang below the child, like the other
               // message types.
               Padding(
-                padding: EdgeInsets.only(
-                  bottom: reactionsNotEmpty ? 15 : 0,
-                ),
+                padding: EdgeInsets.only(bottom: reactionsNotEmpty ? 15 : 0),
                 child: customChild,
               ),
               if (reactionsNotEmpty)

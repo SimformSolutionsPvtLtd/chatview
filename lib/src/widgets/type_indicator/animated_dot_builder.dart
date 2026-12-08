@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../models/config_models/chat_view/type_indicator/type_indicator_configuration.dart';
 

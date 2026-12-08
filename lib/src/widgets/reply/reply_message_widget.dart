@@ -22,7 +22,7 @@
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../inherited_widgets/chat_view_inherited_widget.dart';
 import '../../models/config_models/chat_view/reply/replied_message_configuration.dart';

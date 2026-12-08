@@ -23,12 +23,16 @@ dependencies:
   # latest release, letting apps pick any 4.x version their other packages need.
   cached_network_image: ^4.0.0
   chatview_utils: 3.1.0
+  # Any cupertino_ui 1.x works with chatview.
+  cupertino_ui: ^1.0.0
 
   emoji_picker_flutter: 4.5.4
   flutter:
     sdk: flutter
   image_picker: 1.2.4
   intl: 0.20.3
+  # Any material_ui 1.x works with chatview.
+  material_ui: ^1.0.0
   url_launcher: 6.3.3
 
 dev_dependencies:

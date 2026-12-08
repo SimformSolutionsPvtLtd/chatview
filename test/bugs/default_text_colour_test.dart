@@ -1,5 +1,5 @@
 import 'package:chatview/chatview.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Without a `textStyle`, typed text must be readable on the field's fill.

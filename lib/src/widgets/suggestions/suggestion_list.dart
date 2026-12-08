@@ -25,7 +25,7 @@ import 'dart:math' as math;
 
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../extensions/extensions.dart';

@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart' show Color, Widget;
+import 'package:flutter/widgets.dart' show Color, Widget;
 
 class ImagePickerIconsConfiguration {
   const ImagePickerIconsConfiguration({

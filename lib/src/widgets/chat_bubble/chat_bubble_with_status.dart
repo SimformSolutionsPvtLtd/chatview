@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Lays out a chat [bubble] with its optional [statusIndicator] beside it.
 class ChatBubbleWithStatus extends StatelessWidget {

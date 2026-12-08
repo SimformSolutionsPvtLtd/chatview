@@ -21,7 +21,7 @@
  */
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import 'reply_icon.dart';

@@ -19,6 +19,21 @@ void main() {
     expect(TargetPlatform.macOS.isNativeMobile, isFalse);
   });
 
+  // kIsWeb is a compile-time constant, so the web case cannot run on the VM.
+  test('supportsVoiceMessages is true on Android, iOS and macOS only', () {
+    for (final platform in TargetPlatform.values) {
+      expect(
+        platform.supportsVoiceMessages,
+        {
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+          TargetPlatform.macOS,
+        }.contains(platform),
+        reason: '$platform',
+      );
+    }
+  });
+
   testWidgets('an action button without onPressed is disabled', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(

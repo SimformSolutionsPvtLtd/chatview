@@ -193,7 +193,7 @@ enum PlayerMode {
   /// Multiple audios can be played simultaneously.
   ///
   /// Note: Starting recording will not affect any currently playing audio.
-  multi;
+  multi,
 }
 
 /// Extension methods for PlayerMode enum.
@@ -214,7 +214,7 @@ enum VoiceDurationFormat {
   mmss,
 
   /// Displays as H:MM:SS if hour > 0, otherwise MM:SS.
-  adaptive;
+  adaptive,
 }
 
 /// Extension methods for [VoiceDurationFormat].
@@ -238,11 +238,11 @@ extension MessageStatusExtension on MessageStatus {
   }
 
   IconData get statusIcon => switch (this) {
-        MessageStatus.pending => Icons.access_time,
-        MessageStatus.delivered => Icons.check,
-        MessageStatus.read => Icons.done_all,
-        MessageStatus.undelivered => Icons.error_outline,
-      };
+    MessageStatus.pending => Icons.access_time,
+    MessageStatus.delivered => Icons.check,
+    MessageStatus.read => Icons.done_all,
+    MessageStatus.undelivered => Icons.error_outline,
+  };
 }
 
 /// Keys of the message list items that are not a message or a date separator.

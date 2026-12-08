@@ -10,18 +10,18 @@ import 'package:flutter_test/flutter_test.dart';
 /// height must survive the host app rebuilding [ChatView].
 void main() {
   ChatController newController() => ChatController(
-        initialMessageList: [
-          Message(
-            id: '0',
-            message: 'hello',
-            createdAt: DateTime(2026, 10, 1, 12),
-            sentBy: '2',
-          ),
-        ],
-        scrollController: ScrollController(),
-        currentUser: ChatUser(id: '1', name: 'me'),
-        otherUsers: [ChatUser(id: '2', name: 'other')],
-      );
+    initialMessageList: [
+      Message(
+        id: '0',
+        message: 'hello',
+        createdAt: DateTime(2026, 10, 1, 12),
+        sentBy: '2',
+      ),
+    ],
+    scrollController: ScrollController(),
+    currentUser: ChatUser(id: '1', name: 'me'),
+    otherUsers: [ChatUser(id: '2', name: 'other')],
+  );
 
   Widget host(ChatController controller, void Function(StateSetter) onSet) =>
       MaterialApp(
@@ -33,25 +33,26 @@ void main() {
               return ChatView(
                 chatController: controller,
                 chatViewState: ChatViewState.hasMessages,
-                featureActiveConfig:
-                    const FeatureActiveConfig(enableTextField: false),
+                featureActiveConfig: const FeatureActiveConfig(
+                  enableTextField: false,
+                ),
               );
             },
           ),
         ),
       );
 
-  testWidgets('popup state and text field height survive a host rebuild',
-      (tester) async {
+  testWidgets('popup state and text field height survive a host rebuild', (
+    tester,
+  ) async {
     final controller = newController();
     late StateSetter rebuildHost;
 
     await tester.pumpWidget(host(controller, (s) => rebuildHost = s));
     await tester.pumpAndSettle();
 
-    ChatViewInheritedWidget inherited() => tester.widget(
-          find.byType(ChatViewInheritedWidget),
-        );
+    ChatViewInheritedWidget inherited() =>
+        tester.widget(find.byType(ChatViewInheritedWidget));
 
     final before = inherited();
     before.showPopUp.value = true;
@@ -61,8 +62,11 @@ void main() {
     await tester.pump();
 
     final after = inherited();
-    expect(after.showPopUp, same(before.showPopUp),
-        reason: 'the popup notifier is recreated on every host rebuild');
+    expect(
+      after.showPopUp,
+      same(before.showPopUp),
+      reason: 'the popup notifier is recreated on every host rebuild',
+    );
     expect(after.chatTextFieldHeight, same(before.chatTextFieldHeight));
     expect(after.reactionPopupKey, same(before.reactionPopupKey));
     expect(after.showPopUp.value, isTrue);
@@ -73,8 +77,9 @@ void main() {
   });
 
   // Checks of the user-visible effect and of disposal, not assumptions.
-  testWidgets('an open reaction popup stays open after a host rebuild',
-      (tester) async {
+  testWidgets('an open reaction popup stays open after a host rebuild', (
+    tester,
+  ) async {
     final controller = newController();
     late StateSetter rebuildHost;
     await tester.pumpWidget(host(controller, (s) => rebuildHost = s));
@@ -93,8 +98,9 @@ void main() {
     expect(popupOpen(), isTrue, reason: 'host rebuild closed the popup');
   });
 
-  testWidgets('both notifiers are disposed when ChatView is removed',
-      (tester) async {
+  testWidgets('both notifiers are disposed when ChatView is removed', (
+    tester,
+  ) async {
     final controller = newController();
     await tester.pumpWidget(host(controller, (_) {}));
     await tester.pumpAndSettle();
@@ -106,8 +112,11 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     // A disposed ChangeNotifier asserts when a listener is added.
-    expect(() => inherited.showPopUp.addListener(() {}), throwsFlutterError,
-        reason: 'showPopUp not disposed');
+    expect(
+      () => inherited.showPopUp.addListener(() {}),
+      throwsFlutterError,
+      reason: 'showPopUp not disposed',
+    );
     expect(
       () => inherited.chatTextFieldHeight.addListener(() {}),
       throwsFlutterError,
@@ -118,8 +127,9 @@ void main() {
   // reactionPopupKey: ReactionPopupState keeps the long-pressed message and
   // the popup position, so a new key (new State) loses both. The flag is set
   // again by hand after the rebuild to isolate the key from showPopUp.
-  testWidgets('reaction popup keeps its message and position after a rebuild',
-      (tester) async {
+  testWidgets('reaction popup keeps its message and position after a rebuild', (
+    tester,
+  ) async {
     final controller = newController();
     late StateSetter rebuildHost;
     await tester.pumpWidget(host(controller, (s) => rebuildHost = s));
@@ -133,23 +143,31 @@ void main() {
     await tester.pumpAndSettle();
     // On the fixed code this is a no-op, the popup is still open.
     tester
-        .widget<ChatViewInheritedWidget>(find.byType(ChatViewInheritedWidget))
-        .showPopUp
-        .value = true;
+            .widget<ChatViewInheritedWidget>(
+              find.byType(ChatViewInheritedWidget),
+            )
+            .showPopUp
+            .value =
+        true;
     await tester.pumpAndSettle();
 
-    expect(tester.getTopLeft(find.text(heart)), popupBefore,
-        reason: 'popup position was reset');
+    expect(
+      tester.getTopLeft(find.text(heart)),
+      popupBefore,
+      reason: 'popup position was reset',
+    );
     await tester.tap(find.text(heart));
     await tester.pumpAndSettle();
-    expect(controller.initialMessageList.first.reaction.reactions, [heart],
-        reason: 'the long-pressed message was forgotten, tap did nothing');
+    expect(controller.initialMessageList.first.reaction.reactions, [
+      heart,
+    ], reason: 'the long-pressed message was forgotten, tap did nothing');
   });
 
   // chatTextFieldHeight: the list reserves this much bottom padding above the
   // text field.
-  testWidgets('list bottom padding does not reset on a host rebuild',
-      (tester) async {
+  testWidgets('list bottom padding does not reset on a host rebuild', (
+    tester,
+  ) async {
     final controller = newController();
     late StateSetter rebuildHost;
     await tester.pumpWidget(
@@ -172,14 +190,21 @@ void main() {
     await tester.enterText(find.byType(TextField), 'one\ntwo\nthree\nfour');
     await tester.pumpAndSettle();
 
-    double bottomPadding() => (tester
-            .widget<SliverPadding>(find.descendant(
-              of: find.byType(ChatGroupedListWidget),
-              matching: find.byType(SliverPadding, skipOffstage: false),
-              skipOffstage: false,
-            ))
-            .padding as EdgeInsets)
-        .bottom;
+    double bottomPadding() =>
+        (tester
+                    .widget<SliverPadding>(
+                      find.descendant(
+                        of: find.byType(ChatGroupedListWidget),
+                        matching: find.byType(
+                          SliverPadding,
+                          skipOffstage: false,
+                        ),
+                        skipOffstage: false,
+                      ),
+                    )
+                    .padding
+                as EdgeInsets)
+            .bottom;
 
     double fieldHeight() => tester
         .widget<ChatViewInheritedWidget>(find.byType(ChatViewInheritedWidget))
@@ -190,8 +215,11 @@ void main() {
     final before = bottomPadding();
     rebuildHost(() {});
     await tester.pump();
-    expect(bottomPadding(), before,
-        reason: 'bottom padding dropped to 0 for a frame after the rebuild');
+    expect(
+      bottomPadding(),
+      before,
+      reason: 'bottom padding dropped to 0 for a frame after the rebuild',
+    );
     await tester.pumpAndSettle();
     expect(bottomPadding(), fieldHeight());
   });

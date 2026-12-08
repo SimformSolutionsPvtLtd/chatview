@@ -4,8 +4,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('rebuilds a bubble only when its signature changes',
-      (tester) async {
+  testWidgets('rebuilds a bubble only when its signature changes', (
+    tester,
+  ) async {
     final message = Message(
       id: '1',
       message: 'hi',
@@ -15,20 +16,22 @@ void main() {
     var builds = 0;
 
     Future<void> pump({bool lastInGroup = true, bool lastMessage = true}) =>
-        tester.pumpWidget(MessageRebuildGate(
-          signature: MessageSignature(
-            message: message,
-            slideAnimation: null,
-            isFirstInGroup: true,
-            isLastInGroup: lastInGroup,
-            enableScrollToRepliedMsg: false,
-            isLastMessage: lastMessage,
+        tester.pumpWidget(
+          MessageRebuildGate(
+            signature: MessageSignature(
+              message: message,
+              slideAnimation: null,
+              isFirstInGroup: true,
+              isLastInGroup: lastInGroup,
+              enableScrollToRepliedMsg: false,
+              isLastMessage: lastMessage,
+            ),
+            builder: () {
+              builds++;
+              return const SizedBox();
+            },
           ),
-          builder: () {
-            builds++;
-            return const SizedBox();
-          },
-        ));
+        );
 
     await pump();
     await pump();
@@ -50,20 +53,22 @@ void main() {
 
     // A replaced instance (even with equal data) must rebuild.
     final copy = message.copyWith();
-    await tester.pumpWidget(MessageRebuildGate(
-      signature: MessageSignature(
-        message: copy,
-        slideAnimation: null,
-        isFirstInGroup: true,
-        isLastInGroup: false,
-        enableScrollToRepliedMsg: false,
-        isLastMessage: true,
+    await tester.pumpWidget(
+      MessageRebuildGate(
+        signature: MessageSignature(
+          message: copy,
+          slideAnimation: null,
+          isFirstInGroup: true,
+          isLastInGroup: false,
+          enableScrollToRepliedMsg: false,
+          isLastMessage: true,
+        ),
+        builder: () {
+          builds++;
+          return const SizedBox();
+        },
       ),
-      builder: () {
-        builds++;
-        return const SizedBox();
-      },
-    ));
+    );
     expect(builds, 6, reason: 'new Message instance');
   });
 }

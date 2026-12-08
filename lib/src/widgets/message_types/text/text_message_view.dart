@@ -100,11 +100,9 @@ class TextMessageView extends StatelessWidget {
           color: isMessageBySender ? Colors.white70 : Colors.black54,
         )
         .merge(_messageTimeTextStyle);
-    final effectiveTextStyle = _textStyle ??
-        textTheme.bodyMedium?.copyWith(
-          color: Colors.white,
-          fontSize: 16,
-        ) ??
+    final effectiveTextStyle =
+        _textStyle ??
+        textTheme.bodyMedium?.copyWith(color: Colors.white, fontSize: 16) ??
         const TextStyle(color: Colors.white, fontSize: 16);
     final baseWidget = extractedUrls.isNotEmpty
         ? LinkPreview(
@@ -113,15 +111,9 @@ class TextMessageView extends StatelessWidget {
             extractedUrls: extractedUrls,
             normalTextStyle: effectiveTextStyle,
           )
-        : Text(
-            textMessage,
-            style: effectiveTextStyle,
-          );
+        : Text(textMessage, style: effectiveTextStyle);
     final messageWidget = isSelectable
-        ? CustomSelectionArea(
-            config: textSelectionConfig,
-            child: baseWidget,
-          )
+        ? CustomSelectionArea(config: textSelectionConfig, child: baseWidget)
         : baseWidget;
 
     // Inline clock/tick next to the time; a custom receiptsBuilder replaces it
@@ -136,7 +128,8 @@ class TextMessageView extends StatelessWidget {
     final content = showTimeInChatBubble || showInBubbleReceipt
         ? LayoutBuilder(
             builder: (context, constraints) {
-              final canShowInSingleLine = extractedUrls.isEmpty &&
+              final canShowInSingleLine =
+                  extractedUrls.isEmpty &&
                   !textMessage.contains('\n') &&
                   _canRenderTimeInSingleLine(
                     context: context,
@@ -151,8 +144,8 @@ class TextMessageView extends StatelessWidget {
                     // the 4px gap between the time and the icon.
                     extraTrailingWidth: showInBubbleReceipt
                         ? clockToTickIconSize +
-                            2 * clockToTickIconPadding +
-                            (showTimeInChatBubble ? 4 : 0)
+                              2 * clockToTickIconPadding +
+                              (showTimeInChatBubble ? 4 : 0)
                         : 0,
                   );
 
@@ -203,15 +196,15 @@ class TextMessageView extends StatelessWidget {
           child: content,
           builder: (context, highlighted, child) => Container(
             constraints: BoxConstraints(
-              maxWidth: chatBubbleMaxWidth ??
+              maxWidth:
+                  chatBubbleMaxWidth ??
                   context.widthFraction(sizeFraction: 0.75),
             ),
-            padding: _padding ??
-                const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-            margin: _margin ??
+            padding:
+                _padding ??
+                const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            margin:
+                _margin ??
                 EdgeInsets.fromLTRB(
                   5,
                   0,
@@ -264,22 +257,24 @@ class TextMessageView extends StatelessWidget {
     String message,
     bool showTimeInChatBubble,
   ) {
-    final config =
-        isMessageBySender ? outgoingChatBubbleConfig : inComingChatBubbleConfig;
+    final config = isMessageBySender
+        ? outgoingChatBubbleConfig
+        : inComingChatBubbleConfig;
     if (config?.borderRadius != null) return config!.borderRadius!;
 
     final r =
         (showTimeInChatBubble && message.length < (isMessageBySender ? 37 : 29))
-            ? replyBorderRadius1
-            : replyBorderRadius2;
+        ? replyBorderRadius1
+        : replyBorderRadius2;
 
     final groupingEnabled = featureActiveConfig?.enableMessageGrouping ?? true;
     final standalone = isFirstInGroup && isLastInGroup;
     if (!groupingEnabled || standalone) return BorderRadius.circular(r);
 
-    final small = (featureActiveConfig?.chainedCornerRadius ??
-            (r * messageGroupCornerRadiusFactor))
-        .clamp(0.0, r);
+    final small =
+        (featureActiveConfig?.chainedCornerRadius ??
+                (r * messageGroupCornerRadiusFactor))
+            .clamp(0.0, r);
 
     // Sender → reduce only right-side corners (avatar is on the right).
     // Receiver → reduce only left-side corners (avatar is on the left).
@@ -348,7 +343,8 @@ class TextMessageView extends StatelessWidget {
       textScaler: textScaler,
     )..layout(maxWidth: availableForMessage);
 
-    final fits = !messagePainter.didExceedMaxLines &&
+    final fits =
+        !messagePainter.didExceedMaxLines &&
         messagePainter.width <= availableForMessage;
 
     messagePainter.dispose();

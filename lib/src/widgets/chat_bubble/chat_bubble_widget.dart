@@ -93,10 +93,13 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
 
   void _updateIsOutsideBubbleEmoji() {
     final message = widget.message;
-    _isOutsideBubbleEmoji = message.messageType.isText &&
+    _isOutsideBubbleEmoji =
+        message.messageType.isText &&
         message.message.isOutsideBubbleEmoji(
           _chatListConfig
-              .messageConfig?.emojiMessageConfig?.maxOutSideBubbleEmojis,
+              .messageConfig
+              ?.emojiMessageConfig
+              ?.maxOutSideBubbleEmojis,
         );
   }
 
@@ -136,7 +139,8 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
         featureActiveConfig?.showTimeInChatBubble ?? false;
 
     // Use swipe-to-see-time only when in-bubble timestamps are not active.
-    final useSwipeToSeeTime = !showTimeInChatBubble &&
+    final useSwipeToSeeTime =
+        !showTimeInChatBubble &&
         (featureActiveConfig?.enableSwipeToSeeTime ?? true);
 
     final profileCircleConfig = _chatListConfig.profileCircleConfig;
@@ -188,8 +192,9 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
 
   void onRightSwipe() {
     if (maxDuration != null && widget.message.voiceMessageDuration == null) {
-      widget.message.voiceMessageDuration =
-          Duration(milliseconds: maxDuration!);
+      widget.message.voiceMessageDuration = Duration(
+        milliseconds: maxDuration!,
+      );
     }
     _chatListConfig.swipeToReplyConfig?.onRightSwipe?.call(
       widget.message.message,
@@ -200,8 +205,9 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
 
   void onLeftSwipe() {
     if (maxDuration != null && widget.message.voiceMessageDuration == null) {
-      widget.message.voiceMessageDuration =
-          Duration(milliseconds: maxDuration!);
+      widget.message.voiceMessageDuration = Duration(
+        milliseconds: maxDuration!,
+      );
     }
     _chatListConfig.swipeToReplyConfig?.onLeftSwipe?.call(
       widget.message.message,

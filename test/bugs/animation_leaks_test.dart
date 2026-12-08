@@ -20,16 +20,18 @@ void main() {
   LeakTesting.settings = LeakTesting.settings.withIgnoredAll();
   LeakTesting.enable();
 
-  Widget app(Widget child) =>
-      MaterialApp(home: Scaffold(body: Center(child: child)));
+  Widget app(Widget child) => MaterialApp(
+    home: Scaffold(body: Center(child: child)),
+  );
 
   final labelFade = find.descendant(
     of: find.byType(SendingTextLabel),
     matching: find.byType(FadeTransition),
   );
 
-  testWidgets('a label built already sent shows no text and no animation',
-      (tester) async {
+  testWidgets('a label built already sent shows no text and no animation', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       app(const SendingTextLabel(MessageStatus.read, color: Colors.grey)),
     );
@@ -39,8 +41,9 @@ void main() {
     expect(tester.binding.hasScheduledFrame, isFalse);
   });
 
-  testWidgets('a pending label collapses once the message is sent',
-      (tester) async {
+  testWidgets('a pending label collapses once the message is sent', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       app(const SendingTextLabel(MessageStatus.pending, color: Colors.grey)),
     );
@@ -52,12 +55,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     final align = tester.widget<Align>(
-      find
-          .ancestor(
-            of: labelFade,
-            matching: find.byType(Align),
-          )
-          .first,
+      find.ancestor(of: labelFade, matching: find.byType(Align)).first,
     );
     expect(align.heightFactor, 0);
   });
@@ -80,13 +78,13 @@ void main() {
   testWidgets('a custom typing indicator runs no dot tickers', (tester) async {
     const custom = Key('custom');
     Widget indicator({required bool show}) => app(
-          TypingIndicator(
-            showIndicator: show,
-            typeIndicatorConfig: const TypeIndicatorConfiguration(
-              customIndicator: SizedBox(key: custom, width: 20, height: 20),
-            ),
-          ),
-        );
+      TypingIndicator(
+        showIndicator: show,
+        typeIndicatorConfig: const TypeIndicatorConfiguration(
+          customIndicator: SizedBox(key: custom, width: 20, height: 20),
+        ),
+      ),
+    );
 
     await tester.pumpWidget(indicator(show: true));
     // Would time out if the repeating dot controllers were running.
@@ -116,26 +114,24 @@ void main() {
     await tester.pumpAndSettle();
   }, experimentalLeakTesting: leakTracked);
 
-  testWidgets('rebuilding AutoAnimateSliverList mid-move leaks nothing',
-      (tester) async {
+  testWidgets('rebuilding AutoAnimateSliverList mid-move leaks nothing', (
+    tester,
+  ) async {
     final controller = AutoAnimateSliverListController<String>(
       items: ['a', 'b'],
       itemKeyExtractor: (item) => item,
     );
     Widget list(List<String> items) => MaterialApp(
-          home: CustomScrollView(
-            slivers: [
-              AutoAnimateSliverList<String>(
-                items: items,
-                controller: controller,
-                builder: (_, __, ___, item) => SizedBox(
-                  height: 40,
-                  child: Text(item),
-                ),
-              ),
-            ],
+      home: CustomScrollView(
+        slivers: [
+          AutoAnimateSliverList<String>(
+            items: items,
+            controller: controller,
+            builder: (_, _, _, item) => SizedBox(height: 40, child: Text(item)),
           ),
-        );
+        ],
+      ),
+    );
 
     await tester.pumpWidget(list(['a', 'b']));
     // Reorder, then rebuild a few times while the items move.
@@ -169,12 +165,13 @@ void main() {
 
   group('default typing dots', () {
     Widget indicator({required bool show, Widget? custom}) => app(
-          TypingIndicator(
-            showIndicator: show,
-            typeIndicatorConfig:
-                TypeIndicatorConfiguration(customIndicator: custom),
-          ),
-        );
+      TypingIndicator(
+        showIndicator: show,
+        typeIndicatorConfig: TypeIndicatorConfiguration(
+          customIndicator: custom,
+        ),
+      ),
+    );
 
     testWidgets('stop ticking once hidden', (tester) async {
       await tester.pumpWidget(indicator(show: true));
@@ -198,8 +195,9 @@ void main() {
       expect(tester.binding.hasScheduledFrame, isTrue);
     });
 
-    testWidgets('follow a custom indicator added or removed while shown',
-        (tester) async {
+    testWidgets('follow a custom indicator added or removed while shown', (
+      tester,
+    ) async {
       const custom = SizedBox(width: 20, height: 20);
       await tester.pumpWidget(indicator(show: true, custom: custom));
       await tester.pumpAndSettle();
@@ -217,24 +215,25 @@ void main() {
     });
   });
 
-  testWidgets('an image preview keeps its key when the payload changes',
-      (tester) async {
+  testWidgets('an image preview keeps its key when the payload changes', (
+    tester,
+  ) async {
     Widget preview(String payload) => app(
-          LastMessageView(
-            unreadCount: 0,
-            lastMessage: Message(
-              id: '1',
-              message: payload,
-              createdAt: DateTime(2026),
-              sentBy: '2',
-              messageType: MessageType.image,
-            ),
-            lastMessageType: MessageType.image,
-            showStatusIcon: false,
-            statusConfig: const LastMessageStatusConfig(),
-            iconColor: Colors.grey,
-          ),
-        );
+      LastMessageView(
+        unreadCount: 0,
+        lastMessage: Message(
+          id: '1',
+          message: payload,
+          createdAt: DateTime(2026),
+          sentBy: '2',
+          messageType: MessageType.image,
+        ),
+        lastMessageType: MessageType.image,
+        showStatusIcon: false,
+        statusConfig: const LastMessageStatusConfig(),
+        iconColor: Colors.grey,
+      ),
+    );
 
     await tester.pumpWidget(preview('data:image/png;base64,AAAA'));
     await tester.pumpWidget(preview('data:image/png;base64,BBBB'));

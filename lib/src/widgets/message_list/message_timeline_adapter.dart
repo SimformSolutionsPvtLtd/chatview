@@ -66,8 +66,10 @@ class MessageTimelineAdapter {
   ///
   /// Nothing to dispose: [stream] only maps the controller's existing stream.
   /// The `StreamBuilder` cancels its own subscription.
-  late final Stream<MessageTimeline> stream =
-      controller.messageStreamController.stream.map(timelineFrom);
+  late final Stream<MessageTimeline> stream = controller
+      .messageStreamController
+      .stream
+      .map(timelineFrom);
 
   /// The current messages as a timeline.
   ///
@@ -128,8 +130,8 @@ class MessageTimelineAdapter {
     final elements = reversed
         ? messages.reversed.toList()
         : sorted
-            ? messages.toList()
-            : _stableSort(messages);
+        ? messages.toList()
+        : _stableSort(messages);
     return order.isAsc ? elements : elements.reversed.toList();
   }
 
@@ -137,9 +139,8 @@ class MessageTimelineAdapter {
   /// their incoming order, the same as the `reversed` path above, so a later
   /// arrival counts as newer ([List.sort] alone is not stable).
   List<Message> _stableSort(List<Message> messages) {
-    final indexed = [
-      for (var i = 0; i < messages.length; i++) (i, messages[i]),
-    ]..sort((a, b) {
+    final indexed = [for (var i = 0; i < messages.length; i++) (i, messages[i])]
+      ..sort((a, b) {
         final c = sorter(a.$2, b.$2);
         return c != 0 ? c : b.$1.compareTo(a.$1);
       });

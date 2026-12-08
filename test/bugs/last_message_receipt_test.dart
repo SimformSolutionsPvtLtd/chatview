@@ -9,12 +9,12 @@ void main() {
   final base = DateTime(2026, 10, 1, 12);
 
   Message mine(String id, int minute) => Message(
-        id: id,
-        message: 'message $id',
-        createdAt: base.add(Duration(minutes: minute)),
-        sentBy: '1',
-        status: MessageStatus.delivered,
-      );
+    id: id,
+    message: 'message $id',
+    createdAt: base.add(Duration(minutes: minute)),
+    sentBy: '1',
+    status: MessageStatus.delivered,
+  );
 
   for (final order in GroupedListOrder.values) {
     for (final sortEnable in [false, true]) {

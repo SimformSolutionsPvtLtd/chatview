@@ -34,8 +34,9 @@ void main() {
     return tester.widget<TextField>(find.byType(TextField));
   }
 
-  testWidgets('default fill gets dark text, not white on white',
-      (tester) async {
+  testWidgets('default fill gets dark text, not white on white', (
+    tester,
+  ) async {
     final field = await mount(tester);
     expect(field.style!.color, isNot(Colors.white));
     expect(

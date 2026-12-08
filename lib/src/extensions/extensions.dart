@@ -101,8 +101,9 @@ extension TimeDifference on DateTime {
   static final Map<String, DateFormat> _dateFormatCache = {};
 
   static DateFormat _cachedDateFormat(String pattern) =>
-      _dateFormatCache['${Intl.getCurrentLocale()}|$pattern'] ??=
-          DateFormat(pattern);
+      _dateFormatCache['${Intl.getCurrentLocale()}|$pattern'] ??= DateFormat(
+        pattern,
+      );
 
   /// The date and time getters show local time, like the date separators.
   /// `toLocal` on a local date is a no-op.
@@ -139,9 +140,11 @@ extension TimeDifference on DateTime {
   int calendarDaysUntil(DateTime other) {
     final a = toLocal();
     final b = other.toLocal();
-    return DateTime.utc(b.year, b.month, b.day)
-        .difference(DateTime.utc(a.year, a.month, a.day))
-        .inDays;
+    return DateTime.utc(
+      b.year,
+      b.month,
+      b.day,
+    ).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
   }
 }
 
@@ -394,18 +397,18 @@ extension MuteStatusExtension on MuteStatus {
   /// - `MuteStatus.unmuted` -> `PackageStrings.currentLocale.unmute`
   /// {@endtemplate}
   String get menuName => switch (this) {
-        MuteStatus.muted => PackageStrings.currentLocale.mute,
-        MuteStatus.unmuted => PackageStrings.currentLocale.unmute,
-      };
+    MuteStatus.muted => PackageStrings.currentLocale.mute,
+    MuteStatus.unmuted => PackageStrings.currentLocale.unmute,
+  };
 
   /// {@template chatview.extensions.MuteStatus.iconData}
   /// - `MuteStatus.muted` -> `Icons.notifications_off_outlined`
   /// - `MuteStatus.unmuted` -> `Icons.notifications_outlined`
   /// {@endtemplate}
   IconData get iconData => switch (this) {
-        MuteStatus.muted => Icons.notifications_off_outlined,
-        MuteStatus.unmuted => Icons.notifications_outlined,
-      };
+    MuteStatus.muted => Icons.notifications_off_outlined,
+    MuteStatus.unmuted => Icons.notifications_outlined,
+  };
 }
 
 /// Extension for [PinStatus] providing utilities
@@ -426,18 +429,18 @@ extension PinStatusExtension on PinStatus {
   /// - `PinStatus.unpinned` -> `PackageStrings.currentLocale.unpin`
   /// {@endtemplate}
   String get menuName => switch (this) {
-        PinStatus.pinned => PackageStrings.currentLocale.pin,
-        PinStatus.unpinned => PackageStrings.currentLocale.unpin,
-      };
+    PinStatus.pinned => PackageStrings.currentLocale.pin,
+    PinStatus.unpinned => PackageStrings.currentLocale.unpin,
+  };
 
   /// {@template chatview.extensions.PinStatus.iconData}
   /// - `PinStatus.pinned` -> `Icons.push_pin`
   /// - `PinStatus.unpinned` -> `Icons.push_pin_outlined`
   /// {@endtemplate}
   IconData get iconData => switch (this) {
-        PinStatus.pinned => Icons.push_pin,
-        PinStatus.unpinned => Icons.push_pin_outlined,
-      };
+    PinStatus.pinned => Icons.push_pin,
+    PinStatus.unpinned => Icons.push_pin_outlined,
+  };
 }
 
 /// Extension for [UserActiveStatus] providing utilities
@@ -448,39 +451,35 @@ extension UserActiveStatusExtension on UserActiveStatus {
   /// - `UserActiveStatus.offline` -> `Colors.grey`
   /// {@endtemplate}
   Color get indicatorColor => switch (this) {
-        UserActiveStatus.online => Colors.green,
-        UserActiveStatus.offline => Colors.grey,
-      };
+    UserActiveStatus.online => Colors.green,
+    UserActiveStatus.offline => Colors.grey,
+  };
 }
 
 extension UserActiveStatusAlignmentExtension on UserActiveStatusAlignment {
   double? get right => switch (this) {
-        UserActiveStatusAlignment.bottomRight ||
-        UserActiveStatusAlignment.topRight =>
-          0,
-        _ => null,
-      };
+    UserActiveStatusAlignment.bottomRight ||
+    UserActiveStatusAlignment.topRight => 0,
+    _ => null,
+  };
 
   double? get left => switch (this) {
-        UserActiveStatusAlignment.bottomLeft ||
-        UserActiveStatusAlignment.topLeft =>
-          0,
-        _ => null,
-      };
+    UserActiveStatusAlignment.bottomLeft ||
+    UserActiveStatusAlignment.topLeft => 0,
+    _ => null,
+  };
 
   double? get top => switch (this) {
-        UserActiveStatusAlignment.topLeft ||
-        UserActiveStatusAlignment.topRight =>
-          0,
-        _ => null,
-      };
+    UserActiveStatusAlignment.topLeft ||
+    UserActiveStatusAlignment.topRight => 0,
+    _ => null,
+  };
 
   double? get bottom => switch (this) {
-        UserActiveStatusAlignment.bottomLeft ||
-        UserActiveStatusAlignment.bottomRight =>
-          0,
-        _ => null,
-      };
+    UserActiveStatusAlignment.bottomLeft ||
+    UserActiveStatusAlignment.bottomRight => 0,
+    _ => null,
+  };
 }
 
 extension AsyncSnapshotExtension<T> on AsyncSnapshot<List<T>> {
@@ -514,31 +513,28 @@ extension PlatformExtension on TargetPlatform {
 }
 
 extension CupertinoContextMenuActionExtension on CupertinoContextMenuAction {
-  PopupMenuItem<T> toPopUpMenuItem<T>({T? value, Color? errorColor}) =>
-      PopupMenuItem<T>(
-        value: value,
-        onTap: onPressed,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (trailingIcon case final icon?) ...[
-              Icon(
-                icon,
-                size: 18,
-                color: isDestructiveAction ? errorColor : null,
-              ),
-              const SizedBox(width: 8),
-            ],
-            Flexible(
-              child: DefaultTextStyle.merge(
-                child: child,
-                style:
-                    isDestructiveAction ? TextStyle(color: errorColor) : null,
-              ),
-            ),
-          ],
+  PopupMenuItem<T> toPopUpMenuItem<T>({
+    T? value,
+    Color? errorColor,
+  }) => PopupMenuItem<T>(
+    value: value,
+    onTap: onPressed,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (trailingIcon case final icon?) ...[
+          Icon(icon, size: 18, color: isDestructiveAction ? errorColor : null),
+          const SizedBox(width: 8),
+        ],
+        Flexible(
+          child: DefaultTextStyle.merge(
+            child: child,
+            style: isDestructiveAction ? TextStyle(color: errorColor) : null,
+          ),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 extension MessageStatusExtension on MessageStatus {
@@ -549,11 +545,11 @@ extension MessageStatusExtension on MessageStatus {
   /// - `MessageStatus.undelivered` -> `Icons.error_outline`
   /// {@endtemplate}
   IconData get icon => switch (this) {
-        MessageStatus.read => Icons.done_all,
-        MessageStatus.delivered => Icons.done_all,
-        MessageStatus.pending => Icons.schedule,
-        MessageStatus.undelivered => Icons.error_outline,
-      };
+    MessageStatus.read => Icons.done_all,
+    MessageStatus.delivered => Icons.done_all,
+    MessageStatus.pending => Icons.schedule,
+    MessageStatus.undelivered => Icons.error_outline,
+  };
 
   /// {@template chatview.extensions.MessageStatus.iconColor}
   /// - `MessageStatus.read` -> `Colors.green`
@@ -562,10 +558,10 @@ extension MessageStatusExtension on MessageStatus {
   /// - `MessageStatus.undelivered` -> `Colors.red`
   /// {@endtemplate}
   Color get iconColor => switch (this) {
-        MessageStatus.read => Colors.green,
-        MessageStatus.undelivered => Colors.red,
-        MessageStatus.delivered || MessageStatus.pending => Colors.grey,
-      };
+    MessageStatus.read => Colors.green,
+    MessageStatus.undelivered => Colors.red,
+    MessageStatus.delivered || MessageStatus.pending => Colors.grey,
+  };
 }
 
 extension MessageUrls on Message {

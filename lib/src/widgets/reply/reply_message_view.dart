@@ -34,14 +34,16 @@ class ReplyMessageView extends StatefulWidget {
 }
 
 class ReplyMessageViewState extends State<ReplyMessageView> {
-  final ValueNotifier<ReplyMessage> replyMessage =
-      ValueNotifier(const ReplyMessage());
+  final ValueNotifier<ReplyMessage> replyMessage = ValueNotifier(
+    const ReplyMessage(),
+  );
 
   ChatUser? currentUser;
 
   ChatUser? get repliedUser => replyMessage.value.replyTo.isNotEmpty
-      ? context.chatViewIW?.chatController
-          .getUserFromId(replyMessage.value.replyTo)
+      ? context.chatViewIW?.chatController.getUserFromId(
+          replyMessage.value.replyTo,
+        )
       : null;
 
   String get _replyTo => replyMessage.value.replyTo == currentUser?.id
@@ -77,17 +79,14 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
         return widget.builder?.call(context, state) ??
             Container(
               decoration: BoxDecoration(
-                color: widget.sendMessageConfig?.textFieldBackgroundColor ??
+                color:
+                    widget.sendMessageConfig?.textFieldBackgroundColor ??
                     Colors.white,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(14),
                 ),
               ),
-              margin: const EdgeInsets.only(
-                bottom: 17,
-                right: 0.4,
-                left: 0.4,
-              ),
+              margin: const EdgeInsets.only(bottom: 17, right: 0.4, left: 0.4),
               padding: const EdgeInsets.fromLTRB(
                 leftPadding,
                 leftPadding,
@@ -96,12 +95,10 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
               ),
               child: Container(
                 margin: const EdgeInsets.only(bottom: 2),
-                padding: const EdgeInsets.symmetric(
-                  vertical: 4,
-                  horizontal: 6,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
                 decoration: BoxDecoration(
-                  color: widget.sendMessageConfig?.replyDialogColor ??
+                  color:
+                      widget.sendMessageConfig?.replyDialogColor ??
                       Colors.grey.shade200,
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                 ),
@@ -120,7 +117,7 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
                             style: TextStyle(
                               color:
                                   widget.sendMessageConfig?.replyTitleColor ??
-                                      Colors.deepPurple,
+                                  Colors.deepPurple,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0.25,
                             ),
@@ -131,7 +128,8 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
                           padding: EdgeInsets.zero,
                           icon: Icon(
                             Icons.close,
-                            color: widget.sendMessageConfig?.closeIconColor ??
+                            color:
+                                widget.sendMessageConfig?.closeIconColor ??
                                 Colors.black,
                             size: 16,
                           ),

@@ -130,9 +130,7 @@ class _SuggestionListState extends State<SuggestionList>
               ? SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
-                    children: _suggestionListWidget(
-                      suggestionsItemConfig,
-                    ),
+                    children: _suggestionListWidget(suggestionsItemConfig),
                   ),
                 )
               : Wrap(
@@ -157,26 +155,21 @@ class _SuggestionListState extends State<SuggestionList>
   ) {
     final suggestionsListConfig =
         suggestionsConfig?.listConfig ?? const SuggestionListConfig();
-    return List.generate(
-      suggestions.length,
-      (index) {
-        final suggestion = suggestions[index];
-        return suggestion.config?.customItemBuilder?.call(index, suggestion) ??
-            suggestionsItemConfig?.customItemBuilder?.call(index, suggestion) ??
-            Padding(
-              padding: EdgeInsets.only(
-                // To keep space between text field and suggestion list
-                bottom: 8,
-                right: index == suggestions.length
-                    ? 0
-                    : suggestionsListConfig.itemSeparatorWidth,
-              ),
-              child: SuggestionItem(
-                suggestionItemData: suggestion,
-              ),
-            );
-      },
-    );
+    return List.generate(suggestions.length, (index) {
+      final suggestion = suggestions[index];
+      return suggestion.config?.customItemBuilder?.call(index, suggestion) ??
+          suggestionsItemConfig?.customItemBuilder?.call(index, suggestion) ??
+          Padding(
+            padding: EdgeInsets.only(
+              // To keep space between text field and suggestion list
+              bottom: 8,
+              right: index == suggestions.length
+                  ? 0
+                  : suggestionsListConfig.itemSeparatorWidth,
+            ),
+            child: SuggestionItem(suggestionItemData: suggestion),
+          );
+    });
   }
 
   @override

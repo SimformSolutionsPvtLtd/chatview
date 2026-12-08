@@ -49,49 +49,45 @@ class ReplyMessageTypeView extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (message.messageType) {
       MessageType.voice => Row(
-          children: [
-            Icon(
-              Icons.mic,
-              color: sendMessageConfig?.micIconColor,
-            ),
-            const SizedBox(width: 4),
-            if (message.voiceMessageDuration != null)
-              Text(
-                message.voiceMessageDuration!.toHHMMSS(),
-                style: TextStyle(
-                  fontSize: 12,
-                  color: sendMessageConfig?.replyMessageColor ?? Colors.black,
-                ),
-              ),
-          ],
-        ),
-      MessageType.image => Row(
-          children: [
-            Icon(
-              Icons.photo,
-              size: 20,
-              color:
-                  sendMessageConfig?.replyMessageColor ?? Colors.grey.shade700,
-            ),
+        children: [
+          Icon(Icons.mic, color: sendMessageConfig?.micIconColor),
+          const SizedBox(width: 4),
+          if (message.voiceMessageDuration != null)
             Text(
-              PackageStrings.currentLocale.photo,
+              message.voiceMessageDuration!.toHHMMSS(),
               style: TextStyle(
+                fontSize: 12,
                 color: sendMessageConfig?.replyMessageColor ?? Colors.black,
               ),
             ),
-          ],
-        ),
+        ],
+      ),
+      MessageType.image => Row(
+        children: [
+          Icon(
+            Icons.photo,
+            size: 20,
+            color: sendMessageConfig?.replyMessageColor ?? Colors.grey.shade700,
+          ),
+          Text(
+            PackageStrings.currentLocale.photo,
+            style: TextStyle(
+              color: sendMessageConfig?.replyMessageColor ?? Colors.black,
+            ),
+          ),
+        ],
+      ),
       MessageType.custom when customMessageReplyViewBuilder != null =>
         customMessageReplyViewBuilder!(message),
       MessageType.custom || MessageType.text => Text(
-          message.message,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 12,
-            color: sendMessageConfig?.replyMessageColor ?? Colors.black,
-          ),
+        message.message,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontSize: 12,
+          color: sendMessageConfig?.replyMessageColor ?? Colors.black,
         ),
+      ),
     };
   }
 }

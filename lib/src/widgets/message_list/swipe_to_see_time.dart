@@ -92,12 +92,12 @@ class _SwipeToSeeTimeState extends State<SwipeToSeeTime>
       onHorizontalDragUpdate: widget.enable ? _onHorizontalDrag : null,
       onHorizontalDragEnd: widget.enable
           ? (_) => unawaited(
-                _animationController?.animateBack(
-                  0,
-                  duration: timeRevealSnapBackDuration,
-                  curve: widget.snapBackCurve,
-                ),
-              )
+              _animationController?.animateBack(
+                0,
+                duration: timeRevealSnapBackDuration,
+                curve: widget.snapBackCurve,
+              ),
+            )
           : null,
       onTap: widget.onTap,
       child: widget.builder(context, widget.enable ? _slideAnimation : null),

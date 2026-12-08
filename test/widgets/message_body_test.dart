@@ -4,27 +4,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Message _message({Reaction? reaction}) => Message(
-      id: '1',
-      message: 'hello',
-      createdAt: DateTime(2026, 11, 18),
-      sentBy: '1',
-      reaction: reaction,
-    );
+  id: '1',
+  message: 'hello',
+  createdAt: DateTime(2026, 11, 18),
+  sentBy: '1',
+  reaction: reaction,
+);
 
-Future<void> _mount(WidgetTester tester, MessageBody body) => tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: body)),
-    );
+Future<void> _mount(WidgetTester tester, MessageBody body) =>
+    tester.pumpWidget(MaterialApp(home: Scaffold(body: body)));
 
-EdgeInsets _bodyPadding(WidgetTester tester) => tester
-    .widget<Padding>(
-      find
-          .descendant(
-            of: find.byType(MessageBody),
-            matching: find.byType(Padding),
-          )
-          .first,
-    )
-    .padding as EdgeInsets;
+EdgeInsets _bodyPadding(WidgetTester tester) =>
+    tester
+            .widget<Padding>(
+              find
+                  .descendant(
+                    of: find.byType(MessageBody),
+                    matching: find.byType(Padding),
+                  )
+                  .first,
+            )
+            .padding
+        as EdgeInsets;
 
 /// The message, what sits under it, and the room kept for its reactions.
 void main() {
@@ -65,8 +66,9 @@ void main() {
     expect(find.text('sending'), findsNothing);
   });
 
-  testWidgets('keeps room below the bubble only when it has reactions',
-      (tester) async {
+  testWidgets('keeps room below the bubble only when it has reactions', (
+    tester,
+  ) async {
     await _mount(
       tester,
       MessageBody(

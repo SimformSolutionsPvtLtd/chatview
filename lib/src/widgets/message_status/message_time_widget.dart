@@ -52,9 +52,7 @@ class MessageTimeWidget extends StatelessWidget {
               padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: messageTimeIconColor,
-                ),
+                border: Border.all(color: messageTimeIconColor),
               ),
               child: Icon(
                 isCurrentUser ? Icons.arrow_forward : Icons.arrow_back,
@@ -65,7 +63,8 @@ class MessageTimeWidget extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               messageTime.getTimeFromDateTime,
-              style: chatBackgroundConfig.messageTimeTextStyle ??
+              style:
+                  chatBackgroundConfig.messageTimeTextStyle ??
                   const TextStyle(fontSize: 12),
             ),
           ],

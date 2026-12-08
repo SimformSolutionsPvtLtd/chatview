@@ -66,8 +66,11 @@ void main() {
       true,
     );
 
-    expect(sorterCalls - callsBefore, 0,
-        reason: 'popup toggle must not re-run the sort');
+    expect(
+      sorterCalls - callsBefore,
+      0,
+      reason: 'popup toggle must not re-run the sort',
+    );
 
     // Behaviour check: a new message must invalidate the cache.
     controller.addMessage(

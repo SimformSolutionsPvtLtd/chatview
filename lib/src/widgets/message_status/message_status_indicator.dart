@@ -51,8 +51,11 @@ class MessageStatusIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final receiptsConfig = context.chatListConfig.chatBubbleConfig
-        ?.outgoingChatBubbleConfig?.receiptsWidgetConfig;
+    final receiptsConfig = context
+        .chatListConfig
+        .chatBubbleConfig
+        ?.outgoingChatBubbleConfig
+        ?.receiptsWidgetConfig;
 
     final receiptScope =
         receiptsConfig?.showReceiptsIn ?? ShowReceiptsIn.lastMessage;
@@ -62,7 +65,8 @@ class MessageStatusIndicator extends StatelessWidget {
         receiptScope.isAll || (receiptScope.isLastMessage && isLast);
 
     // The feature flag that switches the indicator off for the whole chat.
-    final isFeatureEnabled = ChatViewInheritedWidget.of(context)
+    final isFeatureEnabled =
+        ChatViewInheritedWidget.of(context)
             ?.featureActiveConfig
             .receiptsBuilderVisibility ??
         true;
@@ -71,11 +75,12 @@ class MessageStatusIndicator extends StatelessWidget {
 
     return ValueListenableBuilder<MessageStatus>(
       valueListenable: message.statusNotifier,
-      builder: (_, status, __) =>
+      builder: (_, status, _) =>
           receiptsConfig?.receiptsBuilder?.call(status) ??
           SendingMessageAnimatingWidget(
             status,
-            type: receiptsConfig?.sendingAnimationType ??
+            type:
+                receiptsConfig?.sendingAnimationType ??
                 SendingMessageAnimationType.slideOut,
             color: receiptsConfig?.sendingIndicatorColor,
           ),

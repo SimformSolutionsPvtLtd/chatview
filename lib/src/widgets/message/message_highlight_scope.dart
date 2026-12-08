@@ -86,7 +86,7 @@ class _MessageHighlightScopeState extends State<MessageHighlightScope> {
 
   @override
   Widget build(BuildContext context) => MessageHighlightInheritedWidget(
-        isHighlighted: _isHighlighted,
-        child: widget.child,
-      );
+    isHighlighted: _isHighlighted,
+    child: widget.child,
+  );
 }

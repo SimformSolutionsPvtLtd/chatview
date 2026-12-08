@@ -11,24 +11,23 @@ void main() {
   Widget field(
     TextEditingController controller,
     List<TypeWriterStatus> statuses,
-  ) =>
-      MaterialApp(
-        home: Scaffold(
-          body: ChatUITextField(
-            focusNode: FocusNode(),
-            textEditingController: controller,
-            onPressed: () {},
-            onRecordingComplete: (_) {},
-            onImageSelected: (_, __) {},
-            sendMessageConfig: SendMessageConfiguration(
-              textFieldConfig: TextFieldConfiguration(
-                compositionThresholdTime: threshold,
-                onMessageTyping: statuses.add,
-              ),
-            ),
+  ) => MaterialApp(
+    home: Scaffold(
+      body: ChatUITextField(
+        focusNode: FocusNode(),
+        textEditingController: controller,
+        onPressed: () {},
+        onRecordingComplete: (_) {},
+        onImageSelected: (_, _) {},
+        sendMessageConfig: SendMessageConfiguration(
+          textFieldConfig: TextFieldConfiguration(
+            compositionThresholdTime: threshold,
+            onMessageTyping: statuses.add,
           ),
         ),
-      );
+      ),
+    ),
+  );
 
   testWidgets('moving the cursor without editing is not typing', (
     tester,

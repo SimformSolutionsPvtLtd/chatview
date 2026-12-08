@@ -85,10 +85,10 @@ class MessageSignature {
     required this.enableScrollToRepliedMsg,
     required this.isLastMessage,
     this.sender,
-  })  : reactions = List.of(message.reaction.reactions),
-        reactedUserIds = List.of(message.reaction.reactedUserIds),
-        voiceMessageDuration = message.voiceMessageDuration,
-        status = message.status;
+  }) : reactions = List.of(message.reaction.reactions),
+       reactedUserIds = List.of(message.reaction.reactedUserIds),
+       voiceMessageDuration = message.voiceMessageDuration,
+       status = message.status;
 
   final Message message;
   final Object? slideAnimation;
@@ -125,11 +125,11 @@ class MessageSignature {
   // hash the same, which is all a hash needs; the rest only cost time.
   @override
   int get hashCode => Object.hash(
-        identityHashCode(message),
-        isFirstInGroup,
-        isLastInGroup,
-        isLastMessage,
-        status,
-        reactions.length,
-      );
+    identityHashCode(message),
+    isFirstInGroup,
+    isLastInGroup,
+    isLastMessage,
+    status,
+    reactions.length,
+  );
 }

@@ -82,31 +82,36 @@ class ChatBubbleContent extends StatelessWidget {
     final profileCircleConfig = chatListConfig.profileCircleConfig;
 
     final avatarRadius = profileCircleConfig?.circleRadius ?? 16;
-    final padding = (profileCircleConfig?.padding ??
-            const EdgeInsets.only(
-              left: avatarDefaultPaddingLeft,
-              right: avatarDefaultPaddingRight,
-            ))
-        .resolve(Directionality.of(context));
+    final padding =
+        (profileCircleConfig?.padding ??
+                const EdgeInsets.only(
+                  left: avatarDefaultPaddingLeft,
+                  right: avatarDefaultPaddingRight,
+                ))
+            .resolve(Directionality.of(context));
     final avatarSpacerWidth = avatarRadius * 2 + padding.left + padding.right;
 
-    final avatar =
-        isLastInGroup ? profileCircle : SizedBox(width: avatarSpacerWidth);
+    final avatar = isLastInGroup
+        ? profileCircle
+        : SizedBox(width: avatarSpacerWidth);
 
     return Container(
       padding: chatBubbleConfig?.padding ?? const EdgeInsets.only(left: 5),
-      margin: chatBubbleConfig?.margin ??
+      margin:
+          chatBubbleConfig?.margin ??
           EdgeInsets.only(
-            bottom: (featureActiveConfig?.enableMessageGrouping ?? true) &&
+            bottom:
+                (featureActiveConfig?.enableMessageGrouping ?? true) &&
                     !isLastInGroup
                 ? (featureActiveConfig?.messageGroupSpacing ??
-                    messageGroupDefaultSpacing)
+                      messageGroupDefaultSpacing)
                 : 10.0,
           ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment:
-            isMessageBySender ? MainAxisAlignment.end : MainAxisAlignment.start,
+        mainAxisAlignment: isMessageBySender
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           if (!isMessageBySender &&

@@ -78,8 +78,9 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
   late PlayerController controller;
   late StreamSubscription<PlayerState> playerStateSubscription;
 
-  final ValueNotifier<PlayerState> _playerState =
-      ValueNotifier(PlayerState.stopped);
+  final ValueNotifier<PlayerState> _playerState = ValueNotifier(
+    PlayerState.stopped,
+  );
 
   /// Auto-detected duration read from [PlayerController.maxDuration] once
   /// the audio file is prepared. Used when [VoiceMessageConfiguration.showDuration]
@@ -102,8 +103,9 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
     super.initState();
     controller = PlayerController();
     unawaited(_preparePlayer());
-    playerStateSubscription = controller.onPlayerStateChanged
-        .listen((state) => _playerState.value = state);
+    playerStateSubscription = controller.onPlayerStateChanged.listen(
+      (state) => _playerState.value = state,
+    );
   }
 
   Future<void> _preparePlayer() async {
@@ -141,7 +143,8 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
       clipBehavior: Clip.none,
       children: [
         Container(
-          decoration: widget.config?.decoration ??
+          decoration:
+              widget.config?.decoration ??
               BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: widget.isMessageBySender
@@ -151,11 +154,13 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
                     ? widget.outgoingChatBubbleConfig?.border
                     : widget.inComingChatBubbleConfig?.border,
               ),
-          padding: widget.config?.padding ??
+          padding:
+              widget.config?.padding ??
               const EdgeInsets.symmetric(horizontal: 8),
           // Horizontal margin matches the text bubble (5 left, 6 right) so
           // voice bubbles line up with other message types.
-          margin: widget.config?.margin ??
+          margin:
+              widget.config?.margin ??
               EdgeInsets.fromLTRB(5, verticalMargin, 6, verticalMargin),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -168,21 +173,21 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
                     builder: (context, state, child) {
                       return IconButton(
                         onPressed: _playOrPause,
-                        icon: state.isStopped ||
+                        icon:
+                            state.isStopped ||
                                 state.isPaused ||
                                 state.isInitialised
-                            ? widget.config?.playIcon
-                                    ?.call(widget.isMessageBySender) ??
-                                const Icon(
-                                  Icons.play_arrow,
-                                  color: Colors.white,
-                                )
-                            : widget.config?.pauseIcon
-                                    ?.call(widget.isMessageBySender) ??
-                                const Icon(
-                                  Icons.stop,
-                                  color: Colors.white,
-                                ),
+                            ? widget.config?.playIcon?.call(
+                                    widget.isMessageBySender,
+                                  ) ??
+                                  const Icon(
+                                    Icons.play_arrow,
+                                    color: Colors.white,
+                                  )
+                            : widget.config?.pauseIcon?.call(
+                                    widget.isMessageBySender,
+                                  ) ??
+                                  const Icon(Icons.stop, color: Colors.white),
                       );
                     },
                     valueListenable: _playerState,
@@ -192,12 +197,14 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
                     playerController: controller,
                     waveformType: WaveformType.fitWidth,
                     playerWaveStyle: _waveStyle,
-                    padding: widget.config?.waveformPadding ??
+                    padding:
+                        widget.config?.waveformPadding ??
                         const EdgeInsets.only(right: 10),
                     margin: widget.config?.waveformMargin,
                     animationCurve:
                         widget.config?.animationCurve ?? Curves.easeIn,
-                    animationDuration: widget.config?.animationDuration ??
+                    animationDuration:
+                        widget.config?.animationDuration ??
                         const Duration(milliseconds: 500),
                     enableSeekGesture: widget.config?.enableSeekGesture ?? true,
                   ),
@@ -213,8 +220,10 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
                           padding: const EdgeInsets.only(right: 8),
                           child: Text(
                             _formatDuration(dur),
-                            style: widget.config?.durationTextStyleBuilder
-                                    ?.call(widget.isMessageBySender) ??
+                            style:
+                                widget.config?.durationTextStyleBuilder?.call(
+                                  widget.isMessageBySender,
+                                ) ??
                                 widget.config?.durationTextStyle ??
                                 TextStyle(
                                   fontSize: 12,
@@ -236,19 +245,22 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
                     showTime: showTime,
                     showReceipt: showReceipt,
                     outgoingChatBubbleConfig: widget.outgoingChatBubbleConfig,
-                    timeStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: widget.isMessageBySender
-                          ? Colors.white70
-                          : Colors.black54,
-                    ).merge(
-                      widget.isMessageBySender
-                          ? widget
-                              .outgoingChatBubbleConfig?.messageTimeTextStyle
-                          : widget
-                              .inComingChatBubbleConfig?.messageTimeTextStyle,
-                    ),
+                    timeStyle:
+                        TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: widget.isMessageBySender
+                              ? Colors.white70
+                              : Colors.black54,
+                        ).merge(
+                          widget.isMessageBySender
+                              ? widget
+                                    .outgoingChatBubbleConfig
+                                    ?.messageTimeTextStyle
+                              : widget
+                                    .inComingChatBubbleConfig
+                                    ?.messageTimeTextStyle,
+                        ),
                   ),
                 ),
             ],
@@ -267,19 +279,27 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
   String _formatDuration(Duration duration) {
     final format = widget.config?.durationFormat ?? VoiceDurationFormat.hhmmss;
     if (format.isMmss) {
-      final minutes =
-          duration.inMinutes.remainder(60).toString().padLeft(2, '0');
-      final seconds =
-          duration.inSeconds.remainder(60).toString().padLeft(2, '0');
+      final minutes = duration.inMinutes
+          .remainder(60)
+          .toString()
+          .padLeft(2, '0');
+      final seconds = duration.inSeconds
+          .remainder(60)
+          .toString()
+          .padLeft(2, '0');
       return '$minutes:$seconds';
     }
 
     if (format.isAdaptive) {
       final hours = duration.inHours;
-      final minutes =
-          duration.inMinutes.remainder(60).toString().padLeft(2, '0');
-      final seconds =
-          duration.inSeconds.remainder(60).toString().padLeft(2, '0');
+      final minutes = duration.inMinutes
+          .remainder(60)
+          .toString()
+          .padLeft(2, '0');
+      final seconds = duration.inSeconds
+          .remainder(60)
+          .toString()
+          .padLeft(2, '0');
       return hours > 0 ? '$hours:$minutes:$seconds' : '$minutes:$seconds';
     }
 

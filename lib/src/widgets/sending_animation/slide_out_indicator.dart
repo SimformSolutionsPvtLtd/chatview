@@ -50,12 +50,16 @@ class _SlideOutIndicatorState extends State<SlideOutIndicator>
 
   /// Horizontal offset of the dot: 0 while pending, slid out by half its size
   /// once sent.
-  static final Tween<double> _dxTween =
-      Tween<double>(begin: slideOutDotSize * 0.5, end: 0);
+  static final Tween<double> _dxTween = Tween<double>(
+    begin: slideOutDotSize * 0.5,
+    end: 0,
+  );
 
   /// Visible clip width: half the dot while pending, 0 once sent.
-  static final Tween<double> _widthTween =
-      Tween<double>(begin: 0, end: slideOutDotSize * 0.5);
+  static final Tween<double> _widthTween = Tween<double>(
+    begin: 0,
+    end: slideOutDotSize * 0.5,
+  );
 
   /// Created only when the status actually flips (send / retry), so messages
   /// that are built already settled (e.g. history scroll-in or
@@ -89,7 +93,8 @@ class _SlideOutIndicatorState extends State<SlideOutIndicator>
   Widget build(BuildContext context) {
     // Before any transition there is no controller: use a fixed progress
     // (1 = pending, 0 = sent) through the same tree, so the layout is the same.
-    final progress = _animationController ??
+    final progress =
+        _animationController ??
         AlwaysStoppedAnimation<double>(widget.status.isPending ? 1.0 : 0.0);
     final curved = progress.drive(_slideCurve);
     final dx = curved.drive(_dxTween);

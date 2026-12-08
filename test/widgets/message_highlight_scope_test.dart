@@ -7,8 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('moving the highlight rebuilds only the two messages involved',
-      (tester) async {
+  testWidgets('moving the highlight rebuilds only the two messages involved', (
+    tester,
+  ) async {
     final highlightedId = ValueNotifier<String?>(null);
     addTearDown(highlightedId.dispose);
     final builds = <String, int>{};
@@ -16,22 +17,22 @@ void main() {
     var childBuilds = 0;
 
     Widget message(String id) => MessageHighlightScope(
-          id: id,
-          highlightedId: highlightedId,
-          child: HighlightAware(
-            child: Builder(
-              builder: (_) {
-                childBuilds++;
-                return const SizedBox();
-              },
-            ),
-            builder: (_, isHighlighted, child) {
-              builds[id] = (builds[id] ?? 0) + 1;
-              highlighted[id] = isHighlighted;
-              return child!;
-            },
-          ),
-        );
+      id: id,
+      highlightedId: highlightedId,
+      child: HighlightAware(
+        child: Builder(
+          builder: (_) {
+            childBuilds++;
+            return const SizedBox();
+          },
+        ),
+        builder: (_, isHighlighted, child) {
+          builds[id] = (builds[id] ?? 0) + 1;
+          highlighted[id] = isHighlighted;
+          return child!;
+        },
+      ),
+    );
 
     await tester.pumpWidget(
       Directionality(
@@ -61,13 +62,14 @@ void main() {
     expect(childBuilds, 3);
   });
 
-  testWidgets('the caller highlight still works without a scope',
-      (tester) async {
+  testWidgets('the caller highlight still works without a scope', (
+    tester,
+  ) async {
     bool? seen;
     await tester.pumpWidget(
       HighlightAware(
         highlighted: true,
-        builder: (_, isHighlighted, __) {
+        builder: (_, isHighlighted, _) {
           seen = isHighlighted;
           return const SizedBox();
         },
@@ -76,8 +78,9 @@ void main() {
     expect(seen, isTrue);
   });
 
-  testWidgets('a new id or notifier is followed, and the old one is dropped',
-      (tester) async {
+  testWidgets('a new id or notifier is followed, and the old one is dropped', (
+    tester,
+  ) async {
     final first = _Notifier('a');
     final second = _Notifier(null);
     addTearDown(first.dispose);
@@ -85,15 +88,15 @@ void main() {
     bool? seen;
 
     Widget scope(String id, _Notifier notifier) => MessageHighlightScope(
-          id: id,
-          highlightedId: notifier,
-          child: HighlightAware(
-            builder: (_, isHighlighted, __) {
-              seen = isHighlighted;
-              return const SizedBox();
-            },
-          ),
-        );
+      id: id,
+      highlightedId: notifier,
+      child: HighlightAware(
+        builder: (_, isHighlighted, _) {
+          seen = isHighlighted;
+          return const SizedBox();
+        },
+      ),
+    );
 
     await tester.pumpWidget(scope('a', first));
     expect(seen, isTrue);
@@ -118,23 +121,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('either the caller flag or the scope turns the highlight on',
-      (tester) async {
+  testWidgets('either the caller flag or the scope turns the highlight on', (
+    tester,
+  ) async {
     final highlightedId = ValueNotifier<String?>(null);
     addTearDown(highlightedId.dispose);
     bool? seen;
 
     Widget scope({required bool highlighted}) => MessageHighlightScope(
-          id: 'a',
-          highlightedId: highlightedId,
-          child: HighlightAware(
-            highlighted: highlighted,
-            builder: (_, isHighlighted, __) {
-              seen = isHighlighted;
-              return const SizedBox();
-            },
-          ),
-        );
+      id: 'a',
+      highlightedId: highlightedId,
+      child: HighlightAware(
+        highlighted: highlighted,
+        builder: (_, isHighlighted, _) {
+          seen = isHighlighted;
+          return const SizedBox();
+        },
+      ),
+    );
 
     await tester.pumpWidget(scope(highlighted: false));
     expect(seen, isFalse);
@@ -179,17 +183,19 @@ void main() {
         );
 
     Message message(String text, MessageType type) => Message(
-          id: '1',
-          message: text,
-          createdAt: DateTime(2026, 12, 7),
-          sentBy: '2',
-          messageType: type,
-        );
+      id: '1',
+      message: text,
+      createdAt: DateTime(2026, 12, 7),
+      sentBy: '2',
+      messageType: type,
+    );
 
     testWidgets('text bubble takes the highlight color', (tester) async {
-      bool hasHighlightColor() =>
-          tester.widgetList<Container>(find.byType(Container)).any(
-              (c) => (c.decoration as BoxDecoration?)?.color == highlightColor);
+      bool hasHighlightColor() => tester
+          .widgetList<Container>(find.byType(Container))
+          .any(
+            (c) => (c.decoration as BoxDecoration?)?.color == highlightColor,
+          );
 
       await mount(tester, message('hello', MessageType.text));
       expect(hasHighlightColor(), isFalse);

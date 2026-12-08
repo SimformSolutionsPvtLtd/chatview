@@ -20,19 +20,18 @@ void main() {
   MessageTimelineAdapter adapter({
     required bool enableSeparator,
     List<Message>? list,
-  }) =>
-      MessageTimelineAdapter(
-        controller: ChatController(
-          initialMessageList: list ?? messages,
-          scrollController: ScrollController(),
-          currentUser: ChatUser(id: '1', name: 'me'),
-          otherUsers: [],
-        ),
-        sortEnable: true,
-        sorter: (a, b) => b.createdAt.compareTo(a.createdAt),
-        order: GroupedListOrder.asc,
-        enableSeparator: enableSeparator,
-      );
+  }) => MessageTimelineAdapter(
+    controller: ChatController(
+      initialMessageList: list ?? messages,
+      scrollController: ScrollController(),
+      currentUser: ChatUser(id: '1', name: 'me'),
+      otherUsers: [],
+    ),
+    sortEnable: true,
+    sorter: (a, b) => b.createdAt.compareTo(a.createdAt),
+    order: GroupedListOrder.asc,
+    enableSeparator: enableSeparator,
+  );
 
   for (final enableSeparator in [false, true]) {
     test('itemIndexes match the list (separators: $enableSeparator)', () {
@@ -45,7 +44,8 @@ void main() {
         final item = separator != null
             ? MessageTimelineAdapter.separatorKey(separator)
             : timeline
-                .messages[index - (timeline.separatorCounts[index] ?? 0)].id;
+                  .messages[index - (timeline.separatorCounts[index] ?? 0)]
+                  .id;
         expect(timeline.itemIndexes[item], index, reason: 'item at $index');
       }
     });
@@ -65,8 +65,10 @@ void main() {
   group('edge cases', () {
     test('no messages: nothing to show', () {
       for (final enableSeparator in [false, true]) {
-        final timeline =
-            adapter(enableSeparator: enableSeparator, list: []).current;
+        final timeline = adapter(
+          enableSeparator: enableSeparator,
+          list: [],
+        ).current;
         expect(timeline.messages, isEmpty);
         expect(timeline.separators, isEmpty);
         expect(timeline.itemIndexes, isEmpty);
@@ -74,14 +76,13 @@ void main() {
     });
 
     test('one message: the message and its day separator', () {
-      final timeline =
-          adapter(enableSeparator: true, list: [messages.first]).current;
+      final timeline = adapter(
+        enableSeparator: true,
+        list: [messages.first],
+      ).current;
       expect(timeline.messages.map((m) => m.id), ['m0']);
       expect(timeline.separators, {1: messages.first.createdAt});
-      expect(timeline.itemIndexes, {
-        'm0': 0,
-        DateTime(2026, 10, 1): 1,
-      });
+      expect(timeline.itemIndexes, {'m0': 0, DateTime(2026, 10, 1): 1});
     });
 
     test('same time on the same day: both kept, one separator', () {

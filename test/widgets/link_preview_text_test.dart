@@ -16,33 +16,34 @@ void main() {
     TextStyle? linkStyle,
     TextStyle? normalTextStyle,
     List<String> urls = const [url],
-  }) =>
-      MaterialApp(
-        home: Scaffold(
-          body: LinkPreviewText(
-            textMessage: message,
-            extractedUrls: urls,
-            onLinkTap: onLinkTap,
-            normalTextStyle: normalTextStyle,
-            linkPreviewConfig: LinkPreviewConfiguration(linkStyle: linkStyle),
-          ),
-        ),
-      );
+  }) => MaterialApp(
+    home: Scaffold(
+      body: LinkPreviewText(
+        textMessage: message,
+        extractedUrls: urls,
+        onLinkTap: onLinkTap,
+        normalTextStyle: normalTextStyle,
+        linkPreviewConfig: LinkPreviewConfiguration(linkStyle: linkStyle),
+      ),
+    ),
+  );
 
   List<InlineSpan> spans(WidgetTester tester) =>
       (tester.widget<Text>(find.byType(Text)).textSpan! as TextSpan).children!;
 
-  GestureRecognizer? linkRecognizer(WidgetTester tester) => spans(tester)
-      .cast<TextSpan>()
-      .firstWhere((span) => span.text == url)
-      .recognizer;
+  GestureRecognizer? linkRecognizer(WidgetTester tester) =>
+      spans(tester)
+          .cast<TextSpan>()
+          .firstWhere((span) => span.text == url)
+          .recognizer;
 
   testWidgets('splits the text around the link', (tester) async {
     await tester.pumpWidget(view(text, onLinkTap: (_) {}));
-    expect(
-      spans(tester).cast<TextSpan>().map((span) => span.text),
-      ['see ', url, ' now'],
-    );
+    expect(spans(tester).cast<TextSpan>().map((span) => span.text), [
+      'see ',
+      url,
+      ' now',
+    ]);
   });
 
   testWidgets('a rebuild with a new onLinkTap reuses the spans', (
@@ -66,10 +67,10 @@ void main() {
 
     await tester.pumpWidget(view('open $url', onLinkTap: (_) {}));
     expect(identical(linkRecognizer(tester), first), isFalse);
-    expect(
-      spans(tester).cast<TextSpan>().map((span) => span.text),
-      ['open ', url],
-    );
+    expect(spans(tester).cast<TextSpan>().map((span) => span.text), [
+      'open ',
+      url,
+    ]);
   });
 
   testWidgets('a new link style rebuilds the spans', (tester) async {
@@ -91,10 +92,7 @@ void main() {
 
     // Same message, but the URL is no longer detected.
     await tester.pumpWidget(view(text, onLinkTap: (_) {}, urls: const []));
-    expect(
-      spans(tester).cast<TextSpan>().map((span) => span.text),
-      [text],
-    );
+    expect(spans(tester).cast<TextSpan>().map((span) => span.text), [text]);
 
     await tester.pumpWidget(view(text, onLinkTap: (_) {}));
     expect(identical(linkRecognizer(tester), first), isFalse);

@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class ProfileCircleConfiguration {
   const ProfileCircleConfiguration({
@@ -57,7 +57,7 @@ class ProfileCircleConfiguration {
   /// Provides callback when user long press on profile circle.
   final ValueSetter<ChatUser>? onAvatarLongPress;
 
-  /// Field to define image type [network, asset or base64]
+  /// Field to define image type (network, asset or base64).
   final ImageType imageType;
 
   /// Field to set default avatar image if profile image link not provided

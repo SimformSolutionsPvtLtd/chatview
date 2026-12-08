@@ -23,7 +23,7 @@
 import 'dart:async';
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_view/reactions/reaction_popup_configuration.dart';

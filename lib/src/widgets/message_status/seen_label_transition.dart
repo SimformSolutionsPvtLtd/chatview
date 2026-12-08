@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Size, fade and slide transition for the "Seen" label inside an
 /// `AnimatedSwitcher`. Pass [builder] as its `transitionBuilder`.

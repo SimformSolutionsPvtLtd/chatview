@@ -4,7 +4,7 @@ import 'package:chatview/src/widgets/message_types/emoji/emoji_message_view.dart
 import 'package:chatview/src/widgets/message_types/image/image_message_view.dart';
 import 'package:chatview/src/widgets/message_types/text/text_message_view.dart';
 import 'package:chatview/src/widgets/message_types/voice/voice_message_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

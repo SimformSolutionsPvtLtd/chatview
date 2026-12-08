@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:chatview_utils/chatview_utils.dart' show ReplyMessage;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../chatview.dart' show ChatView;
 import '../../models/config_models/chat_view/message_input/overlay_action_widget.dart';

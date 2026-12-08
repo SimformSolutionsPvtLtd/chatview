@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/widgets/message_list/message_timeline_adapter.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// `timelineFrom` must order messages exactly like a plain `sort` + order flip,

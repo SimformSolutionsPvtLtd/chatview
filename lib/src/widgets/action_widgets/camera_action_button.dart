@@ -17,20 +17,20 @@ class CameraActionButton extends TextFieldActionButton {
     super.color,
     super.style,
   }) : super(
-          onPressed: onPressed == null
-              ? null
-              : (context) async {
-                  FocusManager.instance.primaryFocus?.unfocus();
-                  final path = await onMediaActionButtonPressed(
-                    ImageSource.camera,
-                    config: imagePickerConfiguration,
-                  );
-                  final replyMessage = context.mounted
-                      ? ChatView.getReplyMessage(context)
-                      : null;
-                  onPressed.call(path, replyMessage);
-                },
-        );
+         onPressed: onPressed == null
+             ? null
+             : (context) async {
+                 FocusManager.instance.primaryFocus?.unfocus();
+                 final path = await onMediaActionButtonPressed(
+                   ImageSource.camera,
+                   config: imagePickerConfiguration,
+                 );
+                 final replyMessage = context.mounted
+                     ? ChatView.getReplyMessage(context)
+                     : null;
+                 onPressed.call(path, replyMessage);
+               },
+       );
 
   final ImagePickerConfiguration? imagePickerConfiguration;
 

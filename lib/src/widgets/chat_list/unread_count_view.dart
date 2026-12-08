@@ -21,43 +21,48 @@ class UnreadCountView extends StatelessWidget {
     return switch (config.style) {
       UnreadCountStyle.none => const SizedBox.shrink(),
       UnreadCountStyle.dot => SizedBox.square(
-          dimension: config.width ?? 12,
-          child: DecoratedBox(
-            decoration: config.decoration ??
-                BoxDecoration(
-                  color: config.backgroundColor,
-                  shape: BoxShape.circle,
-                ),
-          ),
-        ),
-      UnreadCountStyle.count || UnreadCountStyle.ninetyNinePlus => Container(
-          alignment: Alignment.center,
-          constraints: BoxConstraints(minWidth: minWidth, minHeight: minHeight),
-          padding:
-              isSingleDigit ? null : const EdgeInsets.symmetric(horizontal: 4),
-          decoration: config.decoration ??
+        dimension: config.width ?? 12,
+        child: DecoratedBox(
+          decoration:
+              config.decoration ??
               BoxDecoration(
                 color: config.backgroundColor,
-                shape: isSingleDigit ? BoxShape.circle : BoxShape.rectangle,
-                borderRadius:
-                    isSingleDigit ? null : BorderRadius.circular(minWidth),
+                shape: BoxShape.circle,
               ),
-          child: Text(
-            config.style.isNinetyNinePlus && unreadCount > 99
-                ? '99+'
-                : '$unreadCount',
-            maxLines: config.maxLines,
-            textAlign: TextAlign.center,
-            textScaler: config.textScaler,
-            style: config.textStyle ??
-                TextStyle(
-                  color: config.textColor,
-                  fontSize: config.fontSize,
-                  fontWeight: FontWeight.bold,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-          ),
         ),
+      ),
+      UnreadCountStyle.count || UnreadCountStyle.ninetyNinePlus => Container(
+        alignment: Alignment.center,
+        constraints: BoxConstraints(minWidth: minWidth, minHeight: minHeight),
+        padding: isSingleDigit
+            ? null
+            : const EdgeInsets.symmetric(horizontal: 4),
+        decoration:
+            config.decoration ??
+            BoxDecoration(
+              color: config.backgroundColor,
+              shape: isSingleDigit ? BoxShape.circle : BoxShape.rectangle,
+              borderRadius: isSingleDigit
+                  ? null
+                  : BorderRadius.circular(minWidth),
+            ),
+        child: Text(
+          config.style.isNinetyNinePlus && unreadCount > 99
+              ? '99+'
+              : '$unreadCount',
+          maxLines: config.maxLines,
+          textAlign: TextAlign.center,
+          textScaler: config.textScaler,
+          style:
+              config.textStyle ??
+              TextStyle(
+                color: config.textColor,
+                fontSize: config.fontSize,
+                fontWeight: FontWeight.bold,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+        ),
+      ),
     };
   }
 }

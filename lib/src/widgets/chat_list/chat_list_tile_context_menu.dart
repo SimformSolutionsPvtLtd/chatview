@@ -41,22 +41,19 @@ class ChatListTileContextMenu extends StatelessWidget {
         // Display Cupertino context menu only on mobile platforms.
         // On web/desktop, the extra space causes the menu to appear horizontally.
         : defaultTargetPlatform.isNativeMobile
-            ? CupertinoContextMenu.builder(
-                builder: (_, __) => Material(
-                  color: chatTileColor,
-                  child: child,
-                ),
-                actions: actions,
-              )
-            : ChatListTileContextMenuWeb(
-                chatId: chat.id,
-                actions: actions,
-                highlightColor: config.highlightColor,
-                // Used same color as destructive red of cupertino context menu
-                errorColor: CupertinoColors.destructiveRed,
-                highlightNotifier: highlightNotifier,
-                child: child,
-              );
+        ? CupertinoContextMenu.builder(
+            builder: (_, _) => Material(color: chatTileColor, child: child),
+            actions: actions,
+          )
+        : ChatListTileContextMenuWeb(
+            chatId: chat.id,
+            actions: actions,
+            highlightColor: config.highlightColor,
+            // Used same color as destructive red of cupertino context menu
+            errorColor: CupertinoColors.destructiveRed,
+            highlightNotifier: highlightNotifier,
+            child: child,
+          );
   }
 
   List<Widget> _getActions({
@@ -69,7 +66,8 @@ class ChatListTileContextMenu extends StatelessWidget {
       ...?config.actions?.call(chat),
       if (config.muteStatusCallback case final callback?)
         CupertinoContextMenuAction(
-          trailingIcon: config.muteStatusIcon?.call(newMuteStatus) ??
+          trailingIcon:
+              config.muteStatusIcon?.call(newMuteStatus) ??
               newMuteStatus.iconData,
           child: Text(
             newMuteStatus.menuName,
@@ -80,9 +78,7 @@ class ChatListTileContextMenu extends StatelessWidget {
           onPressed: () => _menuCallback(
             navigator: Navigator.of(context),
             callbackDelayDuration: delayDuration,
-            callback: () => callback.call(
-              (chat: chat, status: newMuteStatus),
-            ),
+            callback: () => callback.call((chat: chat, status: newMuteStatus)),
           ),
         ),
       if (config.pinStatusCallback case final callback?)
@@ -98,9 +94,7 @@ class ChatListTileContextMenu extends StatelessWidget {
           onPressed: () => _menuCallback(
             navigator: Navigator.of(context),
             callbackDelayDuration: delayDuration,
-            callback: () => callback.call(
-              (chat: chat, status: newPinStatus),
-            ),
+            callback: () => callback.call((chat: chat, status: newPinStatus)),
           ),
         ),
       if (config.deleteCallback case final callback?)

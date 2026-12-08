@@ -40,10 +40,7 @@ void main() {
                 // A real button, 48px like the send button, so it fills the
                 // single-line field and is pinned, not centered, when it grows.
                 leadingActions: (context, controller) => [
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.search),
-                  ),
+                  IconButton(onPressed: () {}, icon: const Icon(Icons.search)),
                 ],
                 leadingActionsAlignment:
                     leading ?? TextFieldActionsAlignment.center,
@@ -64,12 +61,14 @@ void main() {
       tester.getCenter(find.byIcon(Icons.search)).dy;
   // Text is typed, so the trailing action is the send button.
   double send(WidgetTester tester) => tester
-      .getCenter(find
-          .descendant(
-            of: find.byType(ChatUITextField),
-            matching: find.byType(IconButton),
-          )
-          .last)
+      .getCenter(
+        find
+            .descendant(
+              of: find.byType(ChatUITextField),
+              matching: find.byType(IconButton),
+            )
+            .last,
+      )
       .dy;
 
   Future<void> growField(WidgetTester tester) async {
@@ -77,8 +76,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('center is the default and keeps both groups centered',
-      (tester) async {
+  testWidgets('center is the default and keeps both groups centered', (
+    tester,
+  ) async {
     await mount(tester);
     await tester.enterText(find.byType(TextField), 'one');
     await tester.pumpAndSettle();
@@ -90,38 +90,53 @@ void main() {
     expect(send(tester), field(tester).center.dy);
   });
 
-  testWidgets('bottom pins leading actions to the bottom once the field grows',
-      (tester) async {
-    await mount(tester, leading: TextFieldActionsAlignment.bottom);
-    await tester.enterText(find.byType(TextField), 'one');
-    await tester.pumpAndSettle();
-    expect(search(tester), field(tester).center.dy,
-        reason: 'a single-line field keeps the button centered');
+  testWidgets(
+    'bottom pins leading actions to the bottom once the field grows',
+    (tester) async {
+      await mount(tester, leading: TextFieldActionsAlignment.bottom);
+      await tester.enterText(find.byType(TextField), 'one');
+      await tester.pumpAndSettle();
+      expect(
+        search(tester),
+        field(tester).center.dy,
+        reason: 'a single-line field keeps the button centered',
+      );
 
-    await growField(tester);
-    expect(search(tester), field(tester).bottom - half);
-    expect(send(tester), field(tester).center.dy,
-        reason: 'trailing actions were not changed');
-  });
+      await growField(tester);
+      expect(search(tester), field(tester).bottom - half);
+      expect(
+        send(tester),
+        field(tester).center.dy,
+        reason: 'trailing actions were not changed',
+      );
+    },
+  );
 
-  testWidgets('top pins leading actions to the top once the field grows',
-      (tester) async {
+  testWidgets('top pins leading actions to the top once the field grows', (
+    tester,
+  ) async {
     await mount(tester, leading: TextFieldActionsAlignment.top);
     await growField(tester);
     expect(search(tester), field(tester).top + half);
   });
 
-  testWidgets('bottom pins trailing actions to the bottom once the field grows',
-      (tester) async {
-    await mount(tester, trailing: TextFieldActionsAlignment.bottom);
-    await growField(tester);
-    expect(send(tester), field(tester).bottom - half);
-    expect(search(tester), field(tester).center.dy,
-        reason: 'leading actions were not changed');
-  });
+  testWidgets(
+    'bottom pins trailing actions to the bottom once the field grows',
+    (tester) async {
+      await mount(tester, trailing: TextFieldActionsAlignment.bottom);
+      await growField(tester);
+      expect(send(tester), field(tester).bottom - half);
+      expect(
+        search(tester),
+        field(tester).center.dy,
+        reason: 'leading actions were not changed',
+      );
+    },
+  );
 
-  testWidgets('top pins trailing actions to the top once the field grows',
-      (tester) async {
+  testWidgets('top pins trailing actions to the top once the field grows', (
+    tester,
+  ) async {
     await mount(tester, trailing: TextFieldActionsAlignment.top);
     await growField(tester);
     expect(send(tester), field(tester).top + half);

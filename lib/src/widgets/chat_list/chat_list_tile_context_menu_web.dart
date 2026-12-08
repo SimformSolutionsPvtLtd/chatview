@@ -46,12 +46,12 @@ class ChatListTileContextMenuWeb extends StatelessWidget {
         onSecondaryTapDown: kIsWeb
             ? null
             : (details) => _showMenu(
-                  chatId: chatId,
-                  context: context,
-                  errorColor: errorColor,
-                  highlightNotifier: highlightNotifier,
-                  globalPosition: details.globalPosition,
-                ),
+                chatId: chatId,
+                context: context,
+                errorColor: errorColor,
+                highlightNotifier: highlightNotifier,
+                globalPosition: details.globalPosition,
+              ),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           decoration: BoxDecoration(
@@ -89,10 +89,7 @@ class ChatListTileContextMenuWeb extends StatelessWidget {
                       value: i,
                       errorColor: errorColor,
                     )
-                  : PopupMenuItem<int>(
-                      value: i,
-                      child: actionChild,
-                    ),
+                  : PopupMenuItem<int>(value: i, child: actionChild),
         ],
       ).whenComplete(() {
         if (highlightNotifier.value != null) {

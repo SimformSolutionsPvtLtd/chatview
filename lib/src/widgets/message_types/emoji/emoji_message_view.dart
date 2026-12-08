@@ -63,7 +63,8 @@ class EmojiMessageView extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         Container(
-          padding: padding ??
+          padding:
+              padding ??
               EdgeInsets.fromLTRB(
                 leftPadding2,
                 4,

@@ -82,13 +82,7 @@ class _LinkPreviewTextState extends State<LinkPreviewText> {
         ..onTap = () => widget.onLinkTap(url);
       _recognizers.add(recognizer);
 
-      spans.add(
-        TextSpan(
-          text: url,
-          style: linkStyle,
-          recognizer: recognizer,
-        ),
-      );
+      spans.add(TextSpan(text: url, style: linkStyle, recognizer: recognizer));
 
       lastIndex = start + url.length;
     }

@@ -72,8 +72,8 @@ class UserAvatarView extends StatelessWidget {
             backgroundImage: imageUrl.isEmpty
                 ? null
                 : imageUrl.isUrl
-                    ? CachedNetworkImageProvider(imageUrl)
-                    : imageUrl.toMemoryImage() ?? FileImage(File(imageUrl)),
+                ? CachedNetworkImageProvider(imageUrl)
+                : imageUrl.toMemoryImage() ?? FileImage(File(imageUrl)),
           ),
           if (showStatus)
             Positioned(
@@ -84,7 +84,8 @@ class UserAvatarView extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   shape: userActiveStatusConfig.shape,
-                  color: userActiveStatusConfig.color?.call(activeStatus) ??
+                  color:
+                      userActiveStatusConfig.color?.call(activeStatus) ??
                       activeStatus.indicatorColor,
                   border: userActiveStatusConfig.border,
                 ),

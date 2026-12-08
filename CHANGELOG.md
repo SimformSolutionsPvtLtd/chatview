@@ -35,6 +35,7 @@
 * **Fix**: [482](https://github.com/SimformSolutionsPvtLtd/chatview/pull/482) :bug: A user without a profile photo, or with an empty one, now shows the default avatar instead of an empty box. Its type is read from `defaultAvatarImage`: an http(s) URL loads from the network, a `data:image` URI from memory, anything else as an asset, so every user without a photo loads `defaultAvatarImage`, by default a remote URL. A base64 profile photo may also be a `data:image` URI. In `ChatViewAppBar`, pass `null` to hide the avatar; an empty `profilePicture` shows the default avatar.
 * **Fix**: [482](https://github.com/SimformSolutionsPvtLtd/chatview/pull/482) :bug: Date separators are judged on the local calendar day, also across daylight-saving changes, and only the previous day reads "Yesterday" (a future date used to as well). Message times and the "Seen" label are shown in local time too, so a bubble agrees with its separator.
 * **Breaking**: [487](https://github.com/SimformSolutionsPvtLtd/chatview/pull/487) :arrow_up: The minimum Dart SDK is now 3.13 and the minimum Flutter is 3.47 (was Dart 3.4). Apps on an older Flutter must upgrade before updating chatview.
+* **Chore**: [488](https://github.com/SimformSolutionsPvtLtd/chatview/pull/488) :arrow_up: Update `audio_waveforms` to 3.0.1. Voice recording and playback need iOS 13 or newer and macOS 10.15 or newer. Android voice message waveforms are drawn about 1.4× taller, so lower `scaleFactor` in `PlayerWaveStyle` if you raised it to compensate.
 
 ## 3.1.0
 

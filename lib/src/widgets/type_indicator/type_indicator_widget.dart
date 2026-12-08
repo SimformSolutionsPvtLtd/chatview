@@ -22,7 +22,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_view/chat_bubble.dart';

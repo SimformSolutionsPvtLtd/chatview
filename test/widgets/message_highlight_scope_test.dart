@@ -3,7 +3,7 @@ import 'package:chatview/src/widgets/message/highlight_aware.dart';
 import 'package:chatview/src/widgets/message/message_content.dart';
 import 'package:chatview/src/widgets/message/message_highlight_scope.dart';
 import 'package:chatview/src/widgets/message_types/image/image_message_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -13,11 +13,13 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^2.0.0
+  cupertino_ui: ^1.0.0
   flutter_svg: ^2.5.1
   audio_waveforms: ^3.0.1
   chatview:
     path: ../
   intl:
+  material_ui: ^1.0.0
 
 dev_dependencies:
   flutter_test:

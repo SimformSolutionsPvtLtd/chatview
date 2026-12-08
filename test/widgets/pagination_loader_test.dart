@@ -1,5 +1,5 @@
 import 'package:chatview/src/widgets/message_list/pagination_loader.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// PaginationLoader must not require a Scaffold ancestor, and must shrink-wrap

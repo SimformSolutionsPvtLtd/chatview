@@ -7,9 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// On the test host the plugin's dart:io Platform checks are false, so
-// record() never reaches startRecording; these tests cover the widget's
-// dispose and mounted checks, not the native stop and file delete.
+// On hosts where the plugin's dart:io Platform checks are true, record()
+// reaches the channel; the mock answers like a native recorder.
+// These tests cover the widget's dispose and mounted checks, not the
+// native stop and file delete.
 const _channel = MethodChannel('simform_audio_waveforms_plugin/methods');
 
 Future<void> _pumpChat(WidgetTester tester) async {
@@ -44,8 +45,12 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_channel, (call) {
           calls.add(call.method);
-          if (call.method == 'checkPermission') return permission.future;
-          return Future.value();
+          return switch (call.method) {
+            'checkPermission' => permission.future,
+            'initRecorder' || 'startRecording' => Future.value(true),
+            'stopRecording' => Future.value(<String, Object?>{}),
+            _ => Future.value(),
+          };
         });
   });
 

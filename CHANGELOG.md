@@ -38,6 +38,7 @@
 * **Chore**: [488](https://github.com/SimformSolutionsPvtLtd/chatview/pull/488) :arrow_up: Update `audio_waveforms` to 3.0.1. Voice recording and playback need iOS 13 or newer and macOS 10.15 or newer. Android voice message waveforms are drawn about 1.4× taller, so lower `scaleFactor` in `PlayerWaveStyle` if you raised it to compensate.
 * **Chore**: [489](https://github.com/SimformSolutionsPvtLtd/chatview/pull/489) :arrow_up: Update `cached_network_image` to 4.x, `emoji_picker_flutter` to 4.5.4, `image_picker` to 1.2.4, `intl` to 0.20.3 and `url_launcher` to 6.3.3.
 * **Breaking**: [490](https://github.com/SimformSolutionsPvtLtd/chatview/pull/490) :recycle: Use the `material_ui` and `cupertino_ui` packages instead of the `flutter/material.dart` and `flutter/cupertino.dart` imports deprecated in Flutter 3.47. chatview now depends on `material_ui` ^1.0.0 and `cupertino_ui` ^1.0.0, and the Material types in its API, such as `InputDecoration`, `ButtonStyle` and `TextSelectionThemeData`, come from `material_ui`. Apps that pass these types to chatview must import `package:material_ui/material_ui.dart` instead of `package:flutter/material.dart`.
+* **Fix**: [494](https://github.com/SimformSolutionsPvtLtd/chatview/pull/494) :bug: The emoji picker sheet no longer throws "No MaterialLocalizations found" in an app that uses the `material_ui` `MaterialApp`, and a link preview no longer throws "No Material widget found" under a `material_ui` `Scaffold`.
 
 ## 3.1.0
 

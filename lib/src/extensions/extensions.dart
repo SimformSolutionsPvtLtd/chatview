@@ -510,6 +510,11 @@ extension PlatformExtension on TargetPlatform {
   /// The platform is Android or iOS. True in a phone's web browser too, use
   /// [isNativeMobile] when web must be excluded.
   bool get isAndroidOrIOS => isAndroid || isIOS;
+
+  /// A native Android, iOS or macOS app, where voice messages can be
+  /// recorded and played. False on web.
+  bool get supportsVoiceMessages =>
+      !kIsWeb && (isAndroidOrIOS || this == TargetPlatform.macOS);
 }
 
 extension CupertinoContextMenuActionExtension on CupertinoContextMenuAction {

@@ -24,7 +24,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:chatview_utils/chatview_utils.dart';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_view/message_input/suggestion_list_config.dart';
@@ -45,6 +47,10 @@ class _SuggestionListState extends State<SuggestionList>
   List<SuggestionItemData> suggestions = [];
   bool isSuggestionListEmpty = false;
 
+  /// Cached so the per-frame animation listener does not repeat the inherited
+  /// widget lookup on every tick.
+  ValueListenable<List<SuggestionItemData>>? _newSuggestions;
+
   @override
   void initState() {
     super.initState();
@@ -52,33 +58,52 @@ class _SuggestionListState extends State<SuggestionList>
     _controller = AnimationController(
       duration: suggestionListAnimationDuration,
       vsync: this,
-    )..addListener(updateSuggestionsOnAnimation);
+    )..addStatusListener(_clearSuggestionsOnCollapse);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final newSuggestions = chatViewIW?.chatController.newSuggestions;
-      newSuggestions?.addListener(animateSuggestionList);
+      _newSuggestions = chatViewIW?.chatController.newSuggestions
+        ?..addListener(animateSuggestionList);
     });
   }
 
-  void updateSuggestionsOnAnimation() {
-    if (isSuggestionListEmpty && _controller.value == 0) {
-      suggestions = [];
-    } else if (chatViewIW?.chatController.newSuggestions.value.isNotEmpty ??
-        false) {
-      suggestions = chatViewIW?.chatController.newSuggestions.value ?? [];
+  /// The items are the `AnimatedBuilder.child`, so after the collapse
+  /// `setState` is needed to unmount them.
+  ///
+  /// Example: `removeReplySuggestions()` collapses the list to zero height;
+  /// without the `setState`, the old `SuggestionItem`s stay mounted, hidden.
+  void _clearSuggestionsOnCollapse(AnimationStatus status) {
+    if (status == AnimationStatus.dismissed &&
+        isSuggestionListEmpty &&
+        suggestions.isNotEmpty) {
+      _setSuggestions(const []);
+    }
+  }
+
+  /// A host may call `addReplySuggestions` while the tree builds; `setState`
+  /// would throw there, so wait for the frame to end.
+  void _setSuggestions(List<SuggestionItemData> value) {
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => suggestions = value);
+      });
+    } else if (mounted) {
+      setState(() => suggestions = value);
     }
   }
 
   @override
   void activate() {
     super.activate();
-    final newSuggestions = chatViewIW?.chatController.newSuggestions;
-    newSuggestions?.addListener(animateSuggestionList);
+    _newSuggestions = chatViewIW?.chatController.newSuggestions
+      ?..addListener(animateSuggestionList);
   }
 
   void animateSuggestionList() {
     final newSuggestions = chatViewIW?.chatController.newSuggestions;
     if (newSuggestions != null) {
       isSuggestionListEmpty = newSuggestions.value.isEmpty;
+      // Keep the old items while the list collapses; show new ones at once.
+      if (!isSuggestionListEmpty) _setSuggestions(newSuggestions.value);
       unawaited(
         isSuggestionListEmpty ? _controller.reverse() : _controller.forward(),
       );
@@ -100,29 +125,28 @@ class _SuggestionListState extends State<SuggestionList>
       child: ClipRect(
         child: AnimatedBuilder(
           animation: _controller,
-          builder: (context, child) {
-            return Align(
-              alignment: AlignmentDirectional.topStart,
-              heightFactor: math.max(_controller.value, 0),
-              widthFactor: 1,
-              child: suggestionsConfig?.suggestionItemType.isScrollType ?? false
-                  ? SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: _suggestionListWidget(
-                          suggestionsItemConfig,
-                        ),
-                      ),
-                    )
-                  : Wrap(
-                      runSpacing:
-                          suggestionsConfig?.spaceBetweenSuggestionItemRow ??
-                              10,
-                      alignment: WrapAlignment.end,
-                      children: _suggestionListWidget(suggestionsItemConfig),
+          // Built once, not per frame; the builder only sets `heightFactor`.
+          child: suggestionsConfig?.suggestionItemType.isScrollType ?? false
+              ? SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: _suggestionListWidget(
+                      suggestionsItemConfig,
                     ),
-            );
-          },
+                  ),
+                )
+              : Wrap(
+                  runSpacing:
+                      suggestionsConfig?.spaceBetweenSuggestionItemRow ?? 10,
+                  alignment: WrapAlignment.end,
+                  children: _suggestionListWidget(suggestionsItemConfig),
+                ),
+          builder: (_, child) => Align(
+            alignment: AlignmentDirectional.topStart,
+            heightFactor: math.max(_controller.value, 0),
+            widthFactor: 1,
+            child: child,
+          ),
         ),
       ),
     );
@@ -157,15 +181,14 @@ class _SuggestionListState extends State<SuggestionList>
 
   @override
   void deactivate() {
-    final newSuggestions = chatViewIW?.chatController.newSuggestions;
-    newSuggestions?.removeListener(animateSuggestionList);
+    _newSuggestions?.removeListener(animateSuggestionList);
     super.deactivate();
   }
 
   @override
   void dispose() {
     _controller
-      ..removeListener(updateSuggestionsOnAnimation)
+      ..removeStatusListener(_clearSuggestionsOnCollapse)
       ..dispose();
     super.dispose();
   }

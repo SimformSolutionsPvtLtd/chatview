@@ -32,6 +32,7 @@ import '../../models/config_models/chat_view/message/message_list_configuration.
 import '../../values/enumeration.dart';
 import '../../values/typedefs.dart';
 import '../chat_bubble/chat_bubble_widget.dart';
+import '../message/message_highlight_scope.dart';
 import 'chat_group_header.dart';
 import 'end_message_footer.dart';
 import 'message_rebuild_gate.dart';
@@ -94,8 +95,11 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
   final ValueNotifier<bool> _isNextPageLoading = ValueNotifier<bool>(false);
   final ValueNotifier<bool> _isPrevPageLoading = ValueNotifier<bool>(false);
 
-  bool highlightMessage = false;
   final ValueNotifier<String?> _replyId = ValueNotifier(null);
+
+  /// Clears the reply highlight. Cancelled when another reply is tapped, so
+  /// an older tap cannot clear the newer highlight early.
+  Timer? _clearHighlightTimer;
   final ValueNotifier<UniqueKey> _listKey = ValueNotifier(UniqueKey());
 
   FeatureActiveConfig? featureActiveConfig;
@@ -354,10 +358,10 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                 sender: chatController
                                     ?.getUserFromId(message.sentBy),
                               ),
-                              builder: () => ValueListenableBuilder<String?>(
-                                valueListenable: _replyId,
-                                builder: (_, highlightedId, __) =>
-                                    ChatBubbleWidget(
+                              builder: () => MessageHighlightScope(
+                                id: message.id,
+                                highlightedId: _replyId,
+                                child: ChatBubbleWidget(
                                   key: _messageKeys[message.id] ??= GlobalKey(),
                                   message: message,
                                   slideAnimation: slideAnimation,
@@ -371,7 +375,6 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                   // bubble while its signature is unchanged.
                                   onSwipe: (swiped) =>
                                       widget.assignReplyMessage(swiped),
-                                  shouldHighlight: highlightedId == message.id,
                                   onReplyTap: enableScrollToRepliedMsg
                                       ? (id) => _onReplyTap(id, _messages)
                                       : null,
@@ -523,15 +526,15 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
 
     if (repliedMsgAutoScrollConfig?.enableHighlightRepliedMsg ?? false) {
       _replyId.value = id;
-      // The chat may be closed before the highlight is due to be cleared.
-      Future.delayed(highlightDuration, () {
-        if (mounted) _replyId.value = null;
-      });
+      _clearHighlightTimer?.cancel();
+      _clearHighlightTimer =
+          Timer(highlightDuration, () => _replyId.value = null);
     }
   }
 
   @override
   void dispose() {
+    _clearHighlightTimer?.cancel();
     _replyId.dispose();
     _isNextPageLoading.dispose();
     _isPrevPageLoading.dispose();

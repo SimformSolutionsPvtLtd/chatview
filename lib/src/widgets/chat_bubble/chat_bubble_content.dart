@@ -48,7 +48,6 @@ class ChatBubbleContent extends StatelessWidget {
     required this.messageStatusIndicator,
     required this.profileCircle,
     this.onReplyTap,
-    this.shouldHighlight = false,
     this.isFirstInGroup = true,
     this.isLastInGroup = true,
     super.key,
@@ -74,7 +73,6 @@ class ChatBubbleContent extends StatelessWidget {
   final ProfileCircle profileCircle;
 
   final ValueSetter<String>? onReplyTap;
-  final bool shouldHighlight;
   final bool isFirstInGroup;
   final bool isLastInGroup;
 
@@ -128,7 +126,6 @@ class ChatBubbleContent extends StatelessWidget {
               onLongPress: onLongPress,
               onMaxDuration: onMaxDuration,
               onReplyTap: onReplyTap,
-              shouldHighlight: shouldHighlight,
               isFirstInGroup: isFirstInGroup,
               isLastInGroup: isLastInGroup,
               messageStatusIndicator: messageStatusIndicator,

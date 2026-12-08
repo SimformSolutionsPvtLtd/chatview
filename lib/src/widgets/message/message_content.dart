@@ -31,6 +31,7 @@ import '../message_types/emoji/emoji_message_view.dart';
 import '../message_types/image/image_message_view.dart';
 import '../message_types/text/text_message_view.dart';
 import '../message_types/voice/voice_message_view.dart';
+import 'highlight_aware.dart';
 
 /// Shows [message] with the view for its type: text, emoji, image, voice or
 /// custom.
@@ -40,7 +41,6 @@ class MessageContent extends StatelessWidget {
     required this.isMessageBySender,
     required this.isOutsideBubbleEmoji,
     required this.highlightColor,
-    required this.shouldHighlight,
     required this.highlightScale,
     required this.isFirstInGroup,
     required this.isLastInGroup,
@@ -76,9 +76,6 @@ class MessageContent extends StatelessWidget {
   /// Allow users to pass colour of chat bubble when user taps on replied message.
   final Color highlightColor;
 
-  /// Allow users to turn on/off highlighting chat bubble when user tap on replied message.
-  final bool shouldHighlight;
-
   /// Provides scale of highlighted image when user taps on replied image.
   final double highlightScale;
 
@@ -98,35 +95,38 @@ class MessageContent extends StatelessWidget {
     final emojiMessageConfig = messageConfig?.emojiMessageConfig;
     final messageReactionConfig = messageConfig?.messageReactionConfig;
     return switch (message.messageType) {
-      MessageType.image => ImageMessageView(
-          message: message,
-          isLastInGroup: isLastInGroup,
-          isFirstInGroup: isFirstInGroup,
-          highlightScale: highlightScale,
-          highlightImage: shouldHighlight,
-          isMessageBySender: isMessageBySender,
-          featureActiveConfig: featureActiveConfig,
-          messageReactionConfig: messageReactionConfig,
-          inComingChatBubbleConfig: inComingChatBubbleConfig,
-          outgoingChatBubbleConfig: outgoingChatBubbleConfig,
-          imageMessageConfig: messageConfig?.imageMessageConfig,
+      MessageType.image => HighlightAware(
+          builder: (_, highlighted, __) => ImageMessageView(
+            message: message,
+            isLastInGroup: isLastInGroup,
+            isFirstInGroup: isFirstInGroup,
+            highlightScale: highlightScale,
+            highlightImage: highlighted,
+            isMessageBySender: isMessageBySender,
+            featureActiveConfig: featureActiveConfig,
+            messageReactionConfig: messageReactionConfig,
+            inComingChatBubbleConfig: inComingChatBubbleConfig,
+            outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+            imageMessageConfig: messageConfig?.imageMessageConfig,
+          ),
         ),
-      MessageType.text when isOutsideBubbleEmoji => EmojiMessageView(
-          reaction: reaction,
-          message: message.message,
-          padding: emojiMessageConfig?.padding,
-          textStyle: emojiMessageConfig?.textStyle,
-          isMessageBySender: isMessageBySender,
-          chatBubbleMaxWidth: chatBubbleMaxWidth,
-          messageReactionConfig: messageReactionConfig,
-          highlightScale: shouldHighlight ? highlightScale : 1.0,
+      MessageType.text when isOutsideBubbleEmoji => HighlightAware(
+          builder: (_, highlighted, __) => EmojiMessageView(
+            reaction: reaction,
+            message: message.message,
+            padding: emojiMessageConfig?.padding,
+            textStyle: emojiMessageConfig?.textStyle,
+            isMessageBySender: isMessageBySender,
+            chatBubbleMaxWidth: chatBubbleMaxWidth,
+            messageReactionConfig: messageReactionConfig,
+            highlightScale: highlighted ? highlightScale : 1.0,
+          ),
         ),
       MessageType.text => TextMessageView(
           message: message,
           isLastInGroup: isLastInGroup,
           isFirstInGroup: isFirstInGroup,
           highlightColor: highlightColor,
-          highlightMessage: shouldHighlight,
           isMessageBySender: isMessageBySender,
           chatBubbleMaxWidth: chatBubbleMaxWidth,
           featureActiveConfig: featureActiveConfig,

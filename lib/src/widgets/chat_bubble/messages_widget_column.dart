@@ -52,7 +52,6 @@ class MessagesWidgetColumn extends StatelessWidget {
     required this.onLongPress,
     required this.onMaxDuration,
     this.onReplyTap,
-    this.shouldHighlight = false,
     this.isFirstInGroup = true,
     this.isLastInGroup = true,
     super.key,
@@ -72,7 +71,6 @@ class MessagesWidgetColumn extends StatelessWidget {
   final DoubleCallBack onLongPress;
   final ValueSetter<int> onMaxDuration;
   final ValueSetter<String>? onReplyTap;
-  final bool shouldHighlight;
   final bool isFirstInGroup;
   final bool isLastInGroup;
 
@@ -174,7 +172,6 @@ class MessagesWidgetColumn extends StatelessWidget {
               onMaxDuration: onMaxDuration,
               isLastInGroup: isLastInGroup,
               isFirstInGroup: isFirstInGroup,
-              shouldHighlight: shouldHighlight,
               isMessageBySender: isMessageBySender,
               isOutsideBubbleEmoji: isOutsideBubbleEmoji,
               messageConfig: chatListConfig.messageConfig,

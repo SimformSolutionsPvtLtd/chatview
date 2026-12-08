@@ -35,7 +35,6 @@ class MessageBody extends StatelessWidget {
     required this.isMessageBySender,
     required this.isOutsideBubbleEmoji,
     required this.highlightColor,
-    required this.shouldHighlight,
     required this.highlightScale,
     required this.isFirstInGroup,
     required this.isLastInGroup,
@@ -73,9 +72,6 @@ class MessageBody extends StatelessWidget {
   /// Allow users to pass colour of chat bubble when user taps on replied message.
   final Color highlightColor;
 
-  /// Allow users to turn on/off highlighting chat bubble when user tap on replied message.
-  final bool shouldHighlight;
-
   /// Provides scale of highlighted image when user taps on replied image.
   final double highlightScale;
 
@@ -111,7 +107,6 @@ class MessageBody extends StatelessWidget {
             inComingChatBubbleConfig: inComingChatBubbleConfig,
             outgoingChatBubbleConfig: outgoingChatBubbleConfig,
             highlightColor: highlightColor,
-            shouldHighlight: shouldHighlight,
             highlightScale: highlightScale,
             isFirstInGroup: isFirstInGroup,
             isLastInGroup: isLastInGroup,

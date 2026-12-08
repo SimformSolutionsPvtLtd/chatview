@@ -128,12 +128,14 @@ class _ExampleOneListScreenState extends State<ExampleOneListScreen> {
                 return null;
               }
 
-              List<ChatListItem> chats =
-                  _chatListController.chatListMap.values.toList();
+              List<ChatListItem> chats = _chatListController.chatListMap.values
+                  .toList();
 
               final list = chats
-                  .where((chat) =>
-                      chat.name.toLowerCase().contains(value.toLowerCase()))
+                  .where(
+                    (chat) =>
+                        chat.name.toLowerCase().contains(value.toLowerCase()),
+                  )
                   .toList();
               return list;
             },
@@ -370,8 +372,8 @@ class _ExampleOneListScreenState extends State<ExampleOneListScreen> {
               color: message.status.isUndelivered
                   ? Colors.red
                   : highlightText
-                      ? _theme.textColor
-                      : _theme.lastMessageText,
+                  ? _theme.textColor
+                  : _theme.lastMessageText,
               fontWeight: highlightText ? FontWeight.w500 : FontWeight.normal,
             ),
           ),
@@ -427,7 +429,9 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
       body: SafeArea(
         child: ChatView(
           onEditTap: (message, updatedMessage) => _chatController.updateMessage(
-              messageId: message.id, newMessage: updatedMessage),
+            messageId: message.id,
+            newMessage: updatedMessage,
+          ),
           chatController: _chatController,
           onSendTap: _onSendTap,
           isLastPage: () => _isTopPaginationCalled && _isBottomPaginationCalled,
@@ -452,8 +456,9 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                             .subtract(const Duration(days: 30, minutes: 10))
                             .toIso8601String(),
                         message: "Long time no see!",
-                        createdAt: DateTime.now()
-                            .subtract(const Duration(days: 30, minutes: 10)),
+                        createdAt: DateTime.now().subtract(
+                          const Duration(days: 30, minutes: 10),
+                        ),
                         sentBy: '2',
                         status: MessageStatus.read,
                       ),
@@ -462,8 +467,9 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                             .subtract(const Duration(days: 30, minutes: 5))
                             .toIso8601String(),
                         message: "Indeed! I was about to ping you.",
-                        createdAt: DateTime.now()
-                            .subtract(const Duration(days: 30, minutes: 5)),
+                        createdAt: DateTime.now().subtract(
+                          const Duration(days: 30, minutes: 5),
+                        ),
                         sentBy: '1',
                         status: MessageStatus.read,
                       ),
@@ -474,8 +480,9 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                             .subtract(const Duration(minutes: 1))
                             .toIso8601String(),
                         message: "How about a movie marathon?",
-                        createdAt:
-                            DateTime.now().subtract(const Duration(minutes: 1)),
+                        createdAt: DateTime.now().subtract(
+                          const Duration(minutes: 1),
+                        ),
                         sentBy: '2',
                         status: MessageStatus.read,
                       ),
@@ -569,10 +576,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                 ),
               ),
               PopupMenuButton(
-                icon: Icon(
-                  Icons.more_vert_rounded,
-                  color: _theme.iconColor,
-                ),
+                icon: Icon(Icons.more_vert_rounded, color: _theme.iconColor),
                 itemBuilder: (context) => [
                   const PopupMenuItem(
                     value: 'toggle_typing_indicator',
@@ -644,61 +648,60 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               trailingActionsAlignment: TextFieldActionsAlignment.bottom,
               leadingActions: (context, controller) =>
                   controller.text.trim().isEmpty
-                      ? [
-                          CameraActionButton(
-                            icon: const Icon(
-                              Icons.camera_alt_rounded,
-                              color: Colors.white,
+                  ? [
+                      CameraActionButton(
+                        icon: const Icon(
+                          Icons.camera_alt_rounded,
+                          color: Colors.white,
+                        ),
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppColors.uiOnePurple,
+                        ),
+                        onPressed: (path, replyMessage) {
+                          if (path?.isEmpty ?? true) return;
+                          _chatController.addMessage(
+                            Message(
+                              id: DateTime.now().millisecondsSinceEpoch
+                                  .toString(),
+                              message: path!,
+                              createdAt: DateTime.now(),
+                              messageType: MessageType.image,
+                              sentBy: _chatController.currentUser.id,
+                              replyMessage:
+                                  replyMessage ?? const ReplyMessage(),
                             ),
-                            style: IconButton.styleFrom(
-                              backgroundColor: AppColors.uiOnePurple,
+                          );
+                          _chatController.addMessage(
+                            Message(
+                              message: controller.text,
+                              id: DateTime.now().millisecondsSinceEpoch
+                                  .toString(),
+                              createdAt: DateTime.now(),
+                              sentBy: _chatController.currentUser.id,
+                              replyMessage:
+                                  replyMessage ?? const ReplyMessage(),
                             ),
-                            onPressed: (path, replyMessage) {
-                              if (path?.isEmpty ?? true) return;
-                              _chatController.addMessage(
-                                Message(
-                                  id: DateTime.now()
-                                      .millisecondsSinceEpoch
-                                      .toString(),
-                                  message: path!,
-                                  createdAt: DateTime.now(),
-                                  messageType: MessageType.image,
-                                  sentBy: _chatController.currentUser.id,
-                                  replyMessage:
-                                      replyMessage ?? const ReplyMessage(),
-                                ),
-                              );
-                              _chatController.addMessage(
-                                Message(
-                                  message: controller.text,
-                                  id: DateTime.now()
-                                      .millisecondsSinceEpoch
-                                      .toString(),
-                                  createdAt: DateTime.now(),
-                                  sentBy: _chatController.currentUser.id,
-                                  replyMessage:
-                                      replyMessage ?? const ReplyMessage(),
-                                ),
-                              );
-                            },
-                          ),
-                        ]
-                      : [
-                          IconButton(
-                            icon: const Icon(
-                              Icons.search_rounded,
-                              color: Colors.white,
-                            ),
-                            style: IconButton.styleFrom(
-                              backgroundColor: AppColors.uiOnePurple,
-                            ),
-                            onPressed: () =>
-                                ScaffoldMessenger.of(context).showSnackBar(
+                          );
+                        },
+                      ),
+                    ]
+                  : [
+                      IconButton(
+                        icon: const Icon(
+                          Icons.search_rounded,
+                          color: Colors.white,
+                        ),
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppColors.uiOnePurple,
+                        ),
+                        onPressed: () => ScaffoldMessenger.of(context)
+                            .showSnackBar(
                               const SnackBar(
-                                  content: Text('Search button pressed')),
+                                content: Text('Search button pressed'),
+                              ),
                             ),
-                          ),
-                        ],
+                      ),
+                    ],
               trailingActions: (context, controller) => [
                 GalleryActionButton(
                   icon: Icon(
@@ -761,10 +764,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
             outgoingChatBubbleConfig: const ChatBubble(
               linkPreviewConfig: LinkPreviewConfiguration(
                 backgroundColor: Colors.white12,
-                linkStyle: TextStyle(
-                  fontSize: 16,
-                  color: Colors.white,
-                ),
+                linkStyle: TextStyle(fontSize: 16, color: Colors.white),
               ),
               color: AppColors.uiOnePurple,
               textStyle: TextStyle(color: Colors.white, fontSize: 16),
@@ -782,10 +782,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
             inComingChatBubbleConfig: ChatBubble(
               linkPreviewConfig: LinkPreviewConfiguration(
                 backgroundColor: Colors.white12,
-                linkStyle: TextStyle(
-                  fontSize: 16,
-                  color: _theme.textColor,
-                ),
+                linkStyle: TextStyle(fontSize: 16, color: _theme.textColor),
               ),
               color: _theme.incomingBubble,
               textStyle: TextStyle(color: _theme.textColor, fontSize: 16),
@@ -840,9 +837,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               borderWidth: 2,
               reactionsBottomSheetConfig: ReactionsBottomSheetConfiguration(
                 backgroundColor: _theme.backgroundColor,
-                reactedUserTextStyle: TextStyle(
-                  color: _theme.textColor,
-                ),
+                reactedUserTextStyle: TextStyle(color: _theme.textColor),
                 reactionWidgetDecoration: BoxDecoration(
                   color: _theme.incomingBubble,
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -895,11 +890,8 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               ),
               textStyle: TextStyle(color: _theme.textColor),
             ),
-            onTap: (item) => _onSendTap(
-              item.text,
-              const ReplyMessage(),
-              MessageType.text,
-            ),
+            onTap: (item) =>
+                _onSendTap(item.text, const ReplyMessage(), MessageType.text),
           ),
         ),
       ),
@@ -930,7 +922,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
     _chatController.addReplySuggestions([
       const SuggestionItemData(text: 'Thanks.'),
       const SuggestionItemData(text: 'Thank you very much.'),
-      const SuggestionItemData(text: 'Great.')
+      const SuggestionItemData(text: 'Great.'),
     ]);
   }
 
@@ -947,9 +939,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
       replyMessage: replyMessage,
       messageType: messageType,
     );
-    _chatController.addMessage(
-      messageObj,
-    );
+    _chatController.addMessage(messageObj);
 
     Future.delayed(const Duration(milliseconds: 300), () {
       final index = _chatController.initialMessageList.indexOf(messageObj);
@@ -976,11 +966,16 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
 
   Widget _buildUnavailableMessage(Message message) {
     return Container(
-      constraints:
-          BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.75),
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.sizeOf(context).width * 0.75,
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       margin: EdgeInsets.fromLTRB(
-          5, 0, 6, message.reaction.reactions.isNotEmpty ? 15 : 2),
+        5,
+        0,
+        6,
+        message.reaction.reactions.isNotEmpty ? 15 : 2,
+      ),
       decoration: BoxDecoration(
         color: _theme.incomingBubble,
         borderRadius: const BorderRadius.all(Radius.circular(18)),
@@ -1057,10 +1052,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
             color: _theme.incomingBubble,
             borderRadius: const BorderRadius.all(Radius.circular(30)),
           ),
-          padding: const EdgeInsets.symmetric(
-            vertical: 18,
-            horizontal: 14,
-          ),
+          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 14),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [

@@ -58,7 +58,8 @@ class ChatViewStateWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: config.widget ??
+      child:
+          config.widget ??
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -73,17 +74,14 @@ class ChatViewStateWidget extends StatelessWidget {
                 style: config.titleTextStyle,
               ),
               if (config.subTitle case final subtitle?)
-                Text(
-                  subtitle,
-                  style: config.subTitleTextStyle,
-                ),
+                Text(subtitle, style: config.subTitleTextStyle),
               if (chatViewState.isLoading)
                 config.loadingWidget ??
                     AdaptiveProgressIndicator(
                       color: config.loadingIndicatorColor,
                       size: config.loadingIndicatorSize,
                     ),
-              if (config.imageWidget case final image?) image,
+              ?config.imageWidget,
               if (config.reloadButton case final reload?)
                 reload
               else if (config.showDefaultReloadButton &&

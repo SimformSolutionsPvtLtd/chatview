@@ -31,10 +31,10 @@ void main() {
     final chat = ChatView(
       chatController: controller,
       chatViewState: ChatViewState.hasMessages,
-      onSendTap: (_, __, ___) {},
+      onSendTap: (_, _, _) {},
       isLastPage: () => false,
       featureActiveConfig: const FeatureActiveConfig(enablePagination: true),
-      loadMoreData: (_, __) => pending.future,
+      loadMoreData: (_, _) => pending.future,
     );
 
     await tester.pumpWidget(
@@ -53,10 +53,14 @@ void main() {
 
     // Scroll away from the newest message and back to trigger next-page load.
     await tester.drag(
-        find.byType(CustomScrollView).first, const Offset(0, 100));
+      find.byType(CustomScrollView).first,
+      const Offset(0, 100),
+    );
     await tester.pump();
     await tester.drag(
-        find.byType(CustomScrollView).first, const Offset(0, -100));
+      find.byType(CustomScrollView).first,
+      const Offset(0, -100),
+    );
     await tester.pump(const Duration(milliseconds: 500));
     expect(loaderShown, findsOneWidget);
 
@@ -66,14 +70,16 @@ void main() {
     return before - after;
   }
 
-  testWidgets('without an app bar, messages shift by the spinner height',
-      (tester) async {
+  testWidgets('without an app bar, messages shift by the spinner height', (
+    tester,
+  ) async {
     final shift = await shiftWhenLoaderShows(tester, withAppBar: false);
     expect(shift, 36); // CircularProgressIndicator.adaptive
   });
 
-  testWidgets('with an app bar, messages shift by the app bar height',
-      (tester) async {
+  testWidgets('with an app bar, messages shift by the app bar height', (
+    tester,
+  ) async {
     final shift = await shiftWhenLoaderShows(tester, withAppBar: true);
     expect(shift, kToolbarHeight);
   });

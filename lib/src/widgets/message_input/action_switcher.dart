@@ -52,10 +52,7 @@ class ActionSwitcher extends StatelessWidget {
         // the bar never expands to the union of both children.
         layoutBuilder: (currentChild, previousChildren) => Stack(
           alignment: alignment,
-          children: [
-            ...previousChildren,
-            if (currentChild != null) currentChild,
-          ],
+          children: [...previousChildren, ?currentChild],
         ),
         transitionBuilder: (child, animation) => ClipRect(
           child: FadeTransition(

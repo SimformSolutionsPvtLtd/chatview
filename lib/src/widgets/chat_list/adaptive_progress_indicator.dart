@@ -12,17 +12,15 @@ class AdaptiveProgressIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return RepaintBoundary(
       child: switch (defaultTargetPlatform) {
-        TargetPlatform.iOS ||
-        TargetPlatform.macOS =>
+        TargetPlatform.iOS || TargetPlatform.macOS =>
           CupertinoActivityIndicator(color: color, radius: size * 0.5),
         TargetPlatform.android ||
         TargetPlatform.fuchsia ||
         TargetPlatform.linux ||
-        TargetPlatform.windows =>
-          SizedBox.square(
-            dimension: size,
-            child: CircularProgressIndicator(color: color),
-          ),
+        TargetPlatform.windows => SizedBox.square(
+          dimension: size,
+          child: CircularProgressIndicator(color: color),
+        ),
       },
     );
   }

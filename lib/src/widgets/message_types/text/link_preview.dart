@@ -57,7 +57,8 @@ class LinkPreview extends StatelessWidget {
     final firstUrl = extractedUrls.first;
     final isImageUrl = firstUrl.isImageUrl;
     return Padding(
-      padding: linkPreviewConfig?.padding ??
+      padding:
+          linkPreviewConfig?.padding ??
           const EdgeInsets.symmetric(horizontal: 6, vertical: verticalPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,7 +88,8 @@ class LinkPreview extends StatelessWidget {
                 backgroundColor:
                     linkPreviewConfig?.backgroundColor ?? Colors.grey.shade200,
                 borderRadius: linkPreviewConfig?.borderRadius,
-                bodyStyle: linkPreviewConfig?.bodyStyle ??
+                bodyStyle:
+                    linkPreviewConfig?.bodyStyle ??
                     const TextStyle(color: Colors.black),
                 titleStyle: linkPreviewConfig?.titleStyle,
               ),

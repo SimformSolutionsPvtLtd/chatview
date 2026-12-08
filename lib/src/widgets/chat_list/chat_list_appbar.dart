@@ -121,7 +121,8 @@ class ChatListAppBar extends StatelessWidget {
     return SliverAppBar(
       surfaceTintColor: surfaceTintColor,
       scrolledUnderElevation: scrolledUnderElevation,
-      title: title ??
+      title:
+          title ??
           (titleText == null
               ? null
               : Text(

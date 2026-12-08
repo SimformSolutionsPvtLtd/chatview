@@ -77,8 +77,9 @@ class ChatUITextField extends StatefulWidget {
 }
 
 class _ChatUITextFieldState extends State<ChatUITextField> {
-  late final ValueNotifier<bool> _isTextNotEmptyNotifier =
-      ValueNotifier(widget.textEditingController.text.isNotEmpty);
+  late final ValueNotifier<bool> _isTextNotEmptyNotifier = ValueNotifier(
+    widget.textEditingController.text.isNotEmpty,
+  );
 
   RecorderController? controller;
 
@@ -107,20 +108,22 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
   /// on a light one, so typed text is never white on white.
   Color get _defaultTextColor =>
       ThemeData.estimateBrightnessForColor(_backgroundColor) == Brightness.dark
-          ? Colors.white
-          : Colors.black;
+      ? Colors.white
+      : Colors.black;
 
   CancelRecordConfiguration? get cancelRecordConfiguration =>
       sendMessageConfig.cancelRecordConfiguration;
 
   OutlineInputBorder get _outLineBorder => OutlineInputBorder(
-        borderSide: const BorderSide(color: Colors.transparent),
-        borderRadius: widget.sendMessageConfig.textFieldConfig?.borderRadius ??
-            textFieldBorderRadius,
-      );
+    borderSide: const BorderSide(color: Colors.transparent),
+    borderRadius:
+        widget.sendMessageConfig.textFieldConfig?.borderRadius ??
+        textFieldBorderRadius,
+  );
 
-  ValueNotifier<TypeWriterStatus> composingStatus =
-      ValueNotifier(TypeWriterStatus.typed);
+  ValueNotifier<TypeWriterStatus> composingStatus = ValueNotifier(
+    TypeWriterStatus.typed,
+  );
 
   late Debouncer debouncer;
 
@@ -155,8 +158,9 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
     super.didUpdateWidget(oldWidget);
     // Follow a swapped controller, otherwise the listener stays on the old one.
     if (oldWidget.textEditingController != widget.textEditingController) {
-      oldWidget.textEditingController
-          .removeListener(_listenTextEditingController);
+      oldWidget.textEditingController.removeListener(
+        _listenTextEditingController,
+      );
       widget.textEditingController.addListener(_listenTextEditingController);
       _lastText = widget.textEditingController.text;
     }
@@ -212,8 +216,9 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
   void attachListeners() {
     composingStatus.addListener(() {
-      widget.sendMessageConfig.textFieldConfig?.onMessageTyping
-          ?.call(composingStatus.value);
+      widget.sendMessageConfig.textFieldConfig?.onMessageTyping?.call(
+        composingStatus.value,
+      );
     });
   }
 
@@ -250,7 +255,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
           return Row(
             crossAxisAlignment:
                 textFieldConfig?.trailingActionsAlignment.crossAxisAlignment ??
-                    CrossAxisAlignment.center,
+                CrossAxisAlignment.center,
             children: [
               if (isRecordingValue && controller != null && !kIsWeb)
                 Expanded(
@@ -258,30 +263,35 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                     size: const Size(double.maxFinite, 50),
                     recorderController: controller!,
                     margin: voiceRecordingConfig.margin,
-                    padding: voiceRecordingConfig.padding ??
+                    padding:
+                        voiceRecordingConfig.padding ??
                         EdgeInsets.symmetric(
                           horizontal: cancelRecordConfiguration == null ? 8 : 5,
                         ),
-                    decoration: voiceRecordingConfig.decoration ??
+                    decoration:
+                        voiceRecordingConfig.decoration ??
                         BoxDecoration(
                           color: voiceRecordingConfig.backgroundColor,
                           borderRadius: BorderRadius.circular(12),
                         ),
-                    waveStyle: voiceRecordingConfig.waveStyle ??
+                    waveStyle:
+                        voiceRecordingConfig.waveStyle ??
                         WaveStyle(
                           extendWaveform: true,
                           showMiddleLine: false,
                           waveColor:
                               voiceRecordingConfig.waveStyle?.waveColor ??
-                                  Colors.black,
+                              Colors.black,
                         ),
                   ),
                 )
               else
                 Expanded(
                   child: Row(
-                    crossAxisAlignment: textFieldConfig
-                            ?.leadingActionsAlignment.crossAxisAlignment ??
+                    crossAxisAlignment:
+                        textFieldConfig
+                            ?.leadingActionsAlignment
+                            .crossAxisAlignment ??
                         CrossAxisAlignment.center,
                     children: [
                       ValueListenableBuilder(
@@ -289,8 +299,8 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                         builder: (context, isNotEmpty, _) {
                           final hideLeadingActions =
                               (textFieldConfig?.hideLeadingActionsOnType ??
-                                      false) &&
-                                  isNotEmpty;
+                                  false) &&
+                              isNotEmpty;
                           if (hideLeadingActions) {
                             return const SizedBox.shrink();
                           }
@@ -319,7 +329,8 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                           child: TextField(
                             focusNode: widget.focusNode,
                             controller: widget.textEditingController,
-                            style: textFieldConfig?.textStyle ??
+                            style:
+                                textFieldConfig?.textStyle ??
                                 TextStyle(color: _defaultTextColor),
                             maxLines: textFieldConfig?.maxLines ?? 5,
                             minLines: textFieldConfig?.minLines ?? 1,
@@ -328,14 +339,16 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                             enabled: textFieldConfig?.enabled,
                             textCapitalization:
                                 textFieldConfig?.textCapitalization ??
-                                    TextCapitalization.sentences,
+                                TextCapitalization.sentences,
                             decoration: InputDecoration(
-                              hintText: textFieldConfig?.hintText ??
+                              hintText:
+                                  textFieldConfig?.hintText ??
                                   PackageStrings.currentLocale.message,
                               fillColor: _backgroundColor,
                               filled: true,
                               hintMaxLines: textFieldConfig?.hintMaxLines ?? 1,
-                              hintStyle: textFieldConfig?.hintStyle ??
+                              hintStyle:
+                                  textFieldConfig?.hintStyle ??
                                   TextStyle(
                                     overflow: TextOverflow.ellipsis,
                                     fontSize: 16,
@@ -343,7 +356,8 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                                     color: Colors.grey.shade600,
                                     letterSpacing: 0.25,
                                   ),
-                              contentPadding: textFieldConfig?.contentPadding ??
+                              contentPadding:
+                                  textFieldConfig?.contentPadding ??
                                   const EdgeInsets.symmetric(horizontal: 6),
                               border: outlineBorder,
                               focusedBorder: outlineBorder,
@@ -400,32 +414,28 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                   CameraActionButton(
                     imagePickerConfiguration:
                         sendMessageConfig.imagePickerConfiguration,
-                    icon: imagePickerIconsConfig?.cameraImagePickerIcon ??
+                    icon:
+                        imagePickerIconsConfig?.cameraImagePickerIcon ??
                         Icon(
                           Icons.camera_alt_outlined,
                           color: imagePickerIconsConfig?.cameraIconColor,
                         ),
                     onPressed: !_isEnabled
                         ? null
-                        : (path, _) => widget.onImageSelected(
-                              path ?? '',
-                              '',
-                            ),
+                        : (path, _) => widget.onImageSelected(path ?? '', ''),
                   ),
                   GalleryActionButton(
                     imagePickerConfiguration:
                         sendMessageConfig.imagePickerConfiguration,
-                    icon: imagePickerIconsConfig?.galleryImagePickerIcon ??
+                    icon:
+                        imagePickerIconsConfig?.galleryImagePickerIcon ??
                         Icon(
                           Icons.image,
                           color: imagePickerIconsConfig?.galleryIconColor,
                         ),
                     onPressed: !_isEnabled
                         ? null
-                        : (path, _) => widget.onImageSelected(
-                              path ?? '',
-                              '',
-                            ),
+                        : (path, _) => widget.onImageSelected(path ?? '', ''),
                   ),
                 ],
 
@@ -434,7 +444,8 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
               defaultTargetPlatform.isNativeMobile)
             IconButton(
               onPressed: _isEnabled ? _recordOrStop : null,
-              icon: (isRecordingValue
+              icon:
+                  (isRecordingValue
                       ? voiceRecordingConfig.stopIcon
                       : voiceRecordingConfig.micIcon) ??
                   Icon(
@@ -449,9 +460,11 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                 cancelRecordConfiguration?.onCancel?.call();
                 unawaited(_cancelRecording());
               },
-              icon: cancelRecordConfiguration?.icon ??
+              icon:
+                  cancelRecordConfiguration?.icon ??
                   const Icon(Icons.cancel_outlined),
-              color: cancelRecordConfiguration?.iconColor ??
+              color:
+                  cancelRecordConfiguration?.iconColor ??
                   voiceRecordingConfig.recorderIconColor,
             ),
         ],
@@ -482,7 +495,10 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
     );
     if (!isRecording.value) {
       if (chatListConfig
-              .messageConfig?.voiceMessageConfig?.playerMode.isSingle ??
+              .messageConfig
+              ?.voiceMessageConfig
+              ?.playerMode
+              .isSingle ??
           false) {
         await playerController.pauseAllPlayers();
         // Disposed while pausing: dispose already disposed the recorder.
@@ -549,8 +565,8 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
 extension on TextFieldActionsAlignment {
   CrossAxisAlignment get crossAxisAlignment => switch (this) {
-        TextFieldActionsAlignment.top => CrossAxisAlignment.start,
-        TextFieldActionsAlignment.center => CrossAxisAlignment.center,
-        TextFieldActionsAlignment.bottom => CrossAxisAlignment.end,
-      };
+    TextFieldActionsAlignment.top => CrossAxisAlignment.start,
+    TextFieldActionsAlignment.center => CrossAxisAlignment.center,
+    TextFieldActionsAlignment.bottom => CrossAxisAlignment.end,
+  };
 }

@@ -147,8 +147,9 @@ class _ChatListState extends State<ChatList> {
   final ValueNotifier<bool> _isNextPageLoading = ValueNotifier<bool>(false);
 
   /// ValueNotifier to highlight the chat tile when context menu is opened on web/desktop.
-  final ValueNotifier<String?> _highlightChatNotifier =
-      ValueNotifier<String?>(null);
+  final ValueNotifier<String?> _highlightChatNotifier = ValueNotifier<String?>(
+    null,
+  );
 
   LoadMoreConfig get _loadMoreConfig => widget.loadMoreConfig;
 
@@ -171,10 +172,11 @@ class _ChatListState extends State<ChatList> {
       // Older Flutter versions don't accept null for this parameter, so a null
       // `scrollViewKeyboardDismissBehavior` falls back to
       // `ScrollViewKeyboardDismissBehavior.manual`.
-      keyboardDismissBehavior: widget.scrollViewKeyboardDismissBehavior ??
+      keyboardDismissBehavior:
+          widget.scrollViewKeyboardDismissBehavior ??
           ScrollViewKeyboardDismissBehavior.manual,
       slivers: [
-        if (widget.appbar case final appbar?) appbar,
+        ?widget.appbar,
         if (widget.searchConfig case final config?)
           SliverPadding(
             padding: config.padding,
@@ -193,63 +195,63 @@ class _ChatListState extends State<ChatList> {
             final state = snapshot.chatViewState;
             return switch (state) {
               ChatViewState.hasMessages => AutoAnimateSliverList<ChatListItem>(
-                  items: chats,
-                  separatorBuilder: widget.separatorBuilder,
-                  controller: _controller.animatedListController
-                    // Update the items in the animated list controller
-                    // whenever the chat list changes
-                    ..updateItems(chats),
-                  builder: (context, _, __, chat) {
-                    final child = widget.chatBuilder?.call(context, chat) ??
-                        ChatListItemTile(
+                items: chats,
+                separatorBuilder: widget.separatorBuilder,
+                controller: _controller.animatedListController
+                  // Update the items in the animated list controller
+                  // whenever the chat list changes
+                  ..updateItems(chats),
+                builder: (context, _, _, chat) {
+                  final child =
+                      widget.chatBuilder?.call(context, chat) ??
+                      ChatListItemTile(chat: chat, config: widget.tileConfig);
+                  return widget.menuConfig.enabled
+                      ? ChatListTileContextMenu(
+                          key: ValueKey(chat.id),
                           chat: chat,
-                          config: widget.tileConfig,
-                        );
-                    return widget.menuConfig.enabled
-                        ? ChatListTileContextMenu(
-                            key: ValueKey(chat.id),
-                            chat: chat,
-                            config: widget.menuConfig,
-                            chatTileColor: widget.backgroundColor,
-                            highlightNotifier: _highlightChatNotifier,
-                            child: child,
-                          )
-                        : child;
-                  },
-                ),
-              ChatViewState.noData => SliverFillRemaining(
-                  child: _controller.isSearching
-                      ? ChatViewStateWidget(
-                          chatViewState: state,
-                          title: widget.stateConfig.noSearchChatsWidgetConfig
-                                  .title ??
-                              PackageStrings.currentLocale.noSearchResults,
-                          type: ChatViewStateType.chatList,
-                          config: widget.stateConfig.noSearchChatsWidgetConfig,
+                          config: widget.menuConfig,
+                          chatTileColor: widget.backgroundColor,
+                          highlightNotifier: _highlightChatNotifier,
+                          child: child,
                         )
-                      : ChatViewStateWidget(
-                          chatViewState: state,
-                          type: ChatViewStateType.chatList,
-                          config: widget.stateConfig.noChatsWidgetConfig,
-                          onReloadButtonTap:
-                              widget.stateConfig.onReloadButtonTap,
-                        ),
-                ),
+                      : child;
+                },
+              ),
+              ChatViewState.noData => SliverFillRemaining(
+                child: _controller.isSearching
+                    ? ChatViewStateWidget(
+                        chatViewState: state,
+                        title:
+                            widget
+                                .stateConfig
+                                .noSearchChatsWidgetConfig
+                                .title ??
+                            PackageStrings.currentLocale.noSearchResults,
+                        type: ChatViewStateType.chatList,
+                        config: widget.stateConfig.noSearchChatsWidgetConfig,
+                      )
+                    : ChatViewStateWidget(
+                        chatViewState: state,
+                        type: ChatViewStateType.chatList,
+                        config: widget.stateConfig.noChatsWidgetConfig,
+                        onReloadButtonTap: widget.stateConfig.onReloadButtonTap,
+                      ),
+              ),
               ChatViewState.loading => SliverFillRemaining(
-                  child: ChatViewStateWidget(
-                    chatViewState: state,
-                    type: ChatViewStateType.chatList,
-                    config: widget.stateConfig.loadingWidgetConfig,
-                  ),
+                child: ChatViewStateWidget(
+                  chatViewState: state,
+                  type: ChatViewStateType.chatList,
+                  config: widget.stateConfig.loadingWidgetConfig,
                 ),
+              ),
               ChatViewState.error => SliverFillRemaining(
-                  child: ChatViewStateWidget(
-                    chatViewState: state,
-                    type: ChatViewStateType.chatList,
-                    config: widget.stateConfig.errorWidgetConfig,
-                    onReloadButtonTap: widget.stateConfig.onReloadButtonTap,
-                  ),
+                child: ChatViewStateWidget(
+                  chatViewState: state,
+                  type: ChatViewStateType.chatList,
+                  config: widget.stateConfig.errorWidgetConfig,
+                  onReloadButtonTap: widget.stateConfig.onReloadButtonTap,
                 ),
+              ),
             };
           },
         ),
@@ -262,7 +264,8 @@ class _ChatListState extends State<ChatList> {
               return Padding(
                 padding: _loadMoreConfig.padding,
                 child: Center(
-                  child: _loadMoreConfig.loadMoreBuilder ??
+                  child:
+                      _loadMoreConfig.loadMoreBuilder ??
                       AdaptiveProgressIndicator(
                         color: _loadMoreConfig.color,
                         size: _loadMoreConfig.size,
@@ -274,9 +277,7 @@ class _ChatListState extends State<ChatList> {
         ),
         if (widget.footer case final footer?) SliverToBoxAdapter(child: footer),
         // Add extra space at the bottom to avoid overlap with iOS home bar
-        SliverToBoxAdapter(
-          child: SizedBox(height: widget.extraSpaceAtLast),
-        ),
+        SliverToBoxAdapter(child: SizedBox(height: widget.extraSpaceAtLast)),
       ],
     );
   }
@@ -301,8 +302,9 @@ class _ChatListState extends State<ChatList> {
       _isNextPageLoading.value = true;
 
       unawaited(
-        widget.loadMoreChats!()
-            .whenComplete(() => _isNextPageLoading.value = false),
+        widget.loadMoreChats!().whenComplete(
+          () => _isNextPageLoading.value = false,
+        ),
       );
     }
   }

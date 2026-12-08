@@ -201,7 +201,8 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
           }
           if (!snapshot.hasData) {
             return Center(
-              child: chatBackgroundConfig.loadingWidget ??
+              child:
+                  chatBackgroundConfig.loadingWidget ??
                   const CircularProgressIndicator.adaptive(),
             );
           } else {
@@ -219,10 +220,8 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                 : messageLength;
 
             return NotificationListener<ScrollUpdateNotification>(
-              onNotification: (notification) => _onScrollUpdateNotification(
-                notification,
-                messages,
-              ),
+              onNotification: (notification) =>
+                  _onScrollUpdateNotification(notification, messages),
               child: ListenableBuilder(
                 // Not chatTextFieldHeight: a height change only moves the
                 // bottom spacer below, it must not rebuild every bubble.
@@ -238,8 +237,9 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                   // [_isPrevPageLoading] is true (e.g. when the text field
                   // height changes during a load), eventually producing
                   // out-of-range indices.
-                  final effectiveItemCount =
-                      showPrevPageLoader ? itemCount + 1 : itemCount;
+                  final effectiveItemCount = showPrevPageLoader
+                      ? itemCount + 1
+                      : itemCount;
 
                   final listView = CustomScrollView(
                     key: _listKey.value,
@@ -253,7 +253,7 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                       if (chatViewIW case final iw?)
                         ValueListenableBuilder<double>(
                           valueListenable: iw.chatTextFieldHeight,
-                          builder: (_, height, __) => SliverPadding(
+                          builder: (_, height, _) => SliverPadding(
                             padding: EdgeInsets.only(bottom: height),
                           ),
                         ),
@@ -290,8 +290,8 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                     separator,
                                   ),
                                 ),
-                                child: chatBackgroundConfig
-                                        .groupSeparatorBuilder
+                                child:
+                                    chatBackgroundConfig.groupSeparatorBuilder
                                         ?.call(separator.toString()) ??
                                     ChatGroupHeader(
                                       day: separator,
@@ -307,7 +307,8 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                 index - (separatorCounts[index] ?? 0);
                             final message = messages[newIndex];
 
-                            final enableScrollToRepliedMsg = chatListConfig
+                            final enableScrollToRepliedMsg =
+                                chatListConfig
                                     .repliedMessageConfig
                                     ?.repliedMsgAutoScrollConfig
                                     .enableScrollToRepliedMsg ??
@@ -325,9 +326,11 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                             //    it from the current message below).
                             // The connection below the edited message is preserved so
                             // messages sent after it stay grouped with it.
-                            final prevMessage =
-                                newIndex > 0 ? messages[newIndex - 1] : null;
-                            final isLastInGroup = newIndex == 0 ||
+                            final prevMessage = newIndex > 0
+                                ? messages[newIndex - 1]
+                                : null;
+                            final isLastInGroup =
+                                newIndex == 0 ||
                                 !_isSameGroup(
                                   message,
                                   messages[newIndex - 1],
@@ -335,11 +338,11 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                 (prevMessage?.updatedAt != null);
                             final isFirstInGroup =
                                 newIndex == messages.length - 1 ||
-                                    !_isSameGroup(
-                                      message,
-                                      messages[newIndex + 1],
-                                    ) ||
-                                    message.updatedAt != null;
+                                !_isSameGroup(
+                                  message,
+                                  messages[newIndex + 1],
+                                ) ||
+                                message.updatedAt != null;
 
                             // Key on the id (not on the position) so the list
                             // can find the bubble again after items move.
@@ -352,11 +355,15 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                 isLastInGroup: isLastInGroup,
                                 enableScrollToRepliedMsg:
                                     enableScrollToRepliedMsg,
-                                isLastMessage: chatController
-                                        ?.initialMessageList.lastOrNull?.id ==
+                                isLastMessage:
+                                    chatController
+                                        ?.initialMessageList
+                                        .lastOrNull
+                                        ?.id ==
                                     message.id,
-                                sender: chatController
-                                    ?.getUserFromId(message.sentBy),
+                                sender: chatController?.getUserFromId(
+                                  message.sentBy,
+                                ),
                               ),
                               builder: () => MessageHighlightScope(
                                 id: message.id,
@@ -367,10 +374,10 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                   slideAnimation: slideAnimation,
                                   onLongPress: (yCoordinate, xCoordinate) =>
                                       widget.onChatBubbleLongPress(
-                                    yCoordinate,
-                                    xCoordinate,
-                                    message,
-                                  ),
+                                        yCoordinate,
+                                        xCoordinate,
+                                        message,
+                                      ),
                                   // Read at call time: the gate keeps this
                                   // bubble while its signature is unchanged.
                                   onSwipe: (swiped) =>
@@ -414,13 +421,13 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                     // list is not remounted on a toggle.
                     builder: (context, showPopUp, listView) =>
                         ScrollConfiguration(
-                      behavior: ScrollConfiguration.of(context).copyWith(
-                        physics: showPopUp
-                            ? const NeverScrollableScrollPhysics()
-                            : null,
-                      ),
-                      child: listView!,
-                    ),
+                          behavior: ScrollConfiguration.of(context).copyWith(
+                            physics: showPopUp
+                                ? const NeverScrollableScrollPhysics()
+                                : null,
+                          ),
+                          child: listView!,
+                        ),
                   );
                 },
               ),
@@ -511,7 +518,8 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
 
     final repliedMsgAutoScrollConfig =
         chatListConfig.repliedMessageConfig?.repliedMsgAutoScrollConfig;
-    final highlightDuration = repliedMsgAutoScrollConfig?.highlightDuration ??
+    final highlightDuration =
+        repliedMsgAutoScrollConfig?.highlightDuration ??
         const Duration(milliseconds: 300);
 
     // Scrolls to replied message and highlights
@@ -527,8 +535,10 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
     if (repliedMsgAutoScrollConfig?.enableHighlightRepliedMsg ?? false) {
       _replyId.value = id;
       _clearHighlightTimer?.cancel();
-      _clearHighlightTimer =
-          Timer(highlightDuration, () => _replyId.value = null);
+      _clearHighlightTimer = Timer(
+        highlightDuration,
+        () => _replyId.value = null,
+      );
     }
   }
 

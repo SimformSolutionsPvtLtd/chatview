@@ -52,9 +52,13 @@ void main() {
   group('calendarDaysUntil', () {
     test('ignores the time of day', () {
       expect(
-        DateTime(2026, 11, 18, 23, 59).calendarDaysUntil(
-          DateTime(2026, 11, 19, 0, 1),
-        ),
+        DateTime(
+          2026,
+          11,
+          18,
+          23,
+          59,
+        ).calendarDaysUntil(DateTime(2026, 11, 19, 0, 1)),
         1,
       );
     });

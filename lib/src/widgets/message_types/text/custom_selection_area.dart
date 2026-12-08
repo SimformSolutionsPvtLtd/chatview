@@ -7,11 +7,7 @@ import '../../../models/config_models/chat_view/message/text_selection_config.da
 /// without changing the global app [Theme].
 
 class CustomSelectionArea extends StatelessWidget {
-  const CustomSelectionArea({
-    required this.child,
-    this.config,
-    super.key,
-  });
+  const CustomSelectionArea({required this.child, this.config, super.key});
 
   /// The subtree whose text becomes selectable.
   final Widget child;

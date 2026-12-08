@@ -52,7 +52,7 @@ class ChatBubbleWithStatus extends StatelessWidget {
       children: [
         // Flexible keeps the bubble within the available width.
         Flexible(child: bubble),
-        if (statusIndicator case final statusIndicator?) statusIndicator,
+        ?statusIndicator,
       ],
     );
   }

@@ -47,16 +47,14 @@ class ReactionsBottomSheet {
           height: context.heightFraction(sizeFraction: 0.5),
           color: reactionsBottomSheetConfig?.backgroundColor,
           child: ListView.builder(
-            padding: reactionsBottomSheetConfig?.bottomSheetPadding ??
-                const EdgeInsets.only(
-                  right: 12,
-                  left: 12,
-                  top: 18,
-                ),
+            padding:
+                reactionsBottomSheetConfig?.bottomSheetPadding ??
+                const EdgeInsets.only(right: 12, left: 12, top: 18),
             itemCount: reaction.reactedUserIds.length,
             itemBuilder: (_, index) {
-              final reactedUser =
-                  chatController.getUserFromId(reaction.reactedUserIds[index]);
+              final reactedUser = chatController.getUserFromId(
+                reaction.reactedUserIds[index],
+              );
               return GestureDetector(
                 onTap: () {
                   reactionsBottomSheetConfig?.reactedUserCallback?.call(
@@ -65,33 +63,33 @@ class ReactionsBottomSheet {
                   );
                 },
                 child: Container(
-                  margin: reactionsBottomSheetConfig?.reactionWidgetMargin ??
+                  margin:
+                      reactionsBottomSheetConfig?.reactionWidgetMargin ??
                       const EdgeInsets.only(bottom: 8),
-                  padding: reactionsBottomSheetConfig?.reactionWidgetPadding ??
+                  padding:
+                      reactionsBottomSheetConfig?.reactionWidgetPadding ??
                       const EdgeInsets.all(8),
                   decoration:
                       reactionsBottomSheetConfig?.reactionWidgetDecoration ??
-                          BoxDecoration(
-                            color: Colors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey.shade200,
-                                offset: const Offset(0, 4),
-                                blurRadius: 8,
-                              ),
-                            ],
-                            borderRadius: const BorderRadius.all(
-                              Radius.circular(
-                                10,
-                              ),
-                            ),
+                      BoxDecoration(
+                        color: Colors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.shade200,
+                            offset: const Offset(0, 4),
+                            blurRadius: 8,
                           ),
+                        ],
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(10),
+                        ),
+                      ),
                   child: Row(
                     children: [
                       ProfileImageWidget(
                         circleRadius:
                             reactionsBottomSheetConfig?.profileCircleRadius ??
-                                16,
+                            16,
                         imageUrl: reactedUser.profilePhoto,
                         imageType: reactedUser.imageType,
                         defaultAvatarImage: reactedUser.defaultAvatarImage,

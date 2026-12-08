@@ -91,11 +91,13 @@ class InBubbleTimeAndReceipt extends StatelessWidget {
         if (showReceipt)
           ValueListenableBuilder<MessageStatus>(
             valueListenable: message.statusNotifier,
-            builder: (_, status, __) => SendingMessageAnimatingWidget(
+            builder: (_, status, _) => SendingMessageAnimatingWidget(
               status,
               type: SendingMessageAnimationType.clockToTick,
-              color: outgoingChatBubbleConfig
-                      ?.receiptsWidgetConfig?.sendingIndicatorColor ??
+              color:
+                  outgoingChatBubbleConfig
+                      ?.receiptsWidgetConfig
+                      ?.sendingIndicatorColor ??
                   timeStyle.color,
             ),
           ),

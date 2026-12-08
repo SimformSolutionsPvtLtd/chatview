@@ -40,10 +40,7 @@ class SendingLabelText extends StatelessWidget {
         maxLines: 1,
         softWrap: false,
         overflow: TextOverflow.clip,
-        style: TextStyle(
-          fontSize: 11,
-          color: color,
-        ),
+        style: TextStyle(fontSize: 11, color: color),
       ),
     );
   }

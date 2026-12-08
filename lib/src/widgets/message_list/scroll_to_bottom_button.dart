@@ -75,19 +75,24 @@ class ScrollToBottomButtonState extends State<ScrollToBottomButton> {
               ),
               child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: scrollToBottomButtonConfig?.borderRadius ??
+                  borderRadius:
+                      scrollToBottomButtonConfig?.borderRadius ??
                       const BorderRadius.all(Radius.circular(50)),
-                  border: scrollToBottomButtonConfig?.border ??
+                  border:
+                      scrollToBottomButtonConfig?.border ??
                       const Border.fromBorderSide(
                         BorderSide(color: Colors.grey),
                       ),
-                  color: scrollToBottomButtonConfig?.backgroundColor ??
+                  color:
+                      scrollToBottomButtonConfig?.backgroundColor ??
                       Colors.white,
                   boxShadow: scrollToBottomButtonConfig?.boxShadow,
                 ),
-                padding: scrollToBottomButtonConfig?.insidePadding ??
+                padding:
+                    scrollToBottomButtonConfig?.insidePadding ??
                     const EdgeInsets.all(4),
-                child: scrollToBottomButtonConfig?.icon ??
+                child:
+                    scrollToBottomButtonConfig?.icon ??
                     const Icon(
                       Icons.keyboard_arrow_down_rounded,
                       color: Colors.grey,
@@ -136,12 +141,9 @@ class ScrollToBottomButtonState extends State<ScrollToBottomButton> {
     );
     // Need to manually update for the cases when the list view's state is
     // reset which would not cause scroll listener to be triggered.
-    Future.delayed(
-      scrollDuration,
-      () {
-        if (!mounted || !isButtonVisible) return;
-        setState(() => isButtonVisible = false);
-      },
-    );
+    Future.delayed(scrollDuration, () {
+      if (!mounted || !isButtonVisible) return;
+      setState(() => isButtonVisible = false);
+    });
   }
 }

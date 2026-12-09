@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../models/config_models/chat_list/unread_count_config.dart';
 import '../../values/enumeration.dart';

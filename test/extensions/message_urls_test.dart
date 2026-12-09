@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/extensions/extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Message _message(String text, {MessageType type = MessageType.text}) => Message(

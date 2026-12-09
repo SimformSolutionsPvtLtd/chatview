@@ -3,7 +3,7 @@ import 'package:chatview/src/inherited_widgets/chat_view_inherited_widget.dart';
 import 'package:chatview/src/utils/constants/constants.dart' show heart;
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
 import 'package:chatview/src/widgets/reactions/reaction_popup.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Plan 1.1 (inherited widget state reset): the popup flag and the text field

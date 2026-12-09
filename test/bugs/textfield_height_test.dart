@@ -1,7 +1,7 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/inherited_widgets/chat_view_inherited_widget.dart';
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The message list reserves bottom padding equal to the text field's height.

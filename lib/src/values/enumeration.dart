@@ -23,7 +23,7 @@
 // Different types Message of ChatView
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../utils/package_strings.dart';
 

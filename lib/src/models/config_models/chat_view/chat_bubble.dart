@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'message/link_preview_configuration.dart';
 import 'message/receipts_widget_config.dart';

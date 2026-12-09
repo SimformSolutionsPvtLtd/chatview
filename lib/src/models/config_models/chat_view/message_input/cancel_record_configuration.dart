@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart' show Color, VoidCallback, Widget;
+import 'package:flutter/widgets.dart' show Color, VoidCallback, Widget;
 
 class CancelRecordConfiguration {
   /// Configuration for cancel voice recording

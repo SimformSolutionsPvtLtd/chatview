@@ -39,8 +39,9 @@ Future<void> _longPressOwnMessage(
             onEditTap: onPopupEditTap,
             onUnsendTap: onUnsendTap,
           ),
-          featureActiveConfig:
-              const FeatureActiveConfig(enableMessageEditing: true),
+          featureActiveConfig: const FeatureActiveConfig(
+            enableMessageEditing: true,
+          ),
         ),
       ),
     ),
@@ -52,7 +53,7 @@ Future<void> _longPressOwnMessage(
 
 void main() {
   testWidgets('Edit is offered when onEditTap is set', (tester) async {
-    await _longPressOwnMessage(tester, onEditTap: (_, __) {});
+    await _longPressOwnMessage(tester, onEditTap: (_, _) {});
     expect(find.text('Edit'), findsOneWidget);
   });
 
@@ -61,8 +62,7 @@ void main() {
     expect(find.text('Edit'), findsNothing);
   });
 
-  testWidgets(
-      'Edit calls ReplyPopupConfiguration.onEditTap when it is the '
+  testWidgets('Edit calls ReplyPopupConfiguration.onEditTap when it is the '
       'only handler', (tester) async {
     Message? edited;
     await _longPressOwnMessage(tester, onPopupEditTap: (m) => edited = m);
@@ -76,8 +76,9 @@ void main() {
     expect(find.text('Unsend'), findsNothing);
   });
 
-  testWidgets('Unsend is offered and called when onUnsendTap is set',
-      (tester) async {
+  testWidgets('Unsend is offered and called when onUnsendTap is set', (
+    tester,
+  ) async {
     Message? unsent;
     await _longPressOwnMessage(tester, onUnsendTap: (m) => unsent = m);
     await tester.tap(find.text('Unsend'));

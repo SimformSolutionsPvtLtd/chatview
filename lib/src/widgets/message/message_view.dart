@@ -122,29 +122,29 @@ class _MessageViewState extends State<MessageView> {
 
   @override
   Widget build(BuildContext context) => LongPressScale(
-        enable: widget.isLongPressEnable,
-        duration: widget.longPressAnimationDuration,
-        onLongPress: widget.onLongPress,
-        // Null when the host set none: a double-tap recognizer would delay
-        // every inner tap by about 300 ms.
-        onDoubleTap: widget.onDoubleTap == null
-            ? null
-            : () => widget.onDoubleTap!.call(widget.message),
-        child: MessageBody(
-          message: widget.message,
-          messageConfig: widget.messageConfig,
-          isMessageBySender: widget.isMessageBySender,
-          isOutsideBubbleEmoji: widget.isOutsideBubbleEmoji,
-          chatBubbleMaxWidth: widget.chatBubbleMaxWidth,
-          inComingChatBubbleConfig: widget.inComingChatBubbleConfig,
-          outgoingChatBubbleConfig: widget.outgoingChatBubbleConfig,
-          highlightColor: widget.highlightColor,
-          highlightScale: widget.highlightScale,
-          isFirstInGroup: widget.isFirstInGroup,
-          isLastInGroup: widget.isLastInGroup,
-          onMaxDuration: widget.onMaxDuration,
-          controller: widget.controller,
-          statusBelowBubble: widget.statusBelowBubble,
-        ),
-      );
+    enable: widget.isLongPressEnable,
+    duration: widget.longPressAnimationDuration,
+    onLongPress: widget.onLongPress,
+    // Null when the host set none: a double-tap recognizer would delay
+    // every inner tap by about 300 ms.
+    onDoubleTap: widget.onDoubleTap == null
+        ? null
+        : () => widget.onDoubleTap!.call(widget.message),
+    child: MessageBody(
+      message: widget.message,
+      messageConfig: widget.messageConfig,
+      isMessageBySender: widget.isMessageBySender,
+      isOutsideBubbleEmoji: widget.isOutsideBubbleEmoji,
+      chatBubbleMaxWidth: widget.chatBubbleMaxWidth,
+      inComingChatBubbleConfig: widget.inComingChatBubbleConfig,
+      outgoingChatBubbleConfig: widget.outgoingChatBubbleConfig,
+      highlightColor: widget.highlightColor,
+      highlightScale: widget.highlightScale,
+      isFirstInGroup: widget.isFirstInGroup,
+      isLastInGroup: widget.isLastInGroup,
+      onMaxDuration: widget.onMaxDuration,
+      controller: widget.controller,
+      statusBelowBubble: widget.statusBelowBubble,
+    ),
+  );
 }

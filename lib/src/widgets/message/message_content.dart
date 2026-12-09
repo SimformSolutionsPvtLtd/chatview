@@ -89,62 +89,62 @@ class MessageContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final featureActiveConfig =
-        ChatViewInheritedWidget.of(context)?.featureActiveConfig;
+    final featureActiveConfig = ChatViewInheritedWidget.of(context)
+        ?.featureActiveConfig;
     final reaction = message.reaction;
     final emojiMessageConfig = messageConfig?.emojiMessageConfig;
     final messageReactionConfig = messageConfig?.messageReactionConfig;
     return switch (message.messageType) {
       MessageType.image => HighlightAware(
-          builder: (_, highlighted, __) => ImageMessageView(
-            message: message,
-            isLastInGroup: isLastInGroup,
-            isFirstInGroup: isFirstInGroup,
-            highlightScale: highlightScale,
-            highlightImage: highlighted,
-            isMessageBySender: isMessageBySender,
-            featureActiveConfig: featureActiveConfig,
-            messageReactionConfig: messageReactionConfig,
-            inComingChatBubbleConfig: inComingChatBubbleConfig,
-            outgoingChatBubbleConfig: outgoingChatBubbleConfig,
-            imageMessageConfig: messageConfig?.imageMessageConfig,
-          ),
-        ),
-      MessageType.text when isOutsideBubbleEmoji => HighlightAware(
-          builder: (_, highlighted, __) => EmojiMessageView(
-            reaction: reaction,
-            message: message.message,
-            padding: emojiMessageConfig?.padding,
-            textStyle: emojiMessageConfig?.textStyle,
-            isMessageBySender: isMessageBySender,
-            chatBubbleMaxWidth: chatBubbleMaxWidth,
-            messageReactionConfig: messageReactionConfig,
-            highlightScale: highlighted ? highlightScale : 1.0,
-          ),
-        ),
-      MessageType.text => TextMessageView(
+        builder: (_, highlighted, _) => ImageMessageView(
           message: message,
           isLastInGroup: isLastInGroup,
           isFirstInGroup: isFirstInGroup,
-          highlightColor: highlightColor,
+          highlightScale: highlightScale,
+          highlightImage: highlighted,
+          isMessageBySender: isMessageBySender,
+          featureActiveConfig: featureActiveConfig,
+          messageReactionConfig: messageReactionConfig,
+          inComingChatBubbleConfig: inComingChatBubbleConfig,
+          outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+          imageMessageConfig: messageConfig?.imageMessageConfig,
+        ),
+      ),
+      MessageType.text when isOutsideBubbleEmoji => HighlightAware(
+        builder: (_, highlighted, _) => EmojiMessageView(
+          reaction: reaction,
+          message: message.message,
+          padding: emojiMessageConfig?.padding,
+          textStyle: emojiMessageConfig?.textStyle,
           isMessageBySender: isMessageBySender,
           chatBubbleMaxWidth: chatBubbleMaxWidth,
-          featureActiveConfig: featureActiveConfig,
           messageReactionConfig: messageReactionConfig,
-          inComingChatBubbleConfig: inComingChatBubbleConfig,
-          outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+          highlightScale: highlighted ? highlightScale : 1.0,
         ),
+      ),
+      MessageType.text => TextMessageView(
+        message: message,
+        isLastInGroup: isLastInGroup,
+        isFirstInGroup: isFirstInGroup,
+        highlightColor: highlightColor,
+        isMessageBySender: isMessageBySender,
+        chatBubbleMaxWidth: chatBubbleMaxWidth,
+        featureActiveConfig: featureActiveConfig,
+        messageReactionConfig: messageReactionConfig,
+        inComingChatBubbleConfig: inComingChatBubbleConfig,
+        outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+      ),
       MessageType.voice => VoiceMessageView(
-          screenWidth: context.widthFraction(),
-          message: message,
-          onMaxDuration: onMaxDuration,
-          config: messageConfig?.voiceMessageConfig,
-          isMessageBySender: isMessageBySender,
-          featureActiveConfig: featureActiveConfig,
-          messageReactionConfig: messageReactionConfig,
-          inComingChatBubbleConfig: inComingChatBubbleConfig,
-          outgoingChatBubbleConfig: outgoingChatBubbleConfig,
-        ),
+        screenWidth: context.widthFraction(),
+        message: message,
+        onMaxDuration: onMaxDuration,
+        config: messageConfig?.voiceMessageConfig,
+        isMessageBySender: isMessageBySender,
+        featureActiveConfig: featureActiveConfig,
+        messageReactionConfig: messageReactionConfig,
+        inComingChatBubbleConfig: inComingChatBubbleConfig,
+        outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+      ),
       MessageType.custom when messageConfig?.customMessageBuilder != null =>
         CustomMessageView(
           reaction: reaction,

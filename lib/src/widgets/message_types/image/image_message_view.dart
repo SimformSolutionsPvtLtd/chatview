@@ -85,9 +85,9 @@ class ImageMessageView extends StatelessWidget {
   String get imageUrl => message.message;
 
   Widget get iconButton => ShareIcon(
-        shareIconConfig: imageMessageConfig?.shareIconConfig,
-        imageUrl: imageUrl,
-      );
+    shareIconConfig: imageMessageConfig?.shareIconConfig,
+    imageUrl: imageUrl,
+  );
 
   BorderRadius _groupAwareBorderRadius() {
     if (imageMessageConfig?.borderRadius != null) {
@@ -99,9 +99,10 @@ class ImageMessageView extends StatelessWidget {
     if (!groupingEnabled || standalone) {
       return const BorderRadius.all(Radius.circular(r));
     }
-    final small = (featureActiveConfig?.chainedCornerRadius ??
-            (r * messageGroupCornerRadiusFactor))
-        .clamp(0.0, r);
+    final small =
+        (featureActiveConfig?.chainedCornerRadius ??
+                (r * messageGroupCornerRadiusFactor))
+            .clamp(0.0, r);
 
     // Sender → reduce only right-side corners.
     // Receiver → reduce only left-side corners.
@@ -138,8 +139,9 @@ class ImageMessageView extends StatelessWidget {
         : inComingChatBubbleConfig?.color ?? Colors.grey.shade500;
     return Row(
       mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment:
-          isMessageBySender ? MainAxisAlignment.end : MainAxisAlignment.start,
+      mainAxisAlignment: isMessageBySender
+          ? MainAxisAlignment.end
+          : MainAxisAlignment.start,
       children: [
         if (isMessageBySender && !(imageMessageConfig?.hideShareIcon ?? false))
           iconButton,
@@ -162,7 +164,8 @@ class ImageMessageView extends StatelessWidget {
                     border: imageMessageConfig?.border,
                   ),
                   padding: imageMessageConfig?.padding ?? EdgeInsets.zero,
-                  margin: imageMessageConfig?.margin ??
+                  margin:
+                      imageMessageConfig?.margin ??
                       EdgeInsets.only(
                         top: 6,
                         right: isMessageBySender ? 6 : 0,
@@ -204,17 +207,18 @@ class ImageMessageView extends StatelessWidget {
                               showReceipt: showReceipt,
                               outgoingChatBubbleConfig:
                                   outgoingChatBubbleConfig,
-                              timeStyle: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                              ).merge(
-                                isMessageBySender
-                                    ? outgoingChatBubbleConfig
-                                        ?.messageTimeTextStyle
-                                    : inComingChatBubbleConfig
-                                        ?.messageTimeTextStyle,
-                              ),
+                              timeStyle:
+                                  const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                  ).merge(
+                                    isMessageBySender
+                                        ? outgoingChatBubbleConfig
+                                              ?.messageTimeTextStyle
+                                        : inComingChatBubbleConfig
+                                              ?.messageTimeTextStyle,
+                                  ),
                             ),
                           ),
                         ),

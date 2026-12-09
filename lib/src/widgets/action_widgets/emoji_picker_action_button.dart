@@ -18,22 +18,22 @@ class EmojiPickerActionButton extends TextFieldActionButton {
     super.color,
     super.style,
   }) : super(
-          onPressed: onPressed == null
-              ? null
-              : (_) async {
-                  final emoji = await _pickEmoji(
-                    context: context,
-                    config: emojiPickerSheetConfig,
-                    height: height,
-                  );
-                  if (emoji != null) {
-                    final replyMessage = context.mounted
-                        ? ChatView.getReplyMessage(context)
-                        : null;
-                    onPressed.call(emoji, replyMessage);
-                  }
-                },
-        );
+         onPressed: onPressed == null
+             ? null
+             : (_) async {
+                 final emoji = await _pickEmoji(
+                   context: context,
+                   config: emojiPickerSheetConfig,
+                   height: height,
+                 );
+                 if (emoji != null) {
+                   final replyMessage = context.mounted
+                       ? ChatView.getReplyMessage(context)
+                       : null;
+                   onPressed.call(emoji, replyMessage);
+                 }
+               },
+       );
 
   final Config? emojiPickerSheetConfig;
   final double? height;

@@ -7,10 +7,7 @@ import '../../models/config_models/chat_view/message_input/send_message_configur
 import '../../utils/constants/constants.dart';
 
 class SelectedImageViewWidget extends StatefulWidget {
-  const SelectedImageViewWidget({
-    required this.sendMessageConfig,
-    super.key,
-  });
+  const SelectedImageViewWidget({required this.sendMessageConfig, super.key});
 
   /// Provides configuration for selected image view appearance.
   final SendMessageConfiguration? sendMessageConfig;
@@ -30,8 +27,10 @@ class SelectedImageViewWidgetState extends State<SelectedImageViewWidget> {
       valueListenable: selectedImages,
       builder: (context, images, child) {
         if (widget.sendMessageConfig?.selectedImageViewBuilder != null) {
-          return widget.sendMessageConfig?.selectedImageViewBuilder
-                  ?.call(images, onImageRemove) ??
+          return widget.sendMessageConfig?.selectedImageViewBuilder?.call(
+                images,
+                onImageRemove,
+              ) ??
               const SizedBox.shrink();
         } else if (images.isEmpty) {
           return const SizedBox.shrink();
@@ -39,10 +38,7 @@ class SelectedImageViewWidgetState extends State<SelectedImageViewWidget> {
         return Container(
           width: mqSize.width,
           margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.symmetric(
-            vertical: 4,
-            horizontal: 6,
-          ),
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: textFieldBorderRadius,
@@ -50,63 +46,62 @@ class SelectedImageViewWidgetState extends State<SelectedImageViewWidget> {
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children: List.generate(
-                images.length,
-                (index) {
-                  final imagePath = images[index];
-                  return SizedBox(
-                    height: widget.sendMessageConfig?.selectedImageViewHeight ??
-                        mqSize.height / 6,
-                    child: Container(
-                      margin: widget.sendMessageConfig?.selectedImageMargin ??
-                          const EdgeInsets.symmetric(
-                            horizontal: 10,
-                          ),
-                      child: Stack(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(
-                                widget.sendMessageConfig?.imageBorderRadius ??
-                                    12,
-                              ),
-                            ),
-                            // Image.file is not supported on Flutter Web.
-                            // Consider using either Image.asset or Image.network instead.
-                            child: kIsWeb
-                                ? Image.network(
-                                    imagePath,
-                                    height: mqSize.height * 0.125,
-                                  )
-                                : Image.file(
-                                    File(imagePath),
-                                    height: mqSize.height * 0.125,
-                                  ),
-                          ),
-                          Positioned(
-                            right: -10,
-                            top: -10,
-                            child: IconButton(
-                              iconSize: widget
-                                      .sendMessageConfig?.removeImageIconSize ??
-                                  18,
-                              icon: widget.sendMessageConfig?.removeImageIcon ??
-                                  Icon(
-                                    Icons.cancel,
-                                    color: widget.sendMessageConfig
-                                            ?.removeImageIconColor ??
-                                        Colors.white,
-                                    weight: 1,
-                                  ),
-                              onPressed: () => onImageRemove(imagePath),
+              children: List.generate(images.length, (index) {
+                final imagePath = images[index];
+                return SizedBox(
+                  height:
+                      widget.sendMessageConfig?.selectedImageViewHeight ??
+                      mqSize.height / 6,
+                  child: Container(
+                    margin:
+                        widget.sendMessageConfig?.selectedImageMargin ??
+                        const EdgeInsets.symmetric(horizontal: 10),
+                    child: Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(
+                              widget.sendMessageConfig?.imageBorderRadius ?? 12,
                             ),
                           ),
-                        ],
-                      ),
+                          // Image.file is not supported on Flutter Web.
+                          // Consider using either Image.asset or Image.network instead.
+                          child: kIsWeb
+                              ? Image.network(
+                                  imagePath,
+                                  height: mqSize.height * 0.125,
+                                )
+                              : Image.file(
+                                  File(imagePath),
+                                  height: mqSize.height * 0.125,
+                                ),
+                        ),
+                        Positioned(
+                          right: -10,
+                          top: -10,
+                          child: IconButton(
+                            iconSize:
+                                widget.sendMessageConfig?.removeImageIconSize ??
+                                18,
+                            icon:
+                                widget.sendMessageConfig?.removeImageIcon ??
+                                Icon(
+                                  Icons.cancel,
+                                  color:
+                                      widget
+                                          .sendMessageConfig
+                                          ?.removeImageIconColor ??
+                                      Colors.white,
+                                  weight: 1,
+                                ),
+                            onPressed: () => onImageRemove(imagePath),
+                          ),
+                        ),
+                      ],
                     ),
-                  );
-                },
-              ),
+                  ),
+                );
+              }),
             ),
           ),
         );

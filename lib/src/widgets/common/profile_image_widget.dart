@@ -60,7 +60,7 @@ class ProfileImageWidget extends StatelessWidget {
 
   /// Progress indicator builder for network image
   final NetworkImageProgressIndicatorBuilder?
-      networkImageProgressIndicatorBuilder;
+  networkImageProgressIndicatorBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -71,49 +71,48 @@ class ProfileImageWidget extends StatelessWidget {
     final type = hasPhoto
         ? imageType
         : url.fromMemory
-            ? ImageType.base64
-            : url.isUrl
-                ? ImageType.network
-                : ImageType.asset;
+        ? ImageType.base64
+        : url.isUrl
+        ? ImageType.network
+        : ImageType.asset;
     return ClipRRect(
       borderRadius: BorderRadius.circular(circleRadius ?? 20),
       child: switch (type) {
         _ when url.isEmpty => const SizedBox.shrink(),
         ImageType.asset => Image.asset(
-            url,
-            height: radius,
-            width: radius,
-            fit: BoxFit.cover,
-            errorBuilder: assetImageErrorBuilder ?? _errorWidget,
-          ),
+          url,
+          height: radius,
+          width: radius,
+          fit: BoxFit.cover,
+          errorBuilder: assetImageErrorBuilder ?? _errorWidget,
+        ),
         ImageType.network => CachedNetworkImage(
-            imageUrl: url,
-            height: radius,
-            width: radius,
-            fit: BoxFit.cover,
-            progressIndicatorBuilder:
-                networkImageProgressIndicatorBuilder == null
-                    ? null
-                    : (context, url, progress) =>
-                        networkImageProgressIndicatorBuilder!.call(
-                          context,
-                          url,
-                          CacheNetworkImageDownloadProgress(
-                            progress.originalUrl,
-                            progress.totalSize,
-                            progress.downloaded,
-                          ),
-                        ),
-            errorWidget: networkImageErrorBuilder ?? _networkImageErrorWidget,
-          ),
+          imageUrl: url,
+          height: radius,
+          width: radius,
+          fit: BoxFit.cover,
+          progressIndicatorBuilder: networkImageProgressIndicatorBuilder == null
+              ? null
+              : (context, url, progress) =>
+                    networkImageProgressIndicatorBuilder!.call(
+                      context,
+                      url,
+                      CacheNetworkImageDownloadProgress(
+                        progress.originalUrl,
+                        progress.totalSize,
+                        progress.downloaded,
+                      ),
+                    ),
+          errorWidget: networkImageErrorBuilder ?? _networkImageErrorWidget,
+        ),
         ImageType.base64 => Image.memory(
-            // Accept a `data:image/...;base64,` URI as well as bare base64.
-            base64Decode(url.fromMemory ? url.split(',').last : url),
-            height: radius,
-            width: radius,
-            fit: BoxFit.cover,
-            errorBuilder: assetImageErrorBuilder ?? _errorWidget,
-          ),
+          // Accept a `data:image/...;base64,` URI as well as bare base64.
+          base64Decode(url.fromMemory ? url.split(',').last : url),
+          height: radius,
+          width: radius,
+          fit: BoxFit.cover,
+          errorBuilder: assetImageErrorBuilder ?? _errorWidget,
+        ),
         _ => const SizedBox.shrink(),
       },
     );
@@ -124,12 +123,7 @@ class ProfileImageWidget extends StatelessWidget {
     String url,
     Object error,
   ) {
-    return const Center(
-      child: Icon(
-        Icons.error_outline,
-        size: 18,
-      ),
-    );
+    return const Center(child: Icon(Icons.error_outline, size: 18));
   }
 
   Widget _errorWidget(
@@ -137,11 +131,6 @@ class ProfileImageWidget extends StatelessWidget {
     Object error,
     StackTrace? stackTrace,
   ) {
-    return const Center(
-      child: Icon(
-        Icons.error_outline,
-        size: 18,
-      ),
-    );
+    return const Center(child: Icon(Icons.error_outline, size: 18));
   }
 }

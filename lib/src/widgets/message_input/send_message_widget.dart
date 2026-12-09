@@ -134,11 +134,12 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                     left: 0,
                     bottom: 0,
                     child: Container(
-                      height: context.screenSize.height /
+                      height:
+                          context.screenSize.height /
                           (defaultTargetPlatform.isNativeIOS ? 24 : 28),
                       color:
                           chatListConfig.chatBackgroundConfig.backgroundColor ??
-                              Colors.white,
+                          Colors.white,
                     ),
                   ),
                   Positioned(
@@ -148,15 +149,19 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (chatViewIW?.featureActiveConfig
+                        if (chatViewIW
+                                ?.featureActiveConfig
                                 .enableScrollToBottomButton ??
                             true)
                           Align(
-                            alignment: scrollToBottomButtonConfig
-                                    ?.alignment?.alignment ??
+                            alignment:
+                                scrollToBottomButtonConfig
+                                    ?.alignment
+                                    ?.alignment ??
                                 Alignment.bottomCenter,
                             child: Padding(
-                              padding: scrollToBottomButtonConfig?.padding ??
+                              padding:
+                                  scrollToBottomButtonConfig?.padding ??
                                   EdgeInsets.zero,
                               child: const ScrollToBottomButton(),
                             ),
@@ -194,7 +199,8 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                                   },
                                 ),
                                 if (widget
-                                    .sendMessageConfig.shouldSendImageWithText)
+                                    .sendMessageConfig
+                                    .shouldSendImageWithText)
                                   SelectedImageViewWidget(
                                     key: _selectedImageViewWidgetKey,
                                     sendMessageConfig: widget.sendMessageConfig,
@@ -206,11 +212,14 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                                   sendMessageConfig: widget.sendMessageConfig,
                                   onRecordingComplete: _onRecordingComplete,
                                   onImageSelected: (images, messageId) {
-                                    if (widget.sendMessageConfig
+                                    if (widget
+                                        .sendMessageConfig
                                         .shouldSendImageWithText) {
                                       if (images.isNotEmpty) {
-                                        _selectedImageViewWidgetKey.currentState
-                                            ?.selectedImages.value = [
+                                        _selectedImageViewWidgetKey
+                                            .currentState
+                                            ?.selectedImages
+                                            .value = [
                                           ...?_selectedImageViewWidgetKey
                                               .currentState
                                               ?.selectedImages
@@ -241,11 +250,7 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
 
   void _onRecordingComplete(String? path) {
     if (path != null) {
-      widget.onSendTap.call(
-        path,
-        _replyMessage,
-        MessageType.voice,
-      );
+      widget.onSendTap.call(path, _replyMessage, MessageType.voice);
       onCloseTap();
     }
   }
@@ -299,11 +304,7 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
       _selectedImageViewWidgetKey.currentState?.selectedImages.value = [];
     }
 
-    widget.onSendTap.call(
-      messageText.trim(),
-      _replyMessage,
-      MessageType.text,
-    );
+    widget.onSendTap.call(messageText.trim(), _replyMessage, MessageType.text);
     onCloseTap();
   }
 
@@ -384,10 +385,10 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
 
   double get _bottomPadding => defaultTargetPlatform.isNativeIOS
       ? (_focusNode.hasFocus
-          ? bottomPadding1
-          : View.of(context).viewPadding.bottom > 0
-              ? bottomPadding2
-              : bottomPadding3)
+            ? bottomPadding1
+            : View.of(context).viewPadding.bottom > 0
+            ? bottomPadding2
+            : bottomPadding3)
       : bottomPadding3;
 
   @override

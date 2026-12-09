@@ -7,8 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// Opening the reaction popup must stop the list from scrolling without
 /// rebuilding the list items.
 void main() {
-  testWidgets('popup toggle locks scrolling without rebuilding list items',
-      (tester) async {
+  testWidgets('popup toggle locks scrolling without rebuilding list items', (
+    tester,
+  ) async {
     tester.view
       ..physicalSize = const Size(800, 1600)
       ..devicePixelRatio = 1;
@@ -58,8 +59,7 @@ void main() {
 
     final showPopUp = ChatViewInheritedWidget.of(
       tester.element(find.byType(ChatGroupedListWidget)),
-    )!
-        .showPopUp;
+    )!.showPopUp;
 
     final buildsBefore = separatorBuilds;
     showPopUp.value = true;

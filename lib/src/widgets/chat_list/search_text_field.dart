@@ -76,7 +76,8 @@ class _SearchTextFieldState extends State<SearchTextField> {
       textInputAction: _config.textInputAction,
       inputFormatters: _config.inputFormatters,
       textCapitalization: _config.textCapitalization,
-      decoration: _config.decoration ??
+      decoration:
+          _config.decoration ??
           InputDecoration(
             filled: true,
             border: _outlineBorder,
@@ -87,7 +88,8 @@ class _SearchTextFieldState extends State<SearchTextField> {
             fillColor: _config.textFieldBackgroundColor,
             hintText: _config.hintText ?? PackageStrings.currentLocale.search,
             prefixIcon: _config.prefixIcon,
-            suffixIcon: _config.suffixIcon ??
+            suffixIcon:
+                _config.suffixIcon ??
                 ValueListenableBuilder(
                   valueListenable: _inputText,
                   builder: (context, value, _) => value.isEmpty
@@ -97,7 +99,8 @@ class _SearchTextFieldState extends State<SearchTextField> {
                           onPressed: _onTapClear,
                         ),
                 ),
-            hintStyle: _config.hintStyle ??
+            hintStyle:
+                _config.hintStyle ??
                 TextStyle(
                   fontSize: 16,
                   letterSpacing: 0.25,

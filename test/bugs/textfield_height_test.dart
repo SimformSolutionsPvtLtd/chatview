@@ -39,14 +39,18 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  double bottomPadding(WidgetTester tester) => (tester
-          .widget<SliverPadding>(find.descendant(
-            of: find.byType(ChatGroupedListWidget),
-            matching: find.byType(SliverPadding, skipOffstage: false),
-            skipOffstage: false,
-          ))
-          .padding as EdgeInsets)
-      .bottom;
+  double bottomPadding(WidgetTester tester) =>
+      (tester
+                  .widget<SliverPadding>(
+                    find.descendant(
+                      of: find.byType(ChatGroupedListWidget),
+                      matching: find.byType(SliverPadding, skipOffstage: false),
+                      skipOffstage: false,
+                    ),
+                  )
+                  .padding
+              as EdgeInsets)
+          .bottom;
 
   double fieldHeight(WidgetTester tester) => tester
       .widget<ChatViewInheritedWidget>(find.byType(ChatViewInheritedWidget))
@@ -55,8 +59,9 @@ void main() {
       .size!
       .height;
 
-  testWidgets('padding follows the default text field while typing',
-      (tester) async {
+  testWidgets('padding follows the default text field while typing', (
+    tester,
+  ) async {
     await mount(tester);
     final single = bottomPadding(tester);
     expect(single, fieldHeight(tester));
@@ -64,21 +69,24 @@ void main() {
     await tester.enterText(find.byType(TextField), 'one\ntwo\nthree\nfour');
     await tester.pumpAndSettle();
     expect(fieldHeight(tester), greaterThan(single), reason: 'field grew');
-    expect(bottomPadding(tester), fieldHeight(tester),
-        reason: 'padding did not follow the grown field');
+    expect(
+      bottomPadding(tester),
+      fieldHeight(tester),
+      reason: 'padding did not follow the grown field',
+    );
 
     await tester.enterText(find.byType(TextField), '');
     await tester.pumpAndSettle();
     expect(bottomPadding(tester), single, reason: 'padding did not shrink');
   });
 
-  testWidgets('padding follows a custom text field while typing',
-      (tester) async {
+  testWidgets('padding follows a custom text field while typing', (
+    tester,
+  ) async {
     await mount(
       tester,
-      sendMessageBuilder: (_) => const Material(
-        child: TextField(maxLines: null),
-      ),
+      sendMessageBuilder: (_) =>
+          const Material(child: TextField(maxLines: null)),
     );
     final single = bottomPadding(tester);
     expect(single, fieldHeight(tester));
@@ -86,12 +94,16 @@ void main() {
     await tester.enterText(find.byType(TextField), 'one\ntwo\nthree\nfour');
     await tester.pumpAndSettle();
     expect(fieldHeight(tester), greaterThan(single), reason: 'field grew');
-    expect(bottomPadding(tester), fieldHeight(tester),
-        reason: 'padding did not follow the grown custom field');
+    expect(
+      bottomPadding(tester),
+      fieldHeight(tester),
+      reason: 'padding did not follow the grown custom field',
+    );
   });
 
-  testWidgets('padding follows the field when a reply preview appears',
-      (tester) async {
+  testWidgets('padding follows the field when a reply preview appears', (
+    tester,
+  ) async {
     await mount(tester);
     final single = bottomPadding(tester);
 
@@ -101,7 +113,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(fieldHeight(tester), greaterThan(single), reason: 'preview shown');
-    expect(bottomPadding(tester), fieldHeight(tester),
-        reason: 'padding did not follow the reply preview');
+    expect(
+      bottomPadding(tester),
+      fieldHeight(tester),
+      reason: 'padding did not follow the reply preview',
+    );
   });
 }

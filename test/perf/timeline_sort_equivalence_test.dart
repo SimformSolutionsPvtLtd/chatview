@@ -20,28 +20,27 @@ void main() {
       Message(id: 'm$i', message: 'x', createdAt: t, sentBy: '1');
 
   List<Message> byHours(Iterable<int> hours) => [
-        for (final (i, h) in hours.indexed)
-          msg(i, DateTime(2026).add(Duration(hours: h))),
-      ];
+    for (final (i, h) in hours.indexed)
+      msg(i, DateTime(2026).add(Duration(hours: h))),
+  ];
 
   MessageTimelineAdapter adapter({
     required MessageSorter sorter,
     required GroupedListOrder order,
     bool sortEnable = true,
     bool enableSeparator = false,
-  }) =>
-      MessageTimelineAdapter(
-        controller: ChatController(
-          initialMessageList: [],
-          scrollController: ScrollController(),
-          currentUser: const ChatUser(id: '1', name: 'me'),
-          otherUsers: [],
-        ),
-        sortEnable: sortEnable,
-        sorter: sorter,
-        order: order,
-        enableSeparator: enableSeparator,
-      );
+  }) => MessageTimelineAdapter(
+    controller: ChatController(
+      initialMessageList: [],
+      scrollController: ScrollController(),
+      currentUser: const ChatUser(id: '1', name: 'me'),
+      otherUsers: [],
+    ),
+    sortEnable: sortEnable,
+    sorter: sorter,
+    order: order,
+    enableSeparator: enableSeparator,
+  );
 
   List<String> reference(
     List<Message> input,
@@ -64,10 +63,14 @@ void main() {
     'reverse chronological': byHours(List.generate(50, (i) => 50 - i)),
     'shuffled': byHours(List.generate(50, (i) => i)..shuffle(rng)),
     'one swapped pair': byHours([...List.generate(50, (i) => i)]..swap(10, 11)),
-    'late message at the end (older than rest)':
-        byHours([...List.generate(50, (i) => i + 10), 3]),
-    'late message at the start (newer than rest)':
-        byHours([99, ...List.generate(50, (i) => i)]),
+    'late message at the end (older than rest)': byHours([
+      ...List.generate(50, (i) => i + 10),
+      3,
+    ]),
+    'late message at the start (newer than rest)': byHours([
+      99,
+      ...List.generate(50, (i) => i),
+    ]),
     'all same time': byHours(List.filled(20, 5)),
     'ties inside a sorted run': byHours([0, 1, 1, 1, 2, 3, 3, 4]),
     'ties inside a reversed run': byHours([4, 3, 3, 2, 1, 1, 1, 0]),
@@ -76,8 +79,10 @@ void main() {
   };
 
   for (final order in GroupedListOrder.values) {
-    for (final sorter
-        in {'newestFirst': newestFirst, 'oldestFirst': oldestFirst}.entries) {
+    for (final sorter in {
+      'newestFirst': newestFirst,
+      'oldestFirst': oldestFirst,
+    }.entries) {
       for (final input in inputs.entries) {
         for (final sep in [false, true]) {
           test('${input.key} | ${sorter.key} | $order | separators: $sep', () {
@@ -117,8 +122,10 @@ void main() {
       }
       final data = byHours(hours);
       for (final order in GroupedListOrder.values) {
-        final timeline =
-            adapter(sorter: newestFirst, order: order).timelineFrom(data);
+        final timeline = adapter(
+          sorter: newestFirst,
+          order: order,
+        ).timelineFrom(data);
         expect(
           timeline.messages.map((m) => m.id).toList(),
           reference(data, newestFirst, order),
@@ -128,28 +135,30 @@ void main() {
     }
   });
 
-  test('ties with a time-only sorter keep a valid order (stability not needed)',
-      () {
-    int byTimeOnly(Message a, Message b) => b.createdAt.compareTo(a.createdAt);
-    final data = byHours([0, 1, 1, 1, 2, 3, 3, 4]);
-    final ids = adapter(sorter: byTimeOnly, order: GroupedListOrder.asc)
-        .timelineFrom(data)
-        .messages;
-    expect(ids.length, data.length);
-    expect({for (final m in ids) m.id}, {for (final m in data) m.id});
-    for (var i = 1; i < ids.length; i++) {
-      expect(byTimeOnly(ids[i - 1], ids[i]) <= 0, isTrue);
-    }
-  });
+  test(
+    'ties with a time-only sorter keep a valid order (stability not needed)',
+    () {
+      int byTimeOnly(Message a, Message b) =>
+          b.createdAt.compareTo(a.createdAt);
+      final data = byHours([0, 1, 1, 1, 2, 3, 3, 4]);
+      final ids = adapter(
+        sorter: byTimeOnly,
+        order: GroupedListOrder.asc,
+      ).timelineFrom(data).messages;
+      expect(ids.length, data.length);
+      expect({for (final m in ids) m.id}, {for (final m in data) m.id});
+      for (var i = 1; i < ids.length; i++) {
+        expect(byTimeOnly(ids[i - 1], ids[i]) <= 0, isTrue);
+      }
+    },
+  );
 
   test('messages with the same time keep their arrival order on screen', () {
     int byTimeOnly(Message a, Message b) => b.createdAt.compareTo(a.createdAt);
-    List<String> ids(List<int> hours) =>
-        adapter(sorter: byTimeOnly, order: GroupedListOrder.asc)
-            .timelineFrom(byHours(hours))
-            .messages
-            .map((m) => m.id)
-            .toList();
+    List<String> ids(List<int> hours) => adapter(
+      sorter: byTimeOnly,
+      order: GroupedListOrder.asc,
+    ).timelineFrom(byHours(hours)).messages.map((m) => m.id).toList();
 
     // Index 0 is drawn at the bottom, so m1 (sent first) shows above m2.
     // Already in time order:

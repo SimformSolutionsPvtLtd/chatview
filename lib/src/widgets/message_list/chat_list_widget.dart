@@ -121,10 +121,10 @@ class _ChatListWidgetState extends State<ChatListWidget> {
         if (featureActiveConfig?.enableReactionPopup ?? false) {
           chatViewIW
             ?..reactionPopupKey.currentState?.refreshWidget(
-                  message: message,
-                  xCoordinate: xCoordinate,
-                  yCoordinate: yCoordinate,
-                )
+              message: message,
+              xCoordinate: xCoordinate,
+              yCoordinate: yCoordinate,
+            )
             ..showPopUp.value = true;
         }
         if (featureActiveConfig?.enableReplySnackBar ?? false) {
@@ -158,25 +158,18 @@ class _ChatListWidgetState extends State<ChatListWidget> {
           duration: const Duration(hours: 1),
           backgroundColor: replyPopup?.backgroundColor ?? Colors.white,
           padding: EdgeInsets.zero,
-          content: replyPopup?.replyPopupBuilder?.call(
-                message,
-                sentByCurrentUser,
-              ) ??
+          content:
+              replyPopup?.replyPopupBuilder?.call(message, sentByCurrentUser) ??
               ReplyPopupWidget(
                 buttonTextStyle: replyPopup?.buttonTextStyle,
                 topBorderColor: replyPopup?.topBorderColor,
                 onMoreTap: () {
                   _onChatListTap();
-                  replyPopup?.onMoreTap?.call(
-                    message,
-                    sentByCurrentUser,
-                  );
+                  replyPopup?.onMoreTap?.call(message, sentByCurrentUser);
                 },
                 onReportTap: () {
                   _onChatListTap();
-                  replyPopup?.onReportTap?.call(
-                    message,
-                  );
+                  replyPopup?.onReportTap?.call(message);
                 },
                 onUnsendTap: replyPopup?.onUnsendTap == null
                     ? null
@@ -192,7 +185,8 @@ class _ChatListWidgetState extends State<ChatListWidget> {
                   ScaffoldMessenger.of(context).hideCurrentSnackBar();
                   replyPopup?.onReplyTap?.call(message);
                 },
-                onEditTap: (!sentByCurrentUser ||
+                onEditTap:
+                    (!sentByCurrentUser ||
                         !message.messageType.isText ||
                         !(featureActiveConfig?.enableMessageEditing ?? true) ||
                         (widget.assignEditMessage == null &&
@@ -205,10 +199,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
       );
   }
 
-  void _handleEditTap(
-    Message message,
-    ReplyPopupConfiguration? replyPopup,
-  ) {
+  void _handleEditTap(Message message, ReplyPopupConfiguration? replyPopup) {
     widget.assignEditMessage?.call(message);
     if (featureActiveConfig?.enableReactionPopup ?? false) {
       chatViewIW?.showPopUp.value = false;

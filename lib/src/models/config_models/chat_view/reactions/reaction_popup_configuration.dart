@@ -73,10 +73,7 @@ class ReactionPopupConfiguration {
 }
 
 class EmojiConfiguration {
-  const EmojiConfiguration({
-    this.emojiList,
-    this.size,
-  });
+  const EmojiConfiguration({this.emojiList, this.size});
 
   /// Provides list of emojis.
   final List<String>? emojiList;

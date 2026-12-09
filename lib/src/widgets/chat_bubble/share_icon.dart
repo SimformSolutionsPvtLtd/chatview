@@ -24,11 +24,7 @@ import 'package:flutter/material.dart';
 import '../../models/config_models/chat_view/message/image_message_configuration.dart';
 
 class ShareIcon extends StatelessWidget {
-  const ShareIcon({
-    required this.imageUrl,
-    super.key,
-    this.shareIconConfig,
-  });
+  const ShareIcon({required this.imageUrl, super.key, this.shareIconConfig});
 
   /// Provides configuration of share icon which is showed in image preview.
   final ShareIconConfiguration? shareIconConfig;
@@ -41,12 +37,14 @@ class ShareIcon extends StatelessWidget {
     return IconButton(
       onPressed: () => shareIconConfig?.onPressed?.call(imageUrl),
       padding: shareIconConfig?.margin ?? const EdgeInsets.all(8),
-      icon: shareIconConfig?.icon ??
+      icon:
+          shareIconConfig?.icon ??
           Container(
             alignment: Alignment.center,
             padding: shareIconConfig?.padding ?? const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: shareIconConfig?.defaultIconBackgroundColor ??
+              color:
+                  shareIconConfig?.defaultIconBackgroundColor ??
                   Colors.grey.shade300,
               shape: BoxShape.circle,
             ),

@@ -12,26 +12,25 @@ void main() {
     WidgetTester tester, {
     required VoidCallback onSwipe,
     bool isMessageByCurrentUser = true,
-  }) =>
-      tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: SwipeToReply(
-                onSwipe: onSwipe,
-                isMessageByCurrentUser: isMessageByCurrentUser,
-                // Coloured so it takes part in hit testing, like a real bubble.
-                child: const SizedBox(
-                  key: bubble,
-                  width: 200,
-                  height: 40,
-                  child: ColoredBox(color: Colors.blue),
-                ),
-              ),
+  }) => tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: SwipeToReply(
+            onSwipe: onSwipe,
+            isMessageByCurrentUser: isMessageByCurrentUser,
+            // Coloured so it takes part in hit testing, like a real bubble.
+            child: const SizedBox(
+              key: bubble,
+              width: 200,
+              height: 40,
+              child: ColoredBox(color: Colors.blue),
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 
   double offsetX(WidgetTester tester) => tester
       .widget<Transform>(
@@ -86,11 +85,7 @@ void main() {
     tester,
   ) async {
     var swipes = 0;
-    await mount(
-      tester,
-      onSwipe: () => swipes++,
-      isMessageByCurrentUser: false,
-    );
+    await mount(tester, onSwipe: () => swipes++, isMessageByCurrentUser: false);
 
     final gesture = await tester.startGesture(const Offset(400, 300));
     await gesture.moveBy(const Offset(-120, 0));

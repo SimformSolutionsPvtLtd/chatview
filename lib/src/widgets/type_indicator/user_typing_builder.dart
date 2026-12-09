@@ -40,7 +40,8 @@ class UserTypingBuilder extends StatelessWidget {
                   assetImageErrorBuilder: profileConfig?.assetImageErrorBuilder,
                   networkImageErrorBuilder:
                       profileConfig?.networkImageErrorBuilder,
-                  defaultAvatarImage: profileConfig?.defaultAvatarImage ??
+                  defaultAvatarImage:
+                      profileConfig?.defaultAvatarImage ??
                       Constants.profileImage,
                   networkImageProgressIndicatorBuilder:
                       profileConfig?.networkImageProgressIndicatorBuilder,

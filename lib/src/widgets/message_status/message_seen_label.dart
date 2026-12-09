@@ -56,11 +56,11 @@ class MessageSeenLabel extends StatelessWidget {
       builder: (context, status, child) {
         final showSeen =
             controller?.initialMessageList.lastOrNull?.id == message.id &&
-                status.isRead &&
-                (ChatViewInheritedWidget.of(context)
-                        ?.featureActiveConfig
-                        .lastSeenAgoBuilderVisibility ??
-                    true);
+            status.isRead &&
+            (ChatViewInheritedWidget.of(context)
+                    ?.featureActiveConfig
+                    .lastSeenAgoBuilderVisibility ??
+                true);
         return AnimatedSwitcher(
           duration: seenAppearanceAnimationDuration,
           switchInCurve: seenAppearanceAnimationCurve,
@@ -75,15 +75,15 @@ class MessageSeenLabel extends StatelessWidget {
                   key: const ValueKey('seen'),
                   widthFactor: 1,
                   alignment: Alignment.centerRight,
-                  child: outgoingChatBubbleConfig
-                          ?.receiptsWidgetConfig?.lastSeenAgoBuilder
+                  child:
+                      outgoingChatBubbleConfig
+                          ?.receiptsWidgetConfig
+                          ?.lastSeenAgoBuilder
                           ?.call(
-                        message,
-                        message.createdAt.applicationDateFormatter,
-                      ) ??
-                      MessageLastSeenAgo(
-                        createAt: message.createdAt,
-                      ),
+                            message,
+                            message.createdAt.applicationDateFormatter,
+                          ) ??
+                      MessageLastSeenAgo(createAt: message.createdAt),
                 )
               : const SizedBox(key: ValueKey('seen-empty')),
         );

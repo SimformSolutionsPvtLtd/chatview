@@ -61,11 +61,13 @@ class GlassMorphismReactionPopup extends StatelessWidget {
       heightFactor: 1,
       child: Padding(
         // Margin applied once, to the glass and its border together.
-        padding: reactionPopupConfig?.margin ??
+        padding:
+            reactionPopupConfig?.margin ??
             const EdgeInsets.symmetric(horizontal: 25),
         child: ConstrainedBox(
-          constraints:
-              BoxConstraints(maxWidth: reactionPopupConfig?.maxWidth ?? 350),
+          constraints: BoxConstraints(
+            maxWidth: reactionPopupConfig?.maxWidth ?? 350,
+          ),
           child: CustomPaint(
             // Painted on the glass box itself, so the ring always matches it.
             foregroundPainter: _GradientPainter(
@@ -81,7 +83,8 @@ class GlassMorphismReactionPopup extends StatelessWidget {
                 child: ColoredBox(
                   color: backgroundColor.withAlpha(opacity),
                   child: Padding(
-                    padding: reactionPopupConfig?.padding ??
+                    padding:
+                        reactionPopupConfig?.padding ??
                         const EdgeInsets.symmetric(vertical: 6, horizontal: 14),
                     child: child,
                   ),
@@ -109,15 +112,15 @@ class _GradientPainter extends CustomPainter {
   final Paint _paintObject = Paint();
 
   LinearGradient get _gradient => LinearGradient(
-        begin: Alignment.bottomRight,
-        end: Alignment.topLeft,
-        colors: <Color>[
-          borderColor.withAlpha(50),
-          borderColor.withAlpha(55),
-          borderColor.withAlpha(50),
-        ],
-        stops: const <double>[0.06, 0.95, 1],
-      );
+    begin: Alignment.bottomRight,
+    end: Alignment.topLeft,
+    colors: <Color>[
+      borderColor.withAlpha(50),
+      borderColor.withAlpha(55),
+      borderColor.withAlpha(50),
+    ],
+    stops: const <double>[0.06, 0.95, 1],
+  );
 
   @override
   void paint(Canvas canvas, Size size) {

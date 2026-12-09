@@ -41,7 +41,7 @@ class HighlightAware extends StatelessWidget {
   final bool highlighted;
   final Widget? child;
   final Widget Function(BuildContext context, bool highlighted, Widget? child)
-      builder;
+  builder;
 
   @override
   Widget build(BuildContext context) {

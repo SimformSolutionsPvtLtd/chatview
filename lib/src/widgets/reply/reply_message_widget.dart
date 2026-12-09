@@ -56,15 +56,17 @@ class ReplyMessageWidget extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final replyMessageContent = replyMessage.message;
     final messagedUser = chatController?.getUserFromId(replyMessage.replyBy);
-    final replyBy =
-        replyBySender ? PackageStrings.currentLocale.you : messagedUser?.name;
+    final replyBy = replyBySender
+        ? PackageStrings.currentLocale.you
+        : messagedUser?.name;
     final title = replyBy == null
         ? PackageStrings.currentLocale.repliedBy
         : '${PackageStrings.currentLocale.repliedBy} $replyBy';
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: config?.margin ??
+        margin:
+            config?.margin ??
             const EdgeInsets.only(
               right: horizontalPadding,
               left: horizontalPadding,
@@ -72,14 +74,18 @@ class ReplyMessageWidget extends StatelessWidget {
             ),
         constraints: BoxConstraints(maxWidth: config?.maxWidth ?? 280),
         child: Column(
-          crossAxisAlignment:
-              replyBySender ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+          crossAxisAlignment: replyBySender
+              ? CrossAxisAlignment.end
+              : CrossAxisAlignment.start,
           children: [
             Text(
               title,
-              style: config?.replyTitleTextStyle ??
-                  textTheme.bodyMedium
-                      ?.copyWith(fontSize: 14, letterSpacing: 0.3),
+              style:
+                  config?.replyTitleTextStyle ??
+                  textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    letterSpacing: 0.3,
+                  ),
             ),
             const SizedBox(height: 6),
             ReplyBar(
@@ -94,11 +100,13 @@ class ReplyMessageWidget extends StatelessWidget {
                         width: config?.repliedImageMessageWidth ?? 80,
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                            image:
-                                CachedNetworkImageProvider(replyMessageContent),
+                            image: CachedNetworkImageProvider(
+                              replyMessageContent,
+                            ),
                             fit: BoxFit.fill,
                           ),
-                          borderRadius: config?.borderRadius ??
+                          borderRadius:
+                              config?.borderRadius ??
                               const BorderRadius.all(Radius.circular(14)),
                         ),
                       )
@@ -106,7 +114,8 @@ class ReplyMessageWidget extends StatelessWidget {
                         constraints: BoxConstraints(
                           maxWidth: config?.maxWidth ?? 280,
                         ),
-                        padding: config?.padding ??
+                        padding:
+                            config?.padding ??
                             const EdgeInsets.symmetric(
                               vertical: 8,
                               horizontal: 12,
@@ -138,9 +147,11 @@ class ReplyMessageWidget extends StatelessWidget {
                               )
                             : Text(
                                 replyMessageContent,
-                                style: config?.textStyle ??
-                                    textTheme.bodyMedium
-                                        ?.copyWith(color: Colors.black),
+                                style:
+                                    config?.textStyle ??
+                                    textTheme.bodyMedium?.copyWith(
+                                      color: Colors.black,
+                                    ),
                               ),
                       ),
               ),

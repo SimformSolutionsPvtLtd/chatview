@@ -52,10 +52,7 @@ Future<String?> onMediaActionButtonPressed(
 /// - today at 9:15 gives '09:15 AM'
 /// - Monday 16 Nov gives 'Monday'
 /// - 5 Nov gives '05/11/2026'
-String formatLastMessageTime(
-  DateTime createAtDate,
-  String dateFormatPattern,
-) {
+String formatLastMessageTime(DateTime createAtDate, String dateFormatPattern) {
   final messageDate = createAtDate.toLocal(); // Convert from UTC to local
   final now = DateTime.now();
 

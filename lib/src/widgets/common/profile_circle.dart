@@ -75,12 +75,13 @@ class ProfileCircle extends StatelessWidget {
 
   /// Progress indicator builder for network image
   final NetworkImageProgressIndicatorBuilder?
-      networkImageProgressIndicatorBuilder;
+  networkImageProgressIndicatorBuilder;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: profileCirclePadding ??
+      padding:
+          profileCirclePadding ??
           EdgeInsets.only(left: 6, right: 4, bottom: bottomPadding),
       child: InkWell(
         onLongPress: onLongPress,

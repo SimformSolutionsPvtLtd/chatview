@@ -104,18 +104,16 @@ class ChatViewAppBar extends StatelessWidget {
 
   /// Progress indicator builder for network image
   final NetworkImageProgressIndicatorBuilder?
-      networkImageProgressIndicatorBuilder;
+  networkImageProgressIndicatorBuilder;
 
   @override
   Widget build(BuildContext context) {
     return Material(
       elevation: elevation ?? 1,
       child: Container(
-        padding: padding ??
-            EdgeInsets.only(
-              top: MediaQuery.paddingOf(context).top,
-              bottom: 4,
-            ),
+        padding:
+            padding ??
+            EdgeInsets.only(top: MediaQuery.paddingOf(context).top, bottom: 4),
         color: backGroundColor ?? Colors.white,
         child: Row(
           children: [
@@ -154,7 +152,8 @@ class ChatViewAppBar extends StatelessWidget {
                           chatTitle,
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
-                          style: chatTitleTextStyle ??
+                          style:
+                              chatTitleTextStyle ??
                               const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -162,17 +161,14 @@ class ChatViewAppBar extends StatelessWidget {
                               ),
                         ),
                         if (userStatus != null)
-                          Text(
-                            userStatus!,
-                            style: userStatusTextStyle,
-                          ),
+                          Text(userStatus!, style: userStatusTextStyle),
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-            if (actions != null) ...actions!,
+            ...?actions,
           ],
         ),
       ),

@@ -55,8 +55,9 @@ class TypingIndicator extends StatefulWidget {
 
 class _TypingIndicatorState extends State<TypingIndicator>
     with TickerProviderStateMixin {
-  late final AnimationController _appearanceController =
-      AnimationController(vsync: this);
+  late final AnimationController _appearanceController = AnimationController(
+    vsync: this,
+  );
 
   late final CurvedAnimation _indicatorSpaceCurve = CurvedAnimation(
     parent: _appearanceController,
@@ -64,8 +65,8 @@ class _TypingIndicatorState extends State<TypingIndicator>
     reverseCurve: const Interval(0, 1, curve: Curves.easeOut),
   );
 
-  late final Animation<double> _indicatorSpaceAnimation =
-      _indicatorSpaceCurve.drive(Tween<double>(begin: 0, end: 60));
+  late final Animation<double> _indicatorSpaceAnimation = _indicatorSpaceCurve
+      .drive(Tween<double>(begin: 0, end: 60));
 
   late final CurvedAnimation _largeBubbleAnimation = CurvedAnimation(
     parent: _appearanceController,
@@ -107,8 +108,10 @@ class _TypingIndicatorState extends State<TypingIndicator>
   ];
 
   /// Every dot follows both controllers; merged once here, not per build.
-  late final Listenable _dotsListenable =
-      Listenable.merge([_jumpController, _repeatingController]);
+  late final Listenable _dotsListenable = Listenable.merge([
+    _jumpController,
+    _repeatingController,
+  ]);
 
   ProfileCircleConfiguration? profileCircleConfiguration;
 
@@ -204,8 +207,8 @@ class _TypingIndicatorState extends State<TypingIndicator>
         animation: _appearanceController,
         builder: (context, child) =>
             !widget.showIndicator && _appearanceController.isDismissed
-                ? const SizedBox.shrink()
-                : child!,
+            ? const SizedBox.shrink()
+            : child!,
         child: Align(
           alignment: Alignment.centerLeft,
           child: Padding(
@@ -224,10 +227,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
     return AnimatedBuilder(
       animation: _indicatorSpaceAnimation,
       builder: (context, child) {
-        return SizedBox(
-          height: _indicatorSpaceAnimation.value,
-          child: child,
-        );
+        return SizedBox(height: _indicatorSpaceAnimation.value, child: child);
       },
       child: Stack(
         children: [

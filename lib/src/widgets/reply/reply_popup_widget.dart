@@ -70,9 +70,7 @@ class ReplyPopupWidget extends StatelessWidget {
       height: deviceWidth > 500 ? deviceWidth * 0.05 : deviceWidth * 0.13,
       decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(
-            color: topBorderColor ?? Colors.grey.shade400,
-          ),
+          top: BorderSide(color: topBorderColor ?? Colors.grey.shade400),
         ),
       ),
       child: Row(

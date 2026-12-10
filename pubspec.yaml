@@ -22,7 +22,7 @@ dependencies:
   # Any 4.x works with chatview, so the floor stays at 4.0.0 instead of the
   # latest release, letting apps pick any 4.x version their other packages need.
   cached_network_image: ^4.0.0
-  chatview_utils: 3.1.0
+  chatview_utils: 4.0.0
   # Any cupertino_ui 1.x works with chatview.
   cupertino_ui: ^1.0.0
 

@@ -128,12 +128,10 @@ class MessagesWidgetColumn extends StatelessWidget {
           ? CrossAxisAlignment.end
           : CrossAxisAlignment.start,
       children: [
-        // TODO: add a non-copying `hasOtherUsers` getter to ChatController
-        // (chatview_utils); `otherUsers` copies the map, so it is checked last.
         if (!isMessageBySender &&
             isFirstInGroup &&
             (featureActiveConfig?.enableOtherUserName ?? true) &&
-            (chatController?.otherUsers.isNotEmpty ?? false))
+            (chatController?.hasOtherUsers ?? false))
           Padding(
             padding:
                 inComingChatBubbleConfig?.padding ??

@@ -72,9 +72,7 @@ class _ReactionWidgetState extends State<ReactionWidget> {
     final reactedUserIdsLength = widget.reaction.reactedUserIds.length;
     // Read on every build: other users can be added later with
     // `ChatController.updateOtherUser`.
-    // TODO: add a non-copying `hasOtherUsers` getter to ChatController
-    // (chatview_utils), `otherUsers` copies the map.
-    final hasOtherUsers = chatController?.otherUsers.isNotEmpty ?? false;
+    final hasOtherUsers = chatController?.hasOtherUsers ?? false;
     return Positioned(
       bottom: 0,
       right: widget.isMessageBySender && needToExtend ? 0 : null,

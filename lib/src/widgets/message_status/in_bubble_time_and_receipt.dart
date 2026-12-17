@@ -21,7 +21,7 @@
  */
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_view/chat_bubble.dart';
@@ -91,11 +91,13 @@ class InBubbleTimeAndReceipt extends StatelessWidget {
         if (showReceipt)
           ValueListenableBuilder<MessageStatus>(
             valueListenable: message.statusNotifier,
-            builder: (_, status, __) => SendingMessageAnimatingWidget(
+            builder: (_, status, _) => SendingMessageAnimatingWidget(
               status,
               type: SendingMessageAnimationType.clockToTick,
-              color: outgoingChatBubbleConfig
-                      ?.receiptsWidgetConfig?.sendingIndicatorColor ??
+              color:
+                  outgoingChatBubbleConfig
+                      ?.receiptsWidgetConfig
+                      ?.sendingIndicatorColor ??
                   timeStyle.color,
             ),
           ),

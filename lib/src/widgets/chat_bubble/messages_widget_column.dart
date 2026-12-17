@@ -21,7 +21,7 @@
  */
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../inherited_widgets/configurations_inherited_widgets.dart';
 import '../../models/config_models/chat_view/feature_active_config.dart';
@@ -77,7 +77,9 @@ class MessagesWidgetColumn extends StatelessWidget {
   final Widget messageStatusIndicator;
 
   ReceiptsWidgetConfig? get _receiptsConfig => chatListConfig
-      .chatBubbleConfig?.outgoingChatBubbleConfig?.receiptsWidgetConfig;
+      .chatBubbleConfig
+      ?.outgoingChatBubbleConfig
+      ?.receiptsWidgetConfig;
 
   SendingMessageAnimationType get _sendingAnimationType =>
       _receiptsConfig?.sendingAnimationType ??
@@ -118,21 +120,21 @@ class MessagesWidgetColumn extends StatelessWidget {
     // Otherwise, use larger padding.
     final horizontalPadding =
         ((featureActiveConfig?.showTimeInChatBubble ?? false) &&
-                message.message.length < 37)
-            ? replyBorderRadius1
-            : replyBorderRadius2;
+            message.message.length < 37)
+        ? replyBorderRadius1
+        : replyBorderRadius2;
     return Column(
-      crossAxisAlignment:
-          isMessageBySender ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      crossAxisAlignment: isMessageBySender
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
       children: [
-        // TODO: add a non-copying `hasOtherUsers` getter to ChatController
-        // (chatview_utils); `otherUsers` copies the map, so it is checked last.
         if (!isMessageBySender &&
             isFirstInGroup &&
             (featureActiveConfig?.enableOtherUserName ?? true) &&
-            (chatController?.otherUsers.isNotEmpty ?? false))
+            (chatController?.hasOtherUsers ?? false))
           Padding(
-            padding: inComingChatBubbleConfig?.padding ??
+            padding:
+                inComingChatBubbleConfig?.padding ??
                 const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: Text(
               messagedUser?.name ?? '',
@@ -159,8 +161,9 @@ class MessagesWidgetColumn extends StatelessWidget {
             ),
           ),
         ChatBubbleWithStatus(
-          statusIndicator:
-              _showStatusBesideBubble ? messageStatusIndicator : null,
+          statusIndicator: _showStatusBesideBubble
+              ? messageStatusIndicator
+              : null,
           alignStatusToBottom: _receiptsConfig?.receiptsBuilder != null,
           bubble: SwipeToReply(
             isMessageByCurrentUser: isMessageBySender,
@@ -182,22 +185,23 @@ class MessagesWidgetColumn extends StatelessWidget {
                   chatBubbleConfig?.outgoingChatBubbleConfig,
               longPressAnimationDuration:
                   chatBubbleConfig?.longPressAnimationDuration,
-              statusBelowBubble:
-                  _showStatusBelowBubble ? messageStatusIndicator : null,
+              statusBelowBubble: _showStatusBelowBubble
+                  ? messageStatusIndicator
+                  : null,
               highlightColor:
                   repliedMsgAutoScrollConfig?.highlightColor ?? Colors.grey,
               isLongPressEnable:
                   (featureActiveConfig?.enableReactionPopup ?? true) ||
-                      (featureActiveConfig?.enableReplySnackBar ?? true),
+                  (featureActiveConfig?.enableReplySnackBar ?? true),
               onDoubleTap: featureActiveConfig?.enableDoubleTapToLike ?? false
                   ? chatBubbleConfig?.onDoubleTap ??
-                      (tapped) => currentUser != null
-                          ? chatController?.setReaction(
-                              emoji: heart,
-                              messageId: tapped.id,
-                              userId: currentUser!.id,
-                            )
-                          : null
+                        (tapped) => currentUser != null
+                            ? chatController?.setReaction(
+                                emoji: heart,
+                                messageId: tapped.id,
+                                userId: currentUser!.id,
+                              )
+                            : null
                   : null,
             ),
           ),

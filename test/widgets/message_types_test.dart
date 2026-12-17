@@ -4,21 +4,22 @@ import 'package:chatview/src/widgets/message_types/emoji/emoji_message_view.dart
 import 'package:chatview/src/widgets/message_types/image/image_message_view.dart';
 import 'package:chatview/src/widgets/message_types/text/text_message_view.dart';
 import 'package:chatview/src/widgets/message_types/voice/voice_message_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A 1x1 PNG, so the image message needs no network.
-const _png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFc'
+const _png =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFc'
     'SJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
 Message _message(String id, String text, MessageType type) => Message(
-      id: id,
-      message: text,
-      createdAt: DateTime(2026, 11, 18).add(Duration(minutes: int.parse(id))),
-      sentBy: '2',
-      messageType: type,
-    );
+  id: id,
+  message: text,
+  createdAt: DateTime(2026, 11, 18).add(Duration(minutes: int.parse(id))),
+  sentBy: '2',
+  messageType: type,
+);
 
 Future<void> _mount(
   WidgetTester tester,
@@ -92,8 +93,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a custom message without a builder shows nothing',
-      (tester) async {
+  testWidgets('a custom message without a builder shows nothing', (
+    tester,
+  ) async {
     await _mount(tester, [_message('1', 'abc', MessageType.custom)]);
 
     expect(find.byType(CustomMessageView), findsNothing);
@@ -105,8 +107,9 @@ void main() {
       tester,
       [_message('1', '😀😀', MessageType.text)],
       messageConfig: const MessageConfiguration(
-        emojiMessageConfig:
-            EmojiMessageConfiguration(maxOutSideBubbleEmojis: 1),
+        emojiMessageConfig: EmojiMessageConfiguration(
+          maxOutSideBubbleEmojis: 1,
+        ),
       ),
     );
 

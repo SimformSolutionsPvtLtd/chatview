@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../chatview.dart' show ChatView;
@@ -17,20 +17,20 @@ class CameraActionButton extends TextFieldActionButton {
     super.color,
     super.style,
   }) : super(
-          onPressed: onPressed == null
-              ? null
-              : (context) async {
-                  FocusManager.instance.primaryFocus?.unfocus();
-                  final path = await onMediaActionButtonPressed(
-                    ImageSource.camera,
-                    config: imagePickerConfiguration,
-                  );
-                  final replyMessage = context.mounted
-                      ? ChatView.getReplyMessage(context)
-                      : null;
-                  onPressed.call(path, replyMessage);
-                },
-        );
+         onPressed: onPressed == null
+             ? null
+             : (context) async {
+                 FocusManager.instance.primaryFocus?.unfocus();
+                 final path = await onMediaActionButtonPressed(
+                   ImageSource.camera,
+                   config: imagePickerConfiguration,
+                 );
+                 final replyMessage = context.mounted
+                     ? ChatView.getReplyMessage(context)
+                     : null;
+                 onPressed.call(path, replyMessage);
+               },
+       );
 
   final ImagePickerConfiguration? imagePickerConfiguration;
 

@@ -3,16 +3,16 @@ import 'dart:math';
 
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/extensions/extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Message _message(String text, {MessageType type = MessageType.text}) => Message(
-      id: '1',
-      message: text,
-      createdAt: DateTime(2026, 11, 18),
-      sentBy: '2',
-      messageType: type,
-    );
+  id: '1',
+  message: text,
+  createdAt: DateTime(2026, 11, 18),
+  sentBy: '2',
+  messageType: type,
+);
 
 /// `Message.urls` finds the URLs of a message once, and keeps them per
 /// message object.

@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart' show RenderStack, RenderViewport;
 
 import '../extensions/extensions.dart';
@@ -99,8 +99,8 @@ class _MeasureSizeState extends State<MeasureSize> {
     final childStartX = leftEdgeBox!.localToGlobal(Offset.zero).dx;
 
     // The list's right edge, not the screen's: a cutout can narrow the list.
-    final listViewport =
-        context.findAncestorRenderObjectOfType<RenderViewport>();
+    final listViewport = context
+        .findAncestorRenderObjectOfType<RenderViewport>();
 
     // Top-right corner of the list, converted to screen coordinates.
     final listRightEdgeX = listViewport == null

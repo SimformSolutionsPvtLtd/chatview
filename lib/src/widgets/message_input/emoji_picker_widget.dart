@@ -21,7 +21,13 @@
  */
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
-import 'package:flutter/material.dart';
+// TODO: Remove once emoji_picker_flutter releases its material_ui migration
+// (https://github.com/Fintasys/emoji_picker_flutter/pull/278, unreleased).
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart'
+    as framework
+    show DefaultMaterialLocalizations, MaterialLocalizations;
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 
@@ -48,7 +54,8 @@ class EmojiPickerWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.only(top: 10, left: 15, right: 15),
       decoration: BoxDecoration(
-        color: emojiPickerSheetConfig?.emojiViewConfig.backgroundColor ??
+        color:
+            emojiPickerSheetConfig?.emojiViewConfig.backgroundColor ??
             Colors.white,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -66,28 +73,45 @@ class EmojiPickerWidget extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: EmojiPicker(
-              onEmojiSelected: (category, emoji) => onSelected(emoji.emoji),
-              config: emojiPickerSheetConfig ??
-                  Config(
-                    emojiViewConfig: EmojiViewConfig(
-                      columns: 7,
-                      emojiSizeMax:
-                          32 * (defaultTargetPlatform.isNativeIOS ? 1.30 : 1.0),
-                      backgroundColor: Colors.white,
+            // emoji_picker_flutter 4.5.4 builds framework Material widgets,
+            // which need the framework's MaterialLocalizations. A material_ui
+            // MaterialApp only provides its own, so add the framework default
+            // when it is missing, without shadowing an app's own translations.
+            child: Localizations.override(
+              context: context,
+              delegates:
+                  Localizations.of<framework.MaterialLocalizations>(
+                        context,
+                        framework.MaterialLocalizations,
+                      ) ==
+                      null
+                  ? const [framework.DefaultMaterialLocalizations.delegate]
+                  : null,
+              child: EmojiPicker(
+                onEmojiSelected: (category, emoji) => onSelected(emoji.emoji),
+                config:
+                    emojiPickerSheetConfig ??
+                    Config(
+                      emojiViewConfig: EmojiViewConfig(
+                        columns: 7,
+                        emojiSizeMax:
+                            32 *
+                            (defaultTargetPlatform.isNativeIOS ? 1.30 : 1.0),
+                        backgroundColor: Colors.white,
+                      ),
+                      searchViewConfig: const SearchViewConfig(
+                        buttonIconColor: Colors.black,
+                      ),
+                      categoryViewConfig: const CategoryViewConfig(
+                        recentTabBehavior: RecentTabBehavior.NONE,
+                      ),
+                      bottomActionBarConfig: const BottomActionBarConfig(
+                        backgroundColor: Colors.white,
+                        buttonIconColor: Colors.black,
+                        buttonColor: Colors.white,
+                      ),
                     ),
-                    searchViewConfig: const SearchViewConfig(
-                      buttonIconColor: Colors.black,
-                    ),
-                    categoryViewConfig: const CategoryViewConfig(
-                      recentTabBehavior: RecentTabBehavior.NONE,
-                    ),
-                    bottomActionBarConfig: const BottomActionBarConfig(
-                      backgroundColor: Colors.white,
-                      buttonIconColor: Colors.black,
-                      buttonColor: Colors.white,
-                    ),
-                  ),
+              ),
             ),
           ),
         ],

@@ -1,6 +1,6 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/widgets/message_input/chatui_textfield.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// `onMessageTyping` must follow edits only, and keep following when the text
@@ -11,24 +11,23 @@ void main() {
   Widget field(
     TextEditingController controller,
     List<TypeWriterStatus> statuses,
-  ) =>
-      MaterialApp(
-        home: Scaffold(
-          body: ChatUITextField(
-            focusNode: FocusNode(),
-            textEditingController: controller,
-            onPressed: () {},
-            onRecordingComplete: (_) {},
-            onImageSelected: (_, __) {},
-            sendMessageConfig: SendMessageConfiguration(
-              textFieldConfig: TextFieldConfiguration(
-                compositionThresholdTime: threshold,
-                onMessageTyping: statuses.add,
-              ),
-            ),
+  ) => MaterialApp(
+    home: Scaffold(
+      body: ChatUITextField(
+        focusNode: FocusNode(),
+        textEditingController: controller,
+        onPressed: () {},
+        onRecordingComplete: (_) {},
+        onImageSelected: (_, _) {},
+        sendMessageConfig: SendMessageConfiguration(
+          textFieldConfig: TextFieldConfiguration(
+            compositionThresholdTime: threshold,
+            onMessageTyping: statuses.add,
           ),
         ),
-      );
+      ),
+    ),
+  );
 
   testWidgets('moving the cursor without editing is not typing', (
     tester,

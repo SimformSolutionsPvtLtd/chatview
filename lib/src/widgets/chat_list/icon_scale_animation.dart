@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class IconScaleAnimation extends StatelessWidget {
   const IconScaleAnimation({
@@ -24,13 +24,8 @@ class IconScaleAnimation extends StatelessWidget {
       transitionBuilder: (child, animation) =>
           ScaleTransition(scale: animation, child: child),
       child: enable
-          ? SizedBox(
-              key: ValueKey('$tag-icon'),
-              child: child,
-            )
-          : SizedBox.shrink(
-              key: ValueKey('$tag-icon-empty'),
-            ),
+          ? SizedBox(key: ValueKey('$tag-icon'), child: child)
+          : SizedBox.shrink(key: ValueKey('$tag-icon-empty')),
     );
   }
 }

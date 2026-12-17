@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../models/config_models/chat_view/message_input/reply_suggestions_config.dart';
 

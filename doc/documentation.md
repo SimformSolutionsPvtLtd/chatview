@@ -57,7 +57,7 @@ For a live web demo, visit [Chat View Example](https://simformsolutionspvtltd.gi
 |:---------------:|:-------:|:---:|:-----:|:---:|:-----:|:-------:|
 |  Text messages  |   ✔️    | ✔️  |  ✔️   | ✔️  |  ✔️   |   ✔️    |
 | Image messages  |   ✔️    | ✔️  |  ✔️   | ✔️  |  ✔️   |   ✔️    |
-| Voice messages  |   ✔️    | ✔️  |   ❌   |  ❌  |   ❌   |    ❌    |
+| Voice messages  |   ✔️    | ✔️  |  ✔️   |  ❌  |   ❌   |    ❌    |
 | Custom messages |   ✔️    | ✔️  |  ✔️   | ✔️  |  ✔️   |   ✔️    |
 
 
@@ -119,6 +119,24 @@ minSdkVersion 21
 * Add RECORD_AUDIO permission in `AndroidManifest.xml`:
 ```xml
 <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+```
+
+#### macOS
+* Add this row in `macos/Runner/Info.plist`:
+```xml
+<key>NSMicrophoneUsageDescription</key>
+<string>This app requires Mic permission.</string>
+```
+
+* Add the microphone entitlement in `macos/Runner/DebugProfile.entitlements` and `macos/Runner/Release.entitlements`:
+```xml
+<key>com.apple.security.device.audio-input</key>
+<true/>
+```
+
+* This plugin requires macOS 10.15 or higher. Add this line in `Podfile`:
+```ruby
+platform :osx, '10.15'
 ```
 
 # ChatList - Basic Usage
@@ -1267,6 +1285,37 @@ real-time messaging with supporting media uploads.
 
 
 # Migration Guide
+
+## Migration Guide for ChatView 4.0.0
+This guide will help you migrate your app from ChatView 3.x to version 4.0.0.
+
+### Minimum Flutter and Dart versions
+
+ChatView 4.0.0 needs Flutter 3.47.0 or newer and Dart 3.13.0 or newer. Upgrade Flutter before
+updating ChatView:
+
+```bash
+flutter upgrade
+```
+
+### iOS and macOS versions for voice messages
+
+`audio_waveforms` 3.0 is used for voice recording and playback, which needs iOS 13.0 or newer and
+macOS 10.15 or newer. Set these in your `Podfile`s:
+
+```ruby
+# ios/Podfile
+platform :ios, '13.0'
+
+# macos/Podfile
+platform :osx, '10.15'
+```
+
+### Voice message waveform height on Android
+
+Android voice message waveforms now look about 1.4× taller. `audio_waveforms` 3.0 fixed how
+Android decodes 8-bit, 16-bit and float audio samples ([#512](https://github.com/SimformSolutionsPvtLtd/audio_waveforms/issues/512)),
+which used to draw them too short, so they now match the audio. iOS and macOS are unchanged.
 
 ## Migration Guide for ChatView 3.0.0
 This guide will help you migrate your code from previous versions of ChatView to version 3.0.0.

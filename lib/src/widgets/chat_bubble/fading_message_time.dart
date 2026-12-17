@@ -53,25 +53,27 @@ class FadingMessageTime extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: slideAnimation,
-        child: Align(
-          alignment: Alignment.centerRight,
-          child: MessageTimeWidget(
-            messageTime: messageTime,
-            isCurrentUser: isCurrentUser,
-          ),
-        ),
-        builder: (_, child) {
-          final progress =
-              (-slideAnimation.value.dx / timeRevealDistance).clamp(0.0, 1.0);
-          return Visibility(
-            visible: progress > 0,
-            // Opacity goes inside Positioned, which must stay directly under
-            // the Stack.
-            child: Positioned.fill(
-              child: Opacity(opacity: progress, child: child),
-            ),
-          );
-        },
+    animation: slideAnimation,
+    child: Align(
+      alignment: Alignment.centerRight,
+      child: MessageTimeWidget(
+        messageTime: messageTime,
+        isCurrentUser: isCurrentUser,
+      ),
+    ),
+    builder: (_, child) {
+      final progress = (-slideAnimation.value.dx / timeRevealDistance).clamp(
+        0.0,
+        1.0,
       );
+      return Visibility(
+        visible: progress > 0,
+        // Opacity goes inside Positioned, which must stay directly under
+        // the Stack.
+        child: Positioned.fill(
+          child: Opacity(opacity: progress, child: child),
+        ),
+      );
+    },
+  );
 }

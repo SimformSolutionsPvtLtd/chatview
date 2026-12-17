@@ -23,7 +23,7 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_list/user_active_status_config.dart';
@@ -72,8 +72,8 @@ class UserAvatarView extends StatelessWidget {
             backgroundImage: imageUrl.isEmpty
                 ? null
                 : imageUrl.isUrl
-                    ? CachedNetworkImageProvider(imageUrl)
-                    : imageUrl.toMemoryImage() ?? FileImage(File(imageUrl)),
+                ? CachedNetworkImageProvider(imageUrl)
+                : imageUrl.toMemoryImage() ?? FileImage(File(imageUrl)),
           ),
           if (showStatus)
             Positioned(
@@ -84,7 +84,8 @@ class UserAvatarView extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   shape: userActiveStatusConfig.shape,
-                  color: userActiveStatusConfig.color?.call(activeStatus) ??
+                  color:
+                      userActiveStatusConfig.color?.call(activeStatus) ??
                       activeStatus.indicatorColor,
                   border: userActiveStatusConfig.border,
                 ),

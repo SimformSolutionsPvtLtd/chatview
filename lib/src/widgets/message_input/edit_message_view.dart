@@ -21,7 +21,7 @@
  */
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
 import '../../utils/constants/constants.dart';
@@ -61,23 +61,23 @@ class EditMessageViewState extends State<EditMessageView> {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<Message?>(
       valueListenable: editMessage,
-      builder: (_, state, __) {
+      builder: (_, state, _) {
         if (state == null) return const SizedBox.shrink();
 
         final editLabel =
             (widget.sendMessageConfig?.editLabel?.trim().isNotEmpty ?? false)
-                ? widget.sendMessageConfig!.editLabel!.trim()
-                : PackageStrings.currentLocale.editing;
-        final titleColor = widget.sendMessageConfig?.replyTitleColor ??
+            ? widget.sendMessageConfig!.editLabel!.trim()
+            : PackageStrings.currentLocale.editing;
+        final titleColor =
+            widget.sendMessageConfig?.replyTitleColor ??
             Theme.of(context).colorScheme.primary;
 
         return Container(
           decoration: BoxDecoration(
-            color: widget.sendMessageConfig?.textFieldBackgroundColor ??
+            color:
+                widget.sendMessageConfig?.textFieldBackgroundColor ??
                 Colors.white,
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(14),
-            ),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
           ),
           padding: const EdgeInsets.only(
             left: leftPadding,
@@ -103,7 +103,8 @@ class EditMessageViewState extends State<EditMessageView> {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 icon: Icon(
                   Icons.close,
-                  color: widget.sendMessageConfig?.closeIconColor ??
+                  color:
+                      widget.sendMessageConfig?.closeIconColor ??
                       Colors.black54,
                   size: 18,
                 ),

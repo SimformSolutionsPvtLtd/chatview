@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import '../../utils/constants/constants.dart';
@@ -76,13 +76,13 @@ class EmojiRow extends StatelessWidget {
   }
 
   void _showBottomSheet(BuildContext context) => showModalBottomSheet<void>(
-        context: context,
-        builder: (newContext) => EmojiPickerWidget(
-          emojiPickerSheetConfig: context.chatListConfig.emojiPickerSheetConfig,
-          onSelected: (emoji) {
-            Navigator.pop(newContext);
-            onEmojiTap(emoji);
-          },
-        ),
-      );
+    context: context,
+    builder: (newContext) => EmojiPickerWidget(
+      emojiPickerSheetConfig: context.chatListConfig.emojiPickerSheetConfig,
+      onSelected: (emoji) {
+        Navigator.pop(newContext);
+        onEmojiTap(emoji);
+      },
+    ),
+  );
 }

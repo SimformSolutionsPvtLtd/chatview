@@ -3,13 +3,14 @@ import 'dart:async';
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:chatview/chatview.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// On the test host the plugin's dart:io Platform checks are false, so
-// record() never reaches startRecording; these tests cover the widget's
-// dispose and mounted checks, not the native stop and file delete.
+// On hosts where the plugin's dart:io Platform checks are true, record()
+// reaches the channel; the mock answers like a native recorder.
+// These tests cover the widget's dispose and mounted checks, not the
+// native stop and file delete.
 const _channel = MethodChannel('simform_audio_waveforms_plugin/methods');
 
 Future<void> _pumpChat(WidgetTester tester) async {
@@ -43,10 +44,14 @@ void main() {
     calls = [];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_channel, (call) {
-      calls.add(call.method);
-      if (call.method == 'checkPermission') return permission.future;
-      return Future.value();
-    });
+          calls.add(call.method);
+          return switch (call.method) {
+            'checkPermission' => permission.future,
+            'initRecorder' || 'startRecording' => Future.value(true),
+            'stopRecording' => Future.value(<String, Object?>{}),
+            _ => Future.value(),
+          };
+        });
   });
 
   tearDown(() {
@@ -54,8 +59,9 @@ void main() {
         .setMockMethodCallHandler(_channel, null);
   });
 
-  testWidgets('closing the chat while recording starts throws nothing',
-      (tester) async {
+  testWidgets('closing the chat while recording starts throws nothing', (
+    tester,
+  ) async {
     await _pumpChat(tester);
     await tester.tap(find.byIcon(Icons.mic));
     await tester.pump();
@@ -69,8 +75,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('closing the chat while recording throws nothing',
-      (tester) async {
+  testWidgets('closing the chat while recording throws nothing', (
+    tester,
+  ) async {
     permission.complete(true);
     await _pumpChat(tester);
     await tester.tap(find.byIcon(Icons.mic));

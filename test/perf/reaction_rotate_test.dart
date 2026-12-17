@@ -1,6 +1,6 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/utils/measure_size.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -31,8 +31,9 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.hasMessages,
-            featureActiveConfig:
-                const FeatureActiveConfig(enableTextField: false),
+            featureActiveConfig: const FeatureActiveConfig(
+              enableTextField: false,
+            ),
           ),
         ),
       ),
@@ -61,7 +62,9 @@ void main() {
     tester.view.physicalSize = const Size(360, 800);
     await settle();
     debugPrint(report('portrait2'));
-    expect(tester.getRect(find.byType(MeasureSize)).right,
-        lessThanOrEqualTo(360.5));
+    expect(
+      tester.getRect(find.byType(MeasureSize)).right,
+      lessThanOrEqualTo(360.5),
+    );
   });
 }

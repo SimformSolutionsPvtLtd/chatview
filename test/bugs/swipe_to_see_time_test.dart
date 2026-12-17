@@ -1,11 +1,12 @@
 import 'package:chatview/chatview.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Turning swipe-to-see-time off must not break the chat list.
 void main() {
-  testWidgets('swipe to see time disabled still shows messages',
-      (tester) async {
+  testWidgets('swipe to see time disabled still shows messages', (
+    tester,
+  ) async {
     final controller = ChatController(
       initialMessageList: [
         Message(

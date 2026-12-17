@@ -1,6 +1,6 @@
 name: chatview
 description: A Flutter package that allows you to integrate Chat View with highly customization options.
-version: 3.1.0
+version: 4.0.0
 issue_tracker: https://github.com/SimformSolutionsPvtLtd/chatview/issues
 repository: https://github.com/SimformSolutionsPvtLtd/chatview
 
@@ -13,20 +13,27 @@ platforms:
   linux:
 
 environment:
-  sdk: '>=3.4.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 dependencies:
   any_link_preview: 3.0.3
-  audio_waveforms: 2.0.2
-  cached_network_image: 3.4.1
-  chatview_utils: 3.1.0
+  audio_waveforms: 3.0.1
+  # Any 4.x works with chatview, so the floor stays at 4.0.0 instead of the
+  # latest release, letting apps pick any 4.x version their other packages need.
+  cached_network_image: ^4.0.0
+  chatview_utils: 4.0.0
+  # Any cupertino_ui 1.x works with chatview.
+  cupertino_ui: ^1.0.0
 
-  emoji_picker_flutter: 4.4.0
+  emoji_picker_flutter: 4.5.4
   flutter:
     sdk: flutter
-  image_picker: 1.2.2
-  intl: 0.20.2
-  url_launcher: 6.3.2
+  image_picker: 1.2.4
+  intl: 0.20.3
+  # Any material_ui 1.x works with chatview.
+  material_ui: ^1.0.0
+  url_launcher: 6.3.3
 
 dev_dependencies:
   flutter_lints: 6.0.0

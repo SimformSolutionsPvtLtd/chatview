@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_view/reactions/message_reaction_configuration.dart';
@@ -72,9 +72,7 @@ class _ReactionWidgetState extends State<ReactionWidget> {
     final reactedUserIdsLength = widget.reaction.reactedUserIds.length;
     // Read on every build: other users can be added later with
     // `ChatController.updateOtherUser`.
-    // TODO: add a non-copying `hasOtherUsers` getter to ChatController
-    // (chatview_utils), `otherUsers` copies the map.
-    final hasOtherUsers = chatController?.otherUsers.isNotEmpty ?? false;
+    final hasOtherUsers = chatController?.hasOtherUsers ?? false;
     return Positioned(
       bottom: 0,
       right: widget.isMessageBySender && needToExtend ? 0 : null,
@@ -95,16 +93,19 @@ class _ReactionWidgetState extends State<ReactionWidget> {
             }
           },
           child: Container(
-            padding: config?.padding ??
+            padding:
+                config?.padding ??
                 const EdgeInsets.symmetric(vertical: 1.7, horizontal: 6),
-            margin: config?.margin ??
+            margin:
+                config?.margin ??
                 EdgeInsets.only(
                   left: widget.isMessageBySender ? 10 : 16,
                   right: 10,
                 ),
             decoration: BoxDecoration(
               color: config?.backgroundColor ?? Colors.grey.shade200,
-              borderRadius: config?.borderRadius ??
+              borderRadius:
+                  config?.borderRadius ??
                   const BorderRadius.all(Radius.circular(16)),
               border: Border.all(
                 color: config?.borderColor ?? Colors.white,
@@ -115,29 +116,29 @@ class _ReactionWidgetState extends State<ReactionWidget> {
               children: [
                 Text(
                   reactionsSet.join(' '),
-                  style: TextStyle(
-                    fontSize: config?.reactionSize ?? 13,
-                  ),
+                  style: TextStyle(fontSize: config?.reactionSize ?? 13),
                 ),
                 if (hasOtherUsers) ...[
                   if (!(reactedUserIdsLength > 3) && !(reactionsSetLength > 1))
                     ...List.generate(
                       reactedUserIdsLength,
                       (reactedUserIndex) => widget
-                          .reaction.reactedUserIds[reactedUserIndex]
+                          .reaction
+                          .reactedUserIds[reactedUserIndex]
                           .getUserProfilePicture(
-                        getChatUser: (userId) =>
-                            chatController?.getUserFromId(userId),
-                        profileCirclePadding: config?.profileCirclePadding,
-                        profileCircleRadius: config?.profileCircleRadius,
-                      ),
+                            getChatUser: (userId) =>
+                                chatController?.getUserFromId(userId),
+                            profileCirclePadding: config?.profileCirclePadding,
+                            profileCircleRadius: config?.profileCircleRadius,
+                          ),
                     ),
                   if (reactedUserIdsLength > 3 && !(reactionsSetLength > 1))
                     Padding(
                       padding: const EdgeInsets.only(left: 2),
                       child: Text(
                         '+$reactedUserIdsLength',
-                        style: config?.reactedUserCountTextStyle ??
+                        style:
+                            config?.reactedUserCountTextStyle ??
                             _reactionTextStyle,
                       ),
                     ),
@@ -146,7 +147,8 @@ class _ReactionWidgetState extends State<ReactionWidget> {
                       padding: const EdgeInsets.only(left: 2),
                       child: Text(
                         reactedUserIdsLength.toString(),
-                        style: config?.reactionCountTextStyle ??
+                        style:
+                            config?.reactionCountTextStyle ??
                             _reactionTextStyle,
                       ),
                     ),

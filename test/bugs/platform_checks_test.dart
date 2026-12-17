@@ -1,7 +1,7 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/extensions/extensions.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Platform checks use `defaultTargetPlatform`, action buttons without a
@@ -19,47 +19,57 @@ void main() {
     expect(TargetPlatform.macOS.isNativeMobile, isFalse);
   });
 
-  testWidgets('an action button without onPressed is disabled', (
-    tester,
-  ) async {
+  // kIsWeb is a compile-time constant, so the web case cannot run on the VM.
+  test('supportsVoiceMessages is true on Android, iOS and macOS only', () {
+    for (final platform in TargetPlatform.values) {
+      expect(
+        platform.supportsVoiceMessages,
+        {
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+          TargetPlatform.macOS,
+        }.contains(platform),
+        reason: '$platform',
+      );
+    }
+  });
+
+  testWidgets('an action button without onPressed is disabled', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(
-          body: TextFieldActionButton(icon: Icon(Icons.add)),
-        ),
+        home: Scaffold(body: TextFieldActionButton(icon: Icon(Icons.add))),
       ),
     );
     expect(
-        tester.widget<IconButton>(find.byType(IconButton)).onPressed, isNull);
+      tester.widget<IconButton>(find.byType(IconButton)).onPressed,
+      isNull,
+    );
   });
 
   ChatController controller() => ChatController(
-        initialMessageList: [],
-        scrollController: ScrollController(),
-        currentUser: ChatUser(id: '1', name: 'me'),
-        otherUsers: [ChatUser(id: '2', name: 'other')],
-      );
+    initialMessageList: [],
+    scrollController: ScrollController(),
+    currentUser: ChatUser(id: '1', name: 'me'),
+    otherUsers: [ChatUser(id: '2', name: 'other')],
+  );
 
   Widget app(ChatController chatController, {bool? enabled}) => MaterialApp(
-        home: Scaffold(
-          body: ChatView(
-            chatController: chatController,
-            chatViewState: ChatViewState.noData,
-            sendMessageConfig: SendMessageConfiguration(
-              textFieldConfig: enabled == null
-                  ? null
-                  : TextFieldConfiguration(enabled: enabled),
-            ),
-          ),
+    home: Scaffold(
+      body: ChatView(
+        chatController: chatController,
+        chatViewState: ChatViewState.noData,
+        sendMessageConfig: SendMessageConfiguration(
+          textFieldConfig: enabled == null
+              ? null
+              : TextFieldConfiguration(enabled: enabled),
         ),
-      );
+      ),
+    ),
+  );
 
   IconButton buttonWith(WidgetTester tester, IconData icon) =>
       tester.widget<IconButton>(
-        find.ancestor(
-          of: find.byIcon(icon),
-          matching: find.byType(IconButton),
-        ),
+        find.ancestor(of: find.byIcon(icon), matching: find.byType(IconButton)),
       );
 
   for (final (enabled, expectEnabled) in [
@@ -68,22 +78,23 @@ void main() {
     (false, false),
   ]) {
     testWidgets(
-        'camera and gallery are ${expectEnabled ? 'enabled' : 'disabled'} '
-        'when ${enabled == null ? 'no textFieldConfig is given' : 'enabled is $enabled'}',
-        (tester) async {
-      final chatController = controller();
-      addTearDown(chatController.dispose);
-      await tester.pumpWidget(app(chatController, enabled: enabled));
-      await tester.pumpAndSettle();
+      'camera and gallery are ${expectEnabled ? 'enabled' : 'disabled'} '
+      'when ${enabled == null ? 'no textFieldConfig is given' : 'enabled is $enabled'}',
+      (tester) async {
+        final chatController = controller();
+        addTearDown(chatController.dispose);
+        await tester.pumpWidget(app(chatController, enabled: enabled));
+        await tester.pumpAndSettle();
 
-      for (final icon in [Icons.camera_alt_outlined, Icons.image]) {
-        expect(
-          buttonWith(tester, icon).onPressed != null,
-          expectEnabled,
-          reason: '$icon',
-        );
-      }
-    });
+        for (final icon in [Icons.camera_alt_outlined, Icons.image]) {
+          expect(
+            buttonWith(tester, icon).onPressed != null,
+            expectEnabled,
+            reason: '$icon',
+          );
+        }
+      },
+    );
   }
 
   testWidgets('tapping the message list on mobile unfocuses the text field', (

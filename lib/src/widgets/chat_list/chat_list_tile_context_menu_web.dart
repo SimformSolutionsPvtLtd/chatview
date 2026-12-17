@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 
 import '../../extensions/extensions.dart';
 
@@ -46,12 +46,12 @@ class ChatListTileContextMenuWeb extends StatelessWidget {
         onSecondaryTapDown: kIsWeb
             ? null
             : (details) => _showMenu(
-                  chatId: chatId,
-                  context: context,
-                  errorColor: errorColor,
-                  highlightNotifier: highlightNotifier,
-                  globalPosition: details.globalPosition,
-                ),
+                chatId: chatId,
+                context: context,
+                errorColor: errorColor,
+                highlightNotifier: highlightNotifier,
+                globalPosition: details.globalPosition,
+              ),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           decoration: BoxDecoration(
@@ -89,10 +89,7 @@ class ChatListTileContextMenuWeb extends StatelessWidget {
                       value: i,
                       errorColor: errorColor,
                     )
-                  : PopupMenuItem<int>(
-                      value: i,
-                      child: actionChild,
-                    ),
+                  : PopupMenuItem<int>(value: i, child: actionChild),
         ],
       ).whenComplete(() {
         if (highlightNotifier.value != null) {

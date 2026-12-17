@@ -21,7 +21,7 @@
  */
 
 import 'package:audio_waveforms/audio_waveforms.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class VoiceRecordingConfiguration {
   /// Styling configuration for the recorder widget as well as
@@ -63,7 +63,8 @@ class VoiceRecordingConfiguration {
   /// Applies color to mic and stop icon.
   final Color? recorderIconColor;
 
-  /// Configures audio recording settings for Android and iOS.
+  /// Configures audio recording settings for Android, iOS and macOS. macOS
+  /// uses the iOS encoder settings.
   ///
   /// Default is [RecorderSettings] with default values.
   final RecorderSettings recorderSettings;

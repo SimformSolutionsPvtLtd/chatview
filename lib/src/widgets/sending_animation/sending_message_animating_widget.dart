@@ -21,7 +21,7 @@
  */
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../utils/constants/constants.dart';
 import '../../values/enumeration.dart';
@@ -54,12 +54,18 @@ class SendingMessageAnimatingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final indicatorColor = color ?? sendingIndicatorDefaultColor;
     return switch (type) {
-      SendingMessageAnimationType.slideOut =>
-        SlideOutIndicator(status, color: indicatorColor),
-      SendingMessageAnimationType.textLabel =>
-        SendingTextLabel(status, color: indicatorColor),
-      SendingMessageAnimationType.clockToTick =>
-        ClockToTickIndicator(status, color: indicatorColor),
+      SendingMessageAnimationType.slideOut => SlideOutIndicator(
+        status,
+        color: indicatorColor,
+      ),
+      SendingMessageAnimationType.textLabel => SendingTextLabel(
+        status,
+        color: indicatorColor,
+      ),
+      SendingMessageAnimationType.clockToTick => ClockToTickIndicator(
+        status,
+        color: indicatorColor,
+      ),
     };
   }
 }

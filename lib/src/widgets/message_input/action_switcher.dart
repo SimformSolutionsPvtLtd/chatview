@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../utils/constants/constants.dart';
 
@@ -52,10 +52,7 @@ class ActionSwitcher extends StatelessWidget {
         // the bar never expands to the union of both children.
         layoutBuilder: (currentChild, previousChildren) => Stack(
           alignment: alignment,
-          children: [
-            ...previousChildren,
-            if (currentChild != null) currentChild,
-          ],
+          children: [...previousChildren, ?currentChild],
         ),
         transitionBuilder: (child, animation) => ClipRect(
           child: FadeTransition(

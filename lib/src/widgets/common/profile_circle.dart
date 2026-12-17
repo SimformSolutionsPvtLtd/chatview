@@ -21,7 +21,7 @@
  */
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'profile_image_widget.dart';
 
@@ -49,7 +49,7 @@ class ProfileCircle extends StatelessWidget {
   /// Allow user to pass image data of user's profile picture in base64.
   final String? imageUrl;
 
-  /// Field to define image type [network, asset or base64]
+  /// Field to define image type (network, asset or base64).
   final ImageType? imageType;
 
   /// Allow user to set whole padding of profile circle view.
@@ -75,12 +75,13 @@ class ProfileCircle extends StatelessWidget {
 
   /// Progress indicator builder for network image
   final NetworkImageProgressIndicatorBuilder?
-      networkImageProgressIndicatorBuilder;
+  networkImageProgressIndicatorBuilder;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: profileCirclePadding ??
+      padding:
+          profileCirclePadding ??
           EdgeInsets.only(left: 6, right: 4, bottom: bottomPadding),
       child: InkWell(
         onLongPress: onLongPress,

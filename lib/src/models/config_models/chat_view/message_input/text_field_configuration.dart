@@ -21,7 +21,7 @@
  */
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart'
+import 'package:flutter/widgets.dart'
     show BorderRadius, EdgeInsetsGeometry, TextStyle, ValueSetter;
 import 'package:flutter/services.dart';
 

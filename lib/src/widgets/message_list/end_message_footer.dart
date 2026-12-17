@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import '../suggestions/suggestion_list.dart';
@@ -36,7 +36,7 @@ class _EndMessageFooterState extends State<EndMessageFooter>
         if (widget.typingIndicatorNotifier case final notifier?)
           ValueListenableBuilder(
             valueListenable: notifier,
-            builder: (_, showIndicator, __) => TypingIndicator(
+            builder: (_, showIndicator, _) => TypingIndicator(
               typeIndicatorConfig: chatListConfig.typeIndicatorConfig,
               chatBubbleConfig:
                   chatListConfig.chatBubbleConfig?.inComingChatBubbleConfig,

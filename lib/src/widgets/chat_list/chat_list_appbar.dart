@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ChatListAppBar extends StatelessWidget {
   const ChatListAppBar({
@@ -121,7 +121,8 @@ class ChatListAppBar extends StatelessWidget {
     return SliverAppBar(
       surfaceTintColor: surfaceTintColor,
       scrolledUnderElevation: scrolledUnderElevation,
-      title: title ??
+      title:
+          title ??
           (titleText == null
               ? null
               : Text(

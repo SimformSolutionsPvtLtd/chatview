@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_view/message/message_list_configuration.dart';
@@ -41,7 +41,8 @@ class ChatGroupHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: groupSeparatorConfig?.padding ??
+      padding:
+          groupSeparatorConfig?.padding ??
           const EdgeInsets.symmetric(vertical: 12),
       child: Text(
         day.getDay(

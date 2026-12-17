@@ -1,5 +1,5 @@
 import 'package:chatview/chatview.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Without a `textStyle`, typed text must be readable on the field's fill.
@@ -34,8 +34,9 @@ void main() {
     return tester.widget<TextField>(find.byType(TextField));
   }
 
-  testWidgets('default fill gets dark text, not white on white',
-      (tester) async {
+  testWidgets('default fill gets dark text, not white on white', (
+    tester,
+  ) async {
     final field = await mount(tester);
     expect(field.style!.color, isNot(Colors.white));
     expect(

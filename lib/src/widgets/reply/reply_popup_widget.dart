@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import '../../utils/package_strings.dart';
@@ -70,9 +70,7 @@ class ReplyPopupWidget extends StatelessWidget {
       height: deviceWidth > 500 ? deviceWidth * 0.05 : deviceWidth * 0.13,
       decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(
-            color: topBorderColor ?? Colors.grey.shade400,
-          ),
+          top: BorderSide(color: topBorderColor ?? Colors.grey.shade400),
         ),
       ),
       child: Row(

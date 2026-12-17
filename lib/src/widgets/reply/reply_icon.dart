@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 
@@ -47,7 +47,7 @@ class ReplyIcon extends StatelessWidget {
             borderRadius: BorderRadius.circular(replyIconSize),
             color: animationValue >= 1.0
                 ? swipeToReplyConfig?.replyIconBackgroundColor ??
-                    Colors.grey.shade300
+                      Colors.grey.shade300
                 : Colors.transparent,
           ),
           height: replyIconSize,
@@ -57,7 +57,8 @@ class ReplyIcon extends StatelessWidget {
               value: animationValue,
               backgroundColor: Colors.transparent,
               strokeWidth: 1.5,
-              color: swipeToReplyConfig?.replyIconProgressRingColor ??
+              color:
+                  swipeToReplyConfig?.replyIconProgressRingColor ??
                   Colors.grey.shade300,
             ),
           ),

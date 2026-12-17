@@ -1,11 +1,12 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/widgets/suggestions/suggestion_item.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('suggestion items are unmounted after the list collapses',
-      (tester) async {
+  testWidgets('suggestion items are unmounted after the list collapses', (
+    tester,
+  ) async {
     final controller = ChatController(
       initialMessageList: [
         Message(

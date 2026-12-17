@@ -22,7 +22,12 @@
 import 'dart:async';
 
 import 'package:any_link_preview/any_link_preview.dart';
-import 'package:flutter/material.dart';
+
+// TODO: Remove once any_link_preview releases its material_ui migration
+// (https://github.com/sur950/any_link_preview/issues/108).
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as framework show Material, MaterialType;
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../extensions/extensions.dart';
@@ -57,7 +62,8 @@ class LinkPreview extends StatelessWidget {
     final firstUrl = extractedUrls.first;
     final isImageUrl = firstUrl.isImageUrl;
     return Padding(
-      padding: linkPreviewConfig?.padding ??
+      padding:
+          linkPreviewConfig?.padding ??
           const EdgeInsets.symmetric(horizontal: 6, vertical: verticalPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,30 +72,38 @@ class LinkPreview extends StatelessWidget {
               !(context.chatBubbleConfig?.disableLinkPreview ?? false)) ...{
             Padding(
               padding: const EdgeInsets.symmetric(vertical: verticalPadding),
-              child: AnyLinkPreview(
-                link: firstUrl,
-                removeElevation: true,
-                errorBody: linkPreviewConfig?.errorBody,
-                proxyUrl: linkPreviewConfig?.proxyUrl,
-                onTap: () => _onLinkTap(firstUrl),
-                placeholderWidget: SizedBox(
-                  height: context.heightFraction(sizeFraction: 0.25),
-                  width: double.infinity,
-                  child: Center(
-                    child: RepaintBoundary(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 1,
-                        color: linkPreviewConfig?.loadingColor,
+              // any_link_preview 3.0.3 builds a framework InkWell, which needs
+              // a framework Material ancestor. A material_ui Scaffold only
+              // provides its own, so add a transparent one.
+              child: framework.Material(
+                type: framework.MaterialType.transparency,
+                child: AnyLinkPreview(
+                  link: firstUrl,
+                  removeElevation: true,
+                  errorBody: linkPreviewConfig?.errorBody,
+                  proxyUrl: linkPreviewConfig?.proxyUrl,
+                  onTap: () => _onLinkTap(firstUrl),
+                  placeholderWidget: SizedBox(
+                    height: context.heightFraction(sizeFraction: 0.25),
+                    width: double.infinity,
+                    child: Center(
+                      child: RepaintBoundary(
+                        child: CircularProgressIndicator(
+                          strokeWidth: 1,
+                          color: linkPreviewConfig?.loadingColor,
+                        ),
                       ),
                     ),
                   ),
+                  backgroundColor:
+                      linkPreviewConfig?.backgroundColor ??
+                      Colors.grey.shade200,
+                  borderRadius: linkPreviewConfig?.borderRadius,
+                  bodyStyle:
+                      linkPreviewConfig?.bodyStyle ??
+                      const TextStyle(color: Colors.black),
+                  titleStyle: linkPreviewConfig?.titleStyle,
                 ),
-                backgroundColor:
-                    linkPreviewConfig?.backgroundColor ?? Colors.grey.shade200,
-                borderRadius: linkPreviewConfig?.borderRadius,
-                bodyStyle: linkPreviewConfig?.bodyStyle ??
-                    const TextStyle(color: Colors.black),
-                titleStyle: linkPreviewConfig?.titleStyle,
               ),
             ),
           } else if (isImageUrl) ...{

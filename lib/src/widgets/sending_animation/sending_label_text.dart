@@ -20,7 +20,7 @@
  * SOFTWARE.
  */
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../utils/package_strings.dart';
 
@@ -40,10 +40,7 @@ class SendingLabelText extends StatelessWidget {
         maxLines: 1,
         softWrap: false,
         overflow: TextOverflow.clip,
-        style: TextStyle(
-          fontSize: 11,
-          color: color,
-        ),
+        style: TextStyle(fontSize: 11, color: color),
       ),
     );
   }

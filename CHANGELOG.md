@@ -1,4 +1,4 @@
-## [Unreleased]
+## 4.0.0
 
 * **Feat**: [454](https://github.com/SimformSolutionsPvtLtd/chatview/pull/454) :sparkles: Add configurable image fit option for AdaptiveImage widget
 * **Feat**: [457](https://github.com/SimformSolutionsPvtLtd/chatview/pull/457) :sparkles: Add errorWidget support to ImageMessageConfiguration
@@ -34,6 +34,14 @@
 * **Fix**: [481](https://github.com/SimformSolutionsPvtLtd/chatview/pull/481) :bug: The "+" menu stays in place when the keyboard or orientation changes, shows every option, opens and closes smoothly and no longer leaves an overlay behind when the screen closes.
 * **Fix**: [482](https://github.com/SimformSolutionsPvtLtd/chatview/pull/482) :bug: A user without a profile photo, or with an empty one, now shows the default avatar instead of an empty box. Its type is read from `defaultAvatarImage`: an http(s) URL loads from the network, a `data:image` URI from memory, anything else as an asset, so every user without a photo loads `defaultAvatarImage`, by default a remote URL. A base64 profile photo may also be a `data:image` URI. In `ChatViewAppBar`, pass `null` to hide the avatar; an empty `profilePicture` shows the default avatar.
 * **Fix**: [482](https://github.com/SimformSolutionsPvtLtd/chatview/pull/482) :bug: Date separators are judged on the local calendar day, also across daylight-saving changes, and only the previous day reads "Yesterday" (a future date used to as well). Message times and the "Seen" label are shown in local time too, so a bubble agrees with its separator.
+* **Breaking**: [487](https://github.com/SimformSolutionsPvtLtd/chatview/pull/487) :arrow_up: The minimum Dart SDK is now 3.13 and the minimum Flutter is 3.47 (was Dart 3.4). Apps on an older Flutter must upgrade before updating chatview.
+* **Chore**: [488](https://github.com/SimformSolutionsPvtLtd/chatview/pull/488) :arrow_up: Update `audio_waveforms` to 3.0.1. Voice recording and playback need iOS 13 or newer and macOS 10.15 or newer. Android voice message waveforms are drawn about 1.4× taller, so lower `scaleFactor` in `PlayerWaveStyle` if you raised it to compensate.
+* **Chore**: [489](https://github.com/SimformSolutionsPvtLtd/chatview/pull/489) :arrow_up: Update `cached_network_image` to 4.x, `emoji_picker_flutter` to 4.5.4, `image_picker` to 1.2.4, `intl` to 0.20.3 and `url_launcher` to 6.3.3.
+* **Breaking**: [490](https://github.com/SimformSolutionsPvtLtd/chatview/pull/490) :recycle: Use the `material_ui` and `cupertino_ui` packages instead of the `flutter/material.dart` and `flutter/cupertino.dart` imports deprecated in Flutter 3.47. chatview now depends on `material_ui` ^1.0.0 and `cupertino_ui` ^1.0.0, and the Material types in its API, such as `InputDecoration`, `ButtonStyle` and `TextSelectionThemeData`, come from `material_ui`. Apps that pass these types to chatview must import `package:material_ui/material_ui.dart` instead of `package:flutter/material.dart`.
+* **Fix**: [494](https://github.com/SimformSolutionsPvtLtd/chatview/pull/494) :bug: The emoji picker sheet no longer throws "No MaterialLocalizations found" in an app that uses the `material_ui` `MaterialApp`, and a link preview no longer throws "No Material widget found" under a `material_ui` `Scaffold`.
+* **Chore**: [492](https://github.com/SimformSolutionsPvtLtd/chatview/pull/492) :arrow_up: Update `chatview_utils` to 4.0.0.
+* **Feat**: [495](https://github.com/SimformSolutionsPvtLtd/chatview/pull/495) :sparkles: Voice messages can be recorded and played on macOS. Add `NSMicrophoneUsageDescription` to `Info.plist` and the `com.apple.security.device.audio-input` entitlement to the app.
+* **Chore**: [496](https://github.com/SimformSolutionsPvtLtd/chatview/pull/496) :arrow_up: The example app's Android project now uses Gradle 9.5.0, Android Gradle plugin 9.3.1, Kotlin 2.4.20 declared in `settings.gradle`, and compile SDK 36, so it builds with Flutter 3.47 and newer.
 
 ## 3.1.0
 

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../../chatview.dart';
 
@@ -82,13 +82,7 @@ class _LinkPreviewTextState extends State<LinkPreviewText> {
         ..onTap = () => widget.onLinkTap(url);
       _recognizers.add(recognizer);
 
-      spans.add(
-        TextSpan(
-          text: url,
-          style: linkStyle,
-          recognizer: recognizer,
-        ),
-      );
+      spans.add(TextSpan(text: url, style: linkStyle, recognizer: recognizer));
 
       lastIndex = start + url.length;
     }

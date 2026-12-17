@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/config_models/chat_view/reactions/reaction_popup_configuration.dart';
 import 'glassmorphism_reaction_popup.dart';
@@ -27,11 +27,7 @@ import 'glassmorphism_reaction_popup.dart';
 /// Background of the reaction pop-up. Draws the glass effect or a plain
 /// container around [child] (the emoji row).
 class ReactionPopupBackground extends StatelessWidget {
-  const ReactionPopupBackground({
-    required this.child,
-    this.config,
-    super.key,
-  });
+  const ReactionPopupBackground({required this.child, this.config, super.key});
 
   /// Provides configuration for reaction pop-up appearance.
   final ReactionPopupConfiguration? config;
@@ -55,7 +51,8 @@ class ReactionPopupBackground extends StatelessWidget {
       child: Container(
         constraints: BoxConstraints(maxWidth: config?.maxWidth ?? 350),
         margin: config?.margin ?? const EdgeInsets.symmetric(horizontal: 25),
-        padding: config?.padding ??
+        padding:
+            config?.padding ??
             const EdgeInsets.symmetric(vertical: 6, horizontal: 14),
         decoration: BoxDecoration(
           color: config?.backgroundColor ?? Colors.white,

@@ -21,7 +21,7 @@
  */
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import 'profile_image_widget.dart';
@@ -99,23 +99,21 @@ class ChatViewAppBar extends StatelessWidget {
   /// Error builder to build error widget for network image
   final NetworkImageErrorBuilder? networkImageErrorBuilder;
 
-  /// Field to define image type [network, asset or base64]
+  /// Field to define image type (network, asset or base64).
   final ImageType imageType;
 
   /// Progress indicator builder for network image
   final NetworkImageProgressIndicatorBuilder?
-      networkImageProgressIndicatorBuilder;
+  networkImageProgressIndicatorBuilder;
 
   @override
   Widget build(BuildContext context) {
     return Material(
       elevation: elevation ?? 1,
       child: Container(
-        padding: padding ??
-            EdgeInsets.only(
-              top: MediaQuery.paddingOf(context).top,
-              bottom: 4,
-            ),
+        padding:
+            padding ??
+            EdgeInsets.only(top: MediaQuery.paddingOf(context).top, bottom: 4),
         color: backGroundColor ?? Colors.white,
         child: Row(
           children: [
@@ -154,7 +152,8 @@ class ChatViewAppBar extends StatelessWidget {
                           chatTitle,
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
-                          style: chatTitleTextStyle ??
+                          style:
+                              chatTitleTextStyle ??
                               const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -162,17 +161,14 @@ class ChatViewAppBar extends StatelessWidget {
                               ),
                         ),
                         if (userStatus != null)
-                          Text(
-                            userStatus!,
-                            style: userStatusTextStyle,
-                          ),
+                          Text(userStatus!, style: userStatusTextStyle),
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-            if (actions != null) ...actions!,
+            ...?actions,
           ],
         ),
       ),

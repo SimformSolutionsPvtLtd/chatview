@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../models/config_models/chat_view/type_indicator/type_indicator_configuration.dart';
 
@@ -28,8 +28,9 @@ class AnimatedDotBuilder extends StatelessWidget {
       animation: listenable,
       child: SizedBox.square(dimension: typeIndicatorConfig.indicatorSize),
       builder: (context, child) {
-        final circleFlashPercent =
-            dotInterval.transform(repeatAnimationController.value);
+        final circleFlashPercent = dotInterval.transform(
+          repeatAnimationController.value,
+        );
         final circleColorPercent = sin(pi * circleFlashPercent);
         return Transform.translate(
           offset: Offset(0, jumpAnimation.value),

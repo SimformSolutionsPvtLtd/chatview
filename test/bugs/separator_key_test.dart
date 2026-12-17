@@ -1,7 +1,7 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/widgets/message_list/chat_group_header.dart';
 import 'package:chatview/src/widgets/message_list/message_timeline_adapter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A new message on the same day must not remount that day's separator.
@@ -30,11 +30,11 @@ void main() {
 
       final today = DateTime.now();
       Message at(String id, int minute) => Message(
-            id: id,
-            message: 'message $id',
-            createdAt: DateTime(today.year, today.month, today.day, 0, minute),
-            sentBy: '2',
-          );
+        id: id,
+        message: 'message $id',
+        createdAt: DateTime(today.year, today.month, today.day, 0, minute),
+        sentBy: '2',
+      );
 
       final controller = ChatController(
         initialMessageList: [at('a', 1), at('b', 2)],
@@ -71,8 +71,11 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(header, findsOneWidget);
-      expect(identical(tester.element(header), before), isTrue,
-          reason: 'the same-day separator was remounted');
+      expect(
+        identical(tester.element(header), before),
+        isTrue,
+        reason: 'the same-day separator was remounted',
+      );
     });
   }
 }

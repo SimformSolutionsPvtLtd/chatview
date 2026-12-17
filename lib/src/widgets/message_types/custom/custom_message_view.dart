@@ -21,7 +21,7 @@
  */
 
 import 'package:chatview_utils/chatview_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../models/config_models/chat_view/reactions/message_reaction_configuration.dart';
 import '../../reactions/reaction_widget.dart';
@@ -59,9 +59,7 @@ class CustomMessageView extends StatelessWidget {
               // Room for the chip to hang below the child, like the other
               // message types.
               Padding(
-                padding: EdgeInsets.only(
-                  bottom: reactionsNotEmpty ? 15 : 0,
-                ),
+                padding: EdgeInsets.only(bottom: reactionsNotEmpty ? 15 : 0),
                 child: customChild,
               ),
               if (reactionsNotEmpty)

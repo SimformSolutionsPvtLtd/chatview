@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart'
+import 'package:flutter/widgets.dart'
     show BorderRadius, Color, Curve, Curves, Radius;
 
 const String imageUrlRegExpression =
@@ -51,8 +51,9 @@ const double messageGroupDefaultSpacing = 2;
 const double avatarDefaultPaddingLeft = 6;
 const double avatarDefaultPaddingRight = 4;
 const double leftPadding3 = 12;
-const BorderRadius textFieldBorderRadius =
-    BorderRadius.all(Radius.circular(27));
+const BorderRadius textFieldBorderRadius = BorderRadius.all(
+  Radius.circular(27),
+);
 const String defaultChatSeparatorDatePattern = 'MMM dd, yyyy';
 const double defaultChatTextFieldHeight = 10;
 const Color primaryColor = Color(0xffEE5366);

@@ -1,5 +1,5 @@
 import 'package:chatview/chatview.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The plus overlay slides out for 250 ms before it is removed. A second tap
@@ -8,10 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   var taps = 0;
 
-  Future<void> mount(
-    WidgetTester tester, {
-    int optionCount = 1,
-  }) async {
+  Future<void> mount(WidgetTester tester, {int optionCount = 1}) async {
     taps = 0;
     final controller = ChatController(
       initialMessageList: const [],
@@ -28,7 +25,7 @@ void main() {
             featureActiveConfig: const FeatureActiveConfig(),
             sendMessageConfig: SendMessageConfiguration(
               textFieldConfig: TextFieldConfiguration(
-                leadingActions: (_, __) => [
+                leadingActions: (_, _) => [
                   OverlayActionButton(
                     icon: const Icon(Icons.add),
                     actions: [
@@ -53,8 +50,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('dismissing twice while it slides out removes it once',
-      (tester) async {
+  testWidgets('dismissing twice while it slides out removes it once', (
+    tester,
+  ) async {
     await mount(tester);
     await tester.tap(find.byIcon(Icons.add));
     await tester.pumpAndSettle();
@@ -99,8 +97,9 @@ void main() {
     expect(find.byKey(const Key('option')), findsNothing);
   });
 
-  testWidgets('the keyboard closing or opening closes an open overlay',
-      (tester) async {
+  testWidgets('the keyboard closing or opening closes an open overlay', (
+    tester,
+  ) async {
     await mount(tester);
     await tester.tap(find.byIcon(Icons.add));
     await tester.pumpAndSettle();

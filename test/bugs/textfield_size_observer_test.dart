@@ -1,6 +1,6 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/inherited_widgets/chat_view_inherited_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Many size changes in one frame must queue a single measurement of the text
@@ -37,8 +37,7 @@ void main() {
 
     final notifier = ChatViewInheritedWidget.of(
       tester.element(find.byType(SizeChangedLayoutNotifier).first),
-    )!
-        .chatTextFieldHeight;
+    )!.chatTextFieldHeight;
 
     // A measurement writes the real height. Knock the value back to a marker
     // after each one, so the next measurement is a visible change.
@@ -54,8 +53,9 @@ void main() {
     notifier.addListener(onChange);
     addTearDown(() => notifier.removeListener(onChange));
 
-    final notifierContext =
-        tester.element(find.byType(SizeChangedLayoutNotifier).first);
+    final notifierContext = tester.element(
+      find.byType(SizeChangedLayoutNotifier).first,
+    );
     for (var i = 0; i < 5; i++) {
       SizeChangedLayoutNotification().dispatch(notifierContext);
     }

@@ -19,7 +19,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../../values/typedefs.dart';
 
@@ -73,10 +73,7 @@ class ReactionPopupConfiguration {
 }
 
 class EmojiConfiguration {
-  const EmojiConfiguration({
-    this.emojiList,
-    this.size,
-  });
+  const EmojiConfiguration({this.emojiList, this.size});
 
   /// Provides list of emojis.
   final List<String>? emojiList;

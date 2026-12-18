@@ -18,7 +18,7 @@ class ChatViewProviderHost extends StatelessWidget {
       currentUser: const ChatUser(id: '1', name: 'me'),
       otherUsers: const [],
     ),
-    featureActiveConfig: const FeatureActiveConfig(),
+    features: const ChatViewFeatures(),
     editor: MessageEditorController(),
     locale: ChatViewLocale.en,
     showPopUp: ValueNotifier(false),

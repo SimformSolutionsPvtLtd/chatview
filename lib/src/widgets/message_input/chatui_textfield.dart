@@ -28,11 +28,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../../extensions/extensions.dart';
-import '../../models/config_models/chat_view/message_input/cancel_record_configuration.dart';
-import '../../models/config_models/chat_view/message_input/image_picker_icons_configuration.dart';
-import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
-import '../../models/config_models/chat_view/message_input/text_field_configuration.dart';
-import '../../models/config_models/chat_view/message_input/voice_recording_configuration.dart';
+import '../../models/config_models/chat_view/message_input/cancel_record_config.dart';
+import '../../models/config_models/chat_view/message_input/image_picker_icons_config.dart';
+import '../../models/config_models/chat_view/message_input/message_input_config.dart';
+import '../../models/config_models/chat_view/message_input/text_field_config.dart';
+import '../../models/config_models/chat_view/message_input/voice_recording_config.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/debounce.dart';
 import '../../utils/local_file/local_file.dart';
@@ -50,12 +50,12 @@ class ChatUITextField extends StatefulWidget {
     required this.onPressed,
     required this.onRecordingComplete,
     required this.onImageSelected,
-    required this.sendMessageConfig,
+    required this.messageInputConfig,
     super.key,
   });
 
   /// Provides configuration of default text field in chat.
-  final SendMessageConfiguration sendMessageConfig;
+  final MessageInputConfig messageInputConfig;
 
   /// Provides focusNode for focusing text field.
   final FocusNode focusNode;
@@ -87,22 +87,21 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
   ValueNotifier<bool> isRecording = ValueNotifier(false);
 
-  SendMessageConfiguration get sendMessageConfig => widget.sendMessageConfig;
+  MessageInputConfig get messageInputConfig => widget.messageInputConfig;
 
-  VoiceRecordingConfiguration get voiceRecordingConfig =>
-      widget.sendMessageConfig.voiceRecordingConfiguration;
+  VoiceRecordingConfig get voiceRecordingConfig =>
+      widget.messageInputConfig.voiceRecordingConfig;
 
-  ImagePickerIconsConfiguration? get imagePickerIconsConfig =>
-      sendMessageConfig.imagePickerIconsConfig;
+  ImagePickerIconsConfig? get imagePickerIconsConfig =>
+      messageInputConfig.imagePickerIconsConfig;
 
-  TextFieldConfiguration? get textFieldConfig =>
-      sendMessageConfig.textFieldConfig;
+  TextFieldConfig? get textFieldConfig => messageInputConfig.textFieldConfig;
 
   /// Enabled unless explicitly disabled, including when no config is given.
   bool get _isEnabled => textFieldConfig?.enabled ?? true;
 
   Color get _backgroundColor =>
-      sendMessageConfig.textFieldBackgroundColor ?? Colors.white;
+      messageInputConfig.textFieldBackgroundColor ?? Colors.white;
 
   /// Text colour used when no `textStyle` is given: white on a dark fill, black
   /// on a light one, so typed text is never white on white.
@@ -111,13 +110,13 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
       ? Colors.white
       : Colors.black;
 
-  CancelRecordConfiguration? get cancelRecordConfiguration =>
-      sendMessageConfig.cancelRecordConfiguration;
+  CancelRecordConfig? get cancelRecordConfig =>
+      messageInputConfig.cancelRecordConfig;
 
   OutlineInputBorder get _outLineBorder => OutlineInputBorder(
     borderSide: const BorderSide(color: Colors.transparent),
     borderRadius:
-        widget.sendMessageConfig.textFieldConfig?.borderRadius ??
+        widget.messageInputConfig.textFieldConfig?.borderRadius ??
         textFieldBorderRadius,
   );
 
@@ -143,7 +142,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
     // onChanged is not called when text is set programmatically.
     widget.textEditingController.addListener(_listenTextEditingController);
     debouncer = Debouncer(
-      sendMessageConfig.textFieldConfig?.compositionThresholdTime ??
+      messageInputConfig.textFieldConfig?.compositionThresholdTime ??
           const Duration(seconds: 1),
     );
     super.initState();
@@ -165,9 +164,9 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
       _lastText = widget.textEditingController.text;
     }
     final oldThreshold =
-        oldWidget.sendMessageConfig.textFieldConfig?.compositionThresholdTime;
+        oldWidget.messageInputConfig.textFieldConfig?.compositionThresholdTime;
     final newThreshold =
-        sendMessageConfig.textFieldConfig?.compositionThresholdTime;
+        messageInputConfig.textFieldConfig?.compositionThresholdTime;
     if (oldThreshold != newThreshold) {
       debouncer.dispose();
       debouncer = Debouncer(newThreshold ?? const Duration(seconds: 1));
@@ -214,7 +213,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
   void attachListeners() {
     composingStatus.addListener(() {
-      widget.sendMessageConfig.textFieldConfig?.onMessageTyping?.call(
+      widget.messageInputConfig.textFieldConfig?.onMessageTyping?.call(
         composingStatus.value,
       );
     });
@@ -264,7 +263,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                     padding:
                         voiceRecordingConfig.padding ??
                         EdgeInsets.symmetric(
-                          horizontal: cancelRecordConfiguration == null ? 8 : 5,
+                          horizontal: cancelRecordConfig == null ? 8 : 5,
                         ),
                     decoration:
                         voiceRecordingConfig.decoration ??
@@ -395,10 +394,10 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
   }) {
     if (isNotEmpty) {
       return IconButton(
-        color: sendMessageConfig.defaultSendButtonColor ?? Colors.green,
-        style: sendMessageConfig.sendButtonStyle,
+        color: messageInputConfig.defaultSendButtonColor ?? Colors.green,
+        style: messageInputConfig.sendButtonStyle,
         onPressed: _isEnabled ? _onPressed : null,
-        icon: sendMessageConfig.sendButtonIcon ?? const Icon(Icons.send),
+        icon: messageInputConfig.sendButtonIcon ?? const Icon(Icons.send),
       );
     } else {
       return Row(
@@ -410,8 +409,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                 ) ??
                 [
                   CameraActionButton(
-                    imagePickerConfiguration:
-                        sendMessageConfig.imagePickerConfiguration,
+                    imagePickerConfig: messageInputConfig.imagePickerConfig,
                     icon:
                         imagePickerIconsConfig?.cameraImagePickerIcon ??
                         Icon(
@@ -423,8 +421,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                         : (path, _) => widget.onImageSelected(path ?? '', ''),
                   ),
                   GalleryActionButton(
-                    imagePickerConfiguration:
-                        sendMessageConfig.imagePickerConfiguration,
+                    imagePickerConfig: messageInputConfig.imagePickerConfig,
                     icon:
                         imagePickerIconsConfig?.galleryImagePickerIcon ??
                         Icon(
@@ -438,7 +435,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                 ],
 
           // Always add the voice button at the end if allowed
-          if ((sendMessageConfig.allowRecordingVoice) &&
+          if ((messageInputConfig.allowRecordingVoice) &&
               defaultTargetPlatform.supportsVoiceMessages)
             IconButton(
               onPressed: _isEnabled ? _recordOrStop : null,
@@ -452,17 +449,16 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
                   ),
             ),
 
-          if (isRecordingValue && cancelRecordConfiguration != null)
+          if (isRecordingValue && cancelRecordConfig != null)
             IconButton(
               onPressed: () {
-                cancelRecordConfiguration?.onCancel?.call();
+                cancelRecordConfig?.onCancel?.call();
                 unawaited(_cancelRecording());
               },
               icon:
-                  cancelRecordConfiguration?.icon ??
-                  const Icon(Icons.cancel_outlined),
+                  cancelRecordConfig?.icon ?? const Icon(Icons.cancel_outlined),
               color:
-                  cancelRecordConfiguration?.iconColor ??
+                  cancelRecordConfig?.iconColor ??
                   voiceRecordingConfig.recorderIconColor,
             ),
         ],

@@ -22,11 +22,11 @@
 import 'package:image_picker/image_picker.dart';
 
 import '../extensions/extensions.dart';
-import '../models/config_models/chat_view/message_input/image_picker_configuration.dart';
+import '../models/config_models/chat_view/message_input/image_picker_config.dart';
 
 Future<String?> onMediaActionButtonPressed(
   ImageSource source, {
-  ImagePickerConfiguration? config,
+  ImagePickerConfig? config,
 }) async {
   try {
     final image = await ImagePicker().pickImage(

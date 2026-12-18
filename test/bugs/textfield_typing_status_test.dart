@@ -19,8 +19,8 @@ void main() {
         onPressed: () {},
         onRecordingComplete: (_) {},
         onImageSelected: (_, _) {},
-        sendMessageConfig: SendMessageConfiguration(
-          textFieldConfig: TextFieldConfiguration(
+        messageInputConfig: MessageInputConfig(
+          textFieldConfig: TextFieldConfig(
             compositionThresholdTime: threshold,
             onMessageTyping: statuses.add,
           ),

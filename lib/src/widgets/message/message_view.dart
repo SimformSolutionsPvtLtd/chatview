@@ -22,8 +22,8 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../models/config_models/chat_view/chat_bubble.dart';
-import '../../models/config_models/chat_view/message/message_configuration.dart';
+import '../../models/config_models/chat_view/bubble/chat_bubble_style.dart';
+import '../../models/config_models/chat_view/message/message_config.dart';
 import '../../values/typedefs.dart';
 import 'long_press_scale.dart';
 import 'message_body.dart';
@@ -37,8 +37,8 @@ class MessageView extends StatefulWidget {
     required this.isOutsideBubbleEmoji,
     super.key,
     this.chatBubbleMaxWidth,
-    this.inComingChatBubbleConfig,
-    this.outgoingChatBubbleConfig,
+    this.incomingBubbleStyle,
+    this.outgoingBubbleStyle,
     this.longPressAnimationDuration,
     this.onDoubleTap,
     this.highlightColor = Colors.grey,
@@ -67,10 +67,10 @@ class MessageView extends StatefulWidget {
   final double? chatBubbleMaxWidth;
 
   /// Provides configuration of chat bubble appearance from other user of chat.
-  final ChatBubble? inComingChatBubbleConfig;
+  final ChatBubbleStyle? incomingBubbleStyle;
 
   /// Provides configuration of chat bubble appearance from current user of chat.
-  final ChatBubble? outgoingChatBubbleConfig;
+  final ChatBubbleStyle? outgoingBubbleStyle;
 
   /// Allow users to give duration of animation when user long press on chat bubble.
   final Duration? longPressAnimationDuration;
@@ -86,7 +86,7 @@ class MessageView extends StatefulWidget {
 
   /// Allow user to giving customisation different types
   /// messages.
-  final MessageConfiguration? messageConfig;
+  final MessageConfig? messageConfig;
 
   /// Allow user to turn on/off long press tap on chat bubble.
   final bool isLongPressEnable;
@@ -116,7 +116,7 @@ class _MessageViewState extends State<MessageView> {
     super.initState();
     if (widget.message.status != MessageStatus.read &&
         !widget.isMessageBySender) {
-      widget.inComingChatBubbleConfig?.onMessageRead?.call(widget.message);
+      widget.incomingBubbleStyle?.onMessageRead?.call(widget.message);
     }
   }
 
@@ -136,8 +136,8 @@ class _MessageViewState extends State<MessageView> {
       isMessageBySender: widget.isMessageBySender,
       isOutsideBubbleEmoji: widget.isOutsideBubbleEmoji,
       chatBubbleMaxWidth: widget.chatBubbleMaxWidth,
-      inComingChatBubbleConfig: widget.inComingChatBubbleConfig,
-      outgoingChatBubbleConfig: widget.outgoingChatBubbleConfig,
+      incomingBubbleStyle: widget.incomingBubbleStyle,
+      outgoingBubbleStyle: widget.outgoingBubbleStyle,
       highlightColor: widget.highlightColor,
       highlightScale: widget.highlightScale,
       isFirstInGroup: widget.isFirstInGroup,

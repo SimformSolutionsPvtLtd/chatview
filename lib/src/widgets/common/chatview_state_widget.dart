@@ -24,7 +24,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
-import '../../models/config_models/base/chat_view_state_widget_config.dart';
+import '../../models/config_models/common/state_widget_config.dart';
 import '../../utils/package_strings.dart';
 import '../../values/enumeration.dart';
 import '../chat_list/adaptive_progress_indicator.dart';
@@ -46,7 +46,7 @@ class ChatViewStateWidget extends StatelessWidget {
 
   /// Provides configuration of chat view's different states such as text styles,
   /// widgets and etc.
-  final ChatViewStateWidgetConfiguration config;
+  final StateWidgetConfig config;
 
   /// Provides current state of chat view.
   final ChatViewState chatViewState;

@@ -195,3 +195,13 @@ typedef EmojiPickerActionCallback = void Function(
   String? emoji,
   ReplyMessage? replyMessage,
 );
+
+/// Builds the widget shown when an image message fails to load.
+///
+/// [imageUrl] is the image source (network url, file path, or data uri) and
+/// [error] is the object thrown while loading it.
+typedef ImageMessageErrorWidgetBuilder = Widget Function(
+  BuildContext context,
+  String imageUrl,
+  Object error,
+);

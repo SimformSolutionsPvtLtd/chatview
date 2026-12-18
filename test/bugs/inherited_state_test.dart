@@ -34,7 +34,7 @@ void main() {
               return ChatView(
                 chatController: controller,
                 chatViewState: ChatViewState.hasMessages,
-                featureActiveConfig: const FeatureActiveConfig(
+                features: const ChatViewFeatures(
                   enableTextField: false,
                 ),
               );
@@ -173,7 +173,7 @@ void main() {
               return ChatView(
                 chatController: controller,
                 chatViewState: ChatViewState.hasMessages,
-                featureActiveConfig: const FeatureActiveConfig(),
+                features: const ChatViewFeatures(),
               );
             },
           ),

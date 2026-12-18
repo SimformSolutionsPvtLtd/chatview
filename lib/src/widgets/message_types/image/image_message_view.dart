@@ -23,10 +23,10 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../models/config_models/chat_view/chat_bubble.dart';
-import '../../../models/config_models/chat_view/feature_active_config.dart';
-import '../../../models/config_models/chat_view/message/image_message_configuration.dart';
-import '../../../models/config_models/chat_view/reactions/message_reaction_configuration.dart';
+import '../../../models/config_models/chat_view/bubble/chat_bubble_style.dart';
+import '../../../models/config_models/chat_view/chat_view_features.dart';
+import '../../../models/config_models/chat_view/message/image_message_config.dart';
+import '../../../models/config_models/chat_view/reactions/message_reaction_config.dart';
 import '../../../utils/constants/constants.dart';
 import '../../chat_bubble/share_icon.dart';
 import '../../message_status/in_bubble_time_and_receipt.dart';
@@ -40,20 +40,20 @@ class ImageMessageView extends StatelessWidget {
     super.key,
     this.imageMessageConfig,
     this.messageReactionConfig,
-    this.inComingChatBubbleConfig,
-    this.outgoingChatBubbleConfig,
+    this.incomingBubbleStyle,
+    this.outgoingBubbleStyle,
     this.highlightImage = false,
     this.highlightScale = 1.2,
-    this.featureActiveConfig,
+    this.features,
     this.isFirstInGroup = true,
     this.isLastInGroup = true,
   });
 
   /// Provides configuration of chat bubble appearance from other user of chat.
-  final ChatBubble? inComingChatBubbleConfig;
+  final ChatBubbleStyle? incomingBubbleStyle;
 
   /// Provides configuration of chat bubble appearance from current user of chat.
-  final ChatBubble? outgoingChatBubbleConfig;
+  final ChatBubbleStyle? outgoingBubbleStyle;
 
   /// Provides message instance of chat.
   final Message message;
@@ -62,10 +62,10 @@ class ImageMessageView extends StatelessWidget {
   final bool isMessageBySender;
 
   /// Provides configuration for image message appearance.
-  final ImageMessageConfiguration? imageMessageConfig;
+  final ImageMessageConfig? imageMessageConfig;
 
   /// Provides configuration of reaction appearance in chat bubble.
-  final MessageReactionConfiguration? messageReactionConfig;
+  final MessageReactionConfig? messageReactionConfig;
 
   /// Represents flag of highlighting image when user taps on replied image.
   final bool highlightImage;
@@ -74,7 +74,7 @@ class ImageMessageView extends StatelessWidget {
   final double highlightScale;
 
   /// Provides configuration of active features in chat.
-  final FeatureActiveConfig? featureActiveConfig;
+  final ChatViewFeatures? features;
 
   /// True when this is the oldest message in a consecutive same-sender group.
   final bool isFirstInGroup;
@@ -94,14 +94,13 @@ class ImageMessageView extends StatelessWidget {
       return imageMessageConfig!.borderRadius!;
     }
     const r = imageBubbleBorderRadius;
-    final groupingEnabled = featureActiveConfig?.enableMessageGrouping ?? true;
+    final groupingEnabled = features?.enableMessageGrouping ?? true;
     final standalone = isFirstInGroup && isLastInGroup;
     if (!groupingEnabled || standalone) {
       return const BorderRadius.all(Radius.circular(r));
     }
     final small =
-        (featureActiveConfig?.chainedCornerRadius ??
-                (r * messageGroupCornerRadiusFactor))
+        (features?.chainedCornerRadius ?? (r * messageGroupCornerRadiusFactor))
             .clamp(0.0, r);
 
     // Sender → reduce only right-side corners.
@@ -128,15 +127,15 @@ class ImageMessageView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderRadius = _groupAwareBorderRadius();
-    final showTime = featureActiveConfig?.showTimeInChatBubble ?? false;
+    final showTime = features?.showTimeInChatBubble ?? false;
     final showReceipt = InBubbleTimeAndReceipt.shouldShowReceipt(
       isMessageBySender: isMessageBySender,
-      outgoingChatBubbleConfig: outgoingChatBubbleConfig,
-      featureActiveConfig: featureActiveConfig,
+      outgoingBubbleStyle: outgoingBubbleStyle,
+      features: features,
     );
     final backgroundColor = isMessageBySender
-        ? outgoingChatBubbleConfig?.color ?? Colors.purple
-        : inComingChatBubbleConfig?.color ?? Colors.grey.shade500;
+        ? outgoingBubbleStyle?.color ?? Colors.purple
+        : incomingBubbleStyle?.color ?? Colors.grey.shade500;
     return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: isMessageBySender
@@ -205,8 +204,7 @@ class ImageMessageView extends StatelessWidget {
                               message: message,
                               showTime: showTime,
                               showReceipt: showReceipt,
-                              outgoingChatBubbleConfig:
-                                  outgoingChatBubbleConfig,
+                              outgoingBubbleStyle: outgoingBubbleStyle,
                               timeStyle:
                                   const TextStyle(
                                     color: Colors.white,
@@ -214,9 +212,9 @@ class ImageMessageView extends StatelessWidget {
                                     fontWeight: FontWeight.w500,
                                   ).merge(
                                     isMessageBySender
-                                        ? outgoingChatBubbleConfig
+                                        ? outgoingBubbleStyle
                                               ?.messageTimeTextStyle
-                                        : inComingChatBubbleConfig
+                                        : incomingBubbleStyle
                                               ?.messageTimeTextStyle,
                                   ),
                             ),

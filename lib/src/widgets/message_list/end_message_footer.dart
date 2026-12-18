@@ -37,9 +37,9 @@ class _EndMessageFooterState extends State<EndMessageFooter>
           ValueListenableBuilder(
             valueListenable: notifier,
             builder: (_, showIndicator, _) => TypingIndicator(
-              typeIndicatorConfig: chatListConfig.typeIndicatorConfig,
+              typingIndicatorConfig: chatListConfig.typingIndicatorConfig,
               chatBubbleConfig:
-                  chatListConfig.chatBubbleConfig?.inComingChatBubbleConfig,
+                  chatListConfig.chatBubbleConfig?.incomingBubbleStyle,
               showIndicator: showIndicator,
             ),
           ),

@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
+import '../../models/config_models/chat_view/message_input/message_input_config.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/local_file/local_file.dart';
 
 class SelectedImageViewWidget extends StatelessWidget {
-  const SelectedImageViewWidget({required this.sendMessageConfig, super.key});
+  const SelectedImageViewWidget({required this.messageInputConfig, super.key});
 
   /// Provides configuration for selected image view appearance.
-  final SendMessageConfiguration? sendMessageConfig;
+  final MessageInputConfig? messageInputConfig;
 
   @override
   Widget build(BuildContext context) {
@@ -19,8 +19,8 @@ class SelectedImageViewWidget extends StatelessWidget {
     return ValueListenableBuilder<List<String>>(
       valueListenable: editor.selectedImages,
       builder: (context, images, child) {
-        if (sendMessageConfig?.selectedImageViewBuilder != null) {
-          return sendMessageConfig?.selectedImageViewBuilder?.call(
+        if (messageInputConfig?.selectedImageViewBuilder != null) {
+          return messageInputConfig?.selectedImageViewBuilder?.call(
                 images,
                 onImageRemove,
               ) ??
@@ -43,18 +43,18 @@ class SelectedImageViewWidget extends StatelessWidget {
                 final imagePath = images[index];
                 return SizedBox(
                   height:
-                      sendMessageConfig?.selectedImageViewHeight ??
+                      messageInputConfig?.selectedImageViewHeight ??
                       mqSize.height / 6,
                   child: Container(
                     margin:
-                        sendMessageConfig?.selectedImageMargin ??
+                        messageInputConfig?.selectedImageMargin ??
                         const EdgeInsets.symmetric(horizontal: 10),
                     child: Stack(
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.all(
                             Radius.circular(
-                              sendMessageConfig?.imageBorderRadius ?? 12,
+                              messageInputConfig?.imageBorderRadius ?? 12,
                             ),
                           ),
                           child: Image(
@@ -67,13 +67,14 @@ class SelectedImageViewWidget extends StatelessWidget {
                           top: -10,
                           child: IconButton(
                             iconSize:
-                                sendMessageConfig?.removeImageIconSize ?? 18,
+                                messageInputConfig?.removeImageIconSize ?? 18,
                             icon:
-                                sendMessageConfig?.removeImageIcon ??
+                                messageInputConfig?.removeImageIcon ??
                                 Icon(
                                   Icons.cancel,
                                   color:
-                                      sendMessageConfig?.removeImageIconColor ??
+                                      messageInputConfig
+                                          ?.removeImageIconColor ??
                                       Colors.white,
                                   weight: 1,
                                 ),

@@ -36,12 +36,12 @@ class TextMessageView extends StatelessWidget {
     required this.message,
     super.key,
     this.chatBubbleMaxWidth,
-    this.inComingChatBubbleConfig,
-    this.outgoingChatBubbleConfig,
+    this.incomingBubbleStyle,
+    this.outgoingBubbleStyle,
     this.messageReactionConfig,
     this.highlightMessage = false,
     this.highlightColor,
-    this.featureActiveConfig,
+    this.features,
     this.isFirstInGroup = true,
     this.isLastInGroup = true,
   });
@@ -56,13 +56,13 @@ class TextMessageView extends StatelessWidget {
   final double? chatBubbleMaxWidth;
 
   /// Provides configuration of chat bubble appearance from other user of chat.
-  final ChatBubble? inComingChatBubbleConfig;
+  final ChatBubbleStyle? incomingBubbleStyle;
 
   /// Provides configuration of chat bubble appearance from current user of chat.
-  final ChatBubble? outgoingChatBubbleConfig;
+  final ChatBubbleStyle? outgoingBubbleStyle;
 
   /// Provides configuration of reaction appearance in chat bubble.
-  final MessageReactionConfiguration? messageReactionConfig;
+  final MessageReactionConfig? messageReactionConfig;
 
   /// Represents message should highlight.
   final bool highlightMessage;
@@ -71,7 +71,7 @@ class TextMessageView extends StatelessWidget {
   final Color? highlightColor;
 
   /// Provides configuration of active features in chat.
-  final FeatureActiveConfig? featureActiveConfig;
+  final ChatViewFeatures? features;
 
   /// True when this is the oldest message in a consecutive same-sender group.
   final bool isFirstInGroup;
@@ -83,16 +83,15 @@ class TextMessageView extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final textMessage = message.message;
-    final showTimeInChatBubble =
-        featureActiveConfig?.showTimeInChatBubble ?? false;
+    final showTimeInChatBubble = features?.showTimeInChatBubble ?? false;
     final timeText = message.createdAt.getTimeFromDateTime;
     final border = isMessageBySender
-        ? outgoingChatBubbleConfig?.border
-        : inComingChatBubbleConfig?.border;
-    final isSelectable = featureActiveConfig?.enableTextSelection ?? false;
+        ? outgoingBubbleStyle?.border
+        : incomingBubbleStyle?.border;
+    final isSelectable = features?.enableTextSelection ?? false;
     final textSelectionConfig = isMessageBySender
-        ? outgoingChatBubbleConfig?.textSelectionConfig
-        : inComingChatBubbleConfig?.textSelectionConfig;
+        ? outgoingBubbleStyle?.textSelectionConfig
+        : incomingBubbleStyle?.textSelectionConfig;
     final extractedUrls = message.urls;
     final timestampStyle = (textTheme.bodySmall ?? const TextStyle())
         .copyWith(
@@ -120,8 +119,8 @@ class TextMessageView extends StatelessWidget {
     // (see MessageStatusIndicator).
     final showInBubbleReceipt = InBubbleTimeAndReceipt.shouldShowReceipt(
       isMessageBySender: isMessageBySender,
-      outgoingChatBubbleConfig: outgoingChatBubbleConfig,
-      featureActiveConfig: featureActiveConfig,
+      outgoingBubbleStyle: outgoingBubbleStyle,
+      features: features,
     );
     // Built here, not inside the highlight builder, so a highlight change does
     // not rebuild it (or re-measure the text).
@@ -164,7 +163,7 @@ class TextMessageView extends StatelessWidget {
                       // receiptsBuilderVisibility, the animation type
                       // and a custom receiptsBuilder.
                       showReceipt: showInBubbleReceipt,
-                      outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+                      outgoingBubbleStyle: outgoingBubbleStyle,
                     ),
                   ],
                 );
@@ -181,7 +180,7 @@ class TextMessageView extends StatelessWidget {
                     timeStyle: timestampStyle,
                     showTime: showTimeInChatBubble,
                     showReceipt: showInBubbleReceipt,
-                    outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+                    outgoingBubbleStyle: outgoingBubbleStyle,
                   ),
                 ],
               );
@@ -216,8 +215,8 @@ class TextMessageView extends StatelessWidget {
               border: border,
               borderRadius: _borderRadius(textMessage, showTimeInChatBubble),
               boxShadow: isMessageBySender
-                  ? outgoingChatBubbleConfig?.boxShadow
-                  : inComingChatBubbleConfig?.boxShadow,
+                  ? outgoingBubbleStyle?.boxShadow
+                  : incomingBubbleStyle?.boxShadow,
             ),
             child: child,
           ),
@@ -234,32 +233,32 @@ class TextMessageView extends StatelessWidget {
   }
 
   EdgeInsetsGeometry? get _padding => isMessageBySender
-      ? outgoingChatBubbleConfig?.padding
-      : inComingChatBubbleConfig?.padding;
+      ? outgoingBubbleStyle?.padding
+      : incomingBubbleStyle?.padding;
 
   EdgeInsetsGeometry? get _margin => isMessageBySender
-      ? outgoingChatBubbleConfig?.margin
-      : inComingChatBubbleConfig?.margin;
+      ? outgoingBubbleStyle?.margin
+      : incomingBubbleStyle?.margin;
 
-  LinkPreviewConfiguration? get _linkPreviewConfig => isMessageBySender
-      ? outgoingChatBubbleConfig?.linkPreviewConfig
-      : inComingChatBubbleConfig?.linkPreviewConfig;
+  LinkPreviewConfig? get _linkPreviewConfig => isMessageBySender
+      ? outgoingBubbleStyle?.linkPreviewConfig
+      : incomingBubbleStyle?.linkPreviewConfig;
 
   TextStyle? get _textStyle => isMessageBySender
-      ? outgoingChatBubbleConfig?.textStyle
-      : inComingChatBubbleConfig?.textStyle;
+      ? outgoingBubbleStyle?.textStyle
+      : incomingBubbleStyle?.textStyle;
 
   TextStyle? get _messageTimeTextStyle => isMessageBySender
-      ? outgoingChatBubbleConfig?.messageTimeTextStyle
-      : inComingChatBubbleConfig?.messageTimeTextStyle;
+      ? outgoingBubbleStyle?.messageTimeTextStyle
+      : incomingBubbleStyle?.messageTimeTextStyle;
 
   BorderRadiusGeometry _borderRadius(
     String message,
     bool showTimeInChatBubble,
   ) {
     final config = isMessageBySender
-        ? outgoingChatBubbleConfig
-        : inComingChatBubbleConfig;
+        ? outgoingBubbleStyle
+        : incomingBubbleStyle;
     if (config?.borderRadius != null) return config!.borderRadius!;
 
     final r =
@@ -267,13 +266,12 @@ class TextMessageView extends StatelessWidget {
         ? replyBorderRadius1
         : replyBorderRadius2;
 
-    final groupingEnabled = featureActiveConfig?.enableMessageGrouping ?? true;
+    final groupingEnabled = features?.enableMessageGrouping ?? true;
     final standalone = isFirstInGroup && isLastInGroup;
     if (!groupingEnabled || standalone) return BorderRadius.circular(r);
 
     final small =
-        (featureActiveConfig?.chainedCornerRadius ??
-                (r * messageGroupCornerRadiusFactor))
+        (features?.chainedCornerRadius ?? (r * messageGroupCornerRadiusFactor))
             .clamp(0.0, r);
 
     // Sender → reduce only right-side corners (avatar is on the right).
@@ -298,8 +296,8 @@ class TextMessageView extends StatelessWidget {
   }
 
   Color get _color => isMessageBySender
-      ? outgoingChatBubbleConfig?.color ?? Colors.purple
-      : inComingChatBubbleConfig?.color ?? Colors.grey.shade500;
+      ? outgoingBubbleStyle?.color ?? Colors.purple
+      : incomingBubbleStyle?.color ?? Colors.grey.shade500;
 
   /// Whether [messageText] fits on one line next to the time (and the
   /// clock/tick) inside [maxContentWidth].

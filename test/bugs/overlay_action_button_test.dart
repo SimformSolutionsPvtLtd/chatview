@@ -22,15 +22,15 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.hasMessages,
-            featureActiveConfig: const FeatureActiveConfig(),
-            sendMessageConfig: SendMessageConfiguration(
-              textFieldConfig: TextFieldConfiguration(
+            features: const ChatViewFeatures(),
+            messageInputConfig: MessageInputConfig(
+              textFieldConfig: TextFieldConfig(
                 leadingActions: (_, _) => [
                   OverlayActionButton(
                     icon: const Icon(Icons.add),
                     actions: [
                       for (var i = 0; i < optionCount; i++)
-                        OverlayActionWidget(
+                        PlusMenuAction(
                           icon: Icon(
                             Icons.photo,
                             key: i == 0 ? const Key('option') : null,

@@ -23,7 +23,7 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../models/config_models/chat_view/message_input/overlay_action_widget.dart';
+import '../../models/config_models/chat_view/message_input/plus_menu_action.dart';
 
 /// The row of options shown above the plus icon.
 class PlusMenu extends StatelessWidget {
@@ -46,7 +46,7 @@ class PlusMenu extends StatelessWidget {
   final Animation<double> opacity;
   final Animation<Offset> position;
   final bool isLeading;
-  final List<OverlayActionWidget> options;
+  final List<PlusMenuAction> options;
   final ReplyMessage? replyMessage;
   final VoidCallback onDismiss;
 

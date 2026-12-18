@@ -24,8 +24,8 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
-import '../../models/config_models/chat_view/chat_bubble.dart';
-import '../../models/config_models/chat_view/feature_active_config.dart';
+import '../../models/config_models/chat_view/bubble/chat_bubble_style.dart';
+import '../../models/config_models/chat_view/chat_view_features.dart';
 import '../../values/enumeration.dart';
 import '../sending_animation/sending_message_animating_widget.dart';
 
@@ -38,7 +38,7 @@ class InBubbleTimeAndReceipt extends StatelessWidget {
     required this.timeStyle,
     required this.showTime,
     required this.showReceipt,
-    required this.outgoingChatBubbleConfig,
+    required this.outgoingBubbleStyle,
     super.key,
   });
 
@@ -55,21 +55,21 @@ class InBubbleTimeAndReceipt extends StatelessWidget {
   final bool showReceipt;
 
   /// Outgoing bubble config that provides the receipts settings.
-  final ChatBubble? outgoingChatBubbleConfig;
+  final ChatBubbleStyle? outgoingBubbleStyle;
 
   /// Whether the clock/tick is drawn inside the bubble for these settings.
   ///
   /// Honors the receiptsBuilderVisibility feature flag. A custom
-  /// `ReceiptsWidgetConfig.receiptsBuilder` replaces it, in which case it is
+  /// `ReceiptsConfig.receiptsBuilder` replaces it, in which case it is
   /// rendered next to the bubble by `MessageStatusIndicator` instead.
   static bool shouldShowReceipt({
     required bool isMessageBySender,
-    required ChatBubble? outgoingChatBubbleConfig,
-    required FeatureActiveConfig? featureActiveConfig,
+    required ChatBubbleStyle? outgoingBubbleStyle,
+    required ChatViewFeatures? features,
   }) {
-    final config = outgoingChatBubbleConfig?.receiptsWidgetConfig;
+    final config = outgoingBubbleStyle?.receiptsConfig;
     return isMessageBySender &&
-        (featureActiveConfig?.receiptsBuilderVisibility ?? true) &&
+        (features?.receiptsBuilderVisibility ?? true) &&
         config?.receiptsBuilder == null &&
         (config?.sendingAnimationType.isClockToTick ?? false);
   }
@@ -95,9 +95,7 @@ class InBubbleTimeAndReceipt extends StatelessWidget {
               status,
               type: SendingMessageAnimationType.clockToTick,
               color:
-                  outgoingChatBubbleConfig
-                      ?.receiptsWidgetConfig
-                      ?.sendingIndicatorColor ??
+                  outgoingBubbleStyle?.receiptsConfig?.sendingIndicatorColor ??
                   timeStyle.color,
             ),
           ),

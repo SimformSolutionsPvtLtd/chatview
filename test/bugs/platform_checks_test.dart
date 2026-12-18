@@ -58,10 +58,10 @@ void main() {
       body: ChatView(
         chatController: chatController,
         chatViewState: ChatViewState.noData,
-        sendMessageConfig: SendMessageConfiguration(
+        messageInputConfig: MessageInputConfig(
           textFieldConfig: enabled == null
               ? null
-              : TextFieldConfiguration(enabled: enabled),
+              : TextFieldConfig(enabled: enabled),
         ),
       ),
     ),

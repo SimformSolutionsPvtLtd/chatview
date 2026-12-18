@@ -75,22 +75,19 @@ class _ChatListWidgetState extends State<ChatListWidget> {
   ScrollController get scrollController => chatController.scrollController;
 
   late ChatViewProvider _provider;
-  FeatureActiveConfig? featureActiveConfig;
+  ChatViewFeatures? features;
   ChatUser? currentUser;
 
-  bool get isPaginationEnabled =>
-      featureActiveConfig?.enablePagination ?? false;
+  bool get isPaginationEnabled => features?.enablePagination ?? false;
 
   /// Returns true when the swipe-to-see-time gesture should be active.
   ///
-  /// [FeatureActiveConfig.showTimeInChatBubble] and [FeatureActiveConfig.enableSwipeToSeeTime]
-  /// are mutually exclusive — the [FeatureActiveConfig] assert already prevents
+  /// [ChatViewFeatures.showTimeInChatBubble] and [ChatViewFeatures.enableSwipeToSeeTime]
+  /// are mutually exclusive — the [ChatViewFeatures] assert already prevents
   /// both being true simultaneously.
   bool get _resolveSwipeToSeeTime {
-    final showTimeInChatBubble =
-        featureActiveConfig?.showTimeInChatBubble ?? false;
-    return !showTimeInChatBubble &&
-        (featureActiveConfig?.enableSwipeToSeeTime ?? true);
+    final showTimeInChatBubble = features?.showTimeInChatBubble ?? false;
+    return !showTimeInChatBubble && (features?.enableSwipeToSeeTime ?? true);
   }
 
   @override
@@ -103,7 +100,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _provider = ChatViewProvider.of(context);
-    featureActiveConfig = _provider.featureActiveConfig;
+    features = _provider.features;
     currentUser = _provider.chatController.currentUser;
   }
 
@@ -119,7 +116,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
       assignReplyMessage: widget.assignReplyMessage,
       onChatListTap: _onChatListTap,
       onChatBubbleLongPress: (yCoordinate, xCoordinate, message) {
-        if (featureActiveConfig?.enableReactionPopup ?? false) {
+        if (features?.enableReactionPopup ?? false) {
           _provider
             ..reactionPopupKey.currentState?.refreshWidget(
               message: message,
@@ -128,7 +125,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
             )
             ..showPopUp.value = true;
         }
-        if (featureActiveConfig?.enableReplySnackBar ?? false) {
+        if (features?.enableReplySnackBar ?? false) {
           _showReplyPopup(
             message: message,
             sentByCurrentUser: message.sentBy == currentUser?.id,
@@ -151,7 +148,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
     required Message message,
     required bool sentByCurrentUser,
   }) {
-    final replyPopup = chatListConfig.replyPopupConfig;
+    final replyPopup = chatListConfig.messageActionsPopupConfig;
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
@@ -180,7 +177,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
                       },
                 onReplyTap: () {
                   widget.assignReplyMessage(message);
-                  if (featureActiveConfig?.enableReactionPopup ?? false) {
+                  if (features?.enableReactionPopup ?? false) {
                     _provider.showPopUp.value = false;
                   }
                   ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -189,7 +186,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
                 onEditTap:
                     (!sentByCurrentUser ||
                         !message.messageType.isText ||
-                        !(featureActiveConfig?.enableMessageEditing ?? true) ||
+                        !(features?.enableMessageEditing ?? true) ||
                         (widget.assignEditMessage == null &&
                             replyPopup?.onEditTap == null))
                     ? null
@@ -200,9 +197,9 @@ class _ChatListWidgetState extends State<ChatListWidget> {
       );
   }
 
-  void _handleEditTap(Message message, ReplyPopupConfiguration? replyPopup) {
+  void _handleEditTap(Message message, MessageActionsPopupConfig? replyPopup) {
     widget.assignEditMessage?.call(message);
-    if (featureActiveConfig?.enableReactionPopup ?? false) {
+    if (features?.enableReactionPopup ?? false) {
       _provider.showPopUp.value = false;
     }
     ScaffoldMessenger.of(context).hideCurrentSnackBar();

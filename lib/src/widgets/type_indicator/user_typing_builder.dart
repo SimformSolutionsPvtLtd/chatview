@@ -1,7 +1,7 @@
 import 'package:chatview_utils/chatview_utils.dart' show Constants;
 import 'package:flutter/widgets.dart';
 
-import '../../models/config_models/chat_view/profile_circle_configuration.dart';
+import '../../models/config_models/chat_view/bubble/message_avatar_config.dart';
 import '../common/profile_circle.dart';
 
 class UserTypingBuilder extends StatelessWidget {
@@ -15,7 +15,7 @@ class UserTypingBuilder extends StatelessWidget {
 
   final Widget bubble;
   final Animation<double> animation;
-  final ProfileCircleConfiguration? profileConfig;
+  final MessageAvatarConfig? profileConfig;
   final bool showProfileCircle;
 
   @override

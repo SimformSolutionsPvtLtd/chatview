@@ -44,7 +44,7 @@ Future<void> _mount(
           chatViewState: ChatViewState.hasMessages,
           onEditTap: onEditTap,
           onSendTap: onSendTap,
-          featureActiveConfig: const FeatureActiveConfig(
+          features: const ChatViewFeatures(
             enableMessageEditing: true,
           ),
         ),

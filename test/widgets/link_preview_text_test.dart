@@ -23,7 +23,7 @@ void main() {
         extractedUrls: urls,
         onLinkTap: onLinkTap,
         normalTextStyle: normalTextStyle,
-        linkPreviewConfig: LinkPreviewConfiguration(linkStyle: linkStyle),
+        linkPreviewConfig: LinkPreviewConfig(linkStyle: linkStyle),
       ),
     ),
   );

@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../extensions/extensions.dart';
-import '../../../models/config_models/chat_view/message/image_message_configuration.dart';
+import '../../../values/typedefs.dart';
 import '../../../utils/local_file/local_file.dart';
 import '../../../utils/package_strings.dart';
 

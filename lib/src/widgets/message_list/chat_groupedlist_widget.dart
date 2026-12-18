@@ -28,8 +28,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/feature_active_config.dart';
-import '../../models/config_models/chat_view/message/message_list_configuration.dart';
+import '../../models/config_models/chat_view/chat_view_features.dart';
+import '../../models/config_models/chat_view/message_list/chat_background_config.dart';
 import '../../values/enumeration.dart';
 import '../../values/typedefs.dart';
 import '../chat_bubble/chat_bubble_widget.dart';
@@ -104,11 +104,11 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
   Timer? _clearHighlightTimer;
   final ValueNotifier<UniqueKey> _listKey = ValueNotifier(UniqueKey());
 
-  FeatureActiveConfig? featureActiveConfig;
+  ChatViewFeatures? features;
 
   ChatController? chatController;
 
-  ChatBackgroundConfiguration get chatBackgroundConfig =>
+  ChatBackgroundConfig get chatBackgroundConfig =>
       chatListConfig.chatBackgroundConfig;
 
   final Map<String, GlobalKey> _messageKeys = {};
@@ -128,8 +128,7 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
   /// subscription would otherwise show the loader until the next event.
   MessageTimeline? _initialTimeline;
 
-  bool get isPaginationEnabled =>
-      featureActiveConfig?.enablePagination ?? false;
+  bool get isPaginationEnabled => features?.enablePagination ?? false;
 
   ValueListenable<bool>? get typingIndicatorNotifier =>
       chatController?.typingIndicatorNotifier;
@@ -138,7 +137,7 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final provider = ChatViewProvider.of(context);
-    featureActiveConfig = provider.featureActiveConfig;
+    features = provider.features;
     chatController = provider.chatController
       ..registerListViewReset(() => _listKey.value = UniqueKey());
     _syncTimelineAdapter();
@@ -159,7 +158,7 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
       sortEnable: config.sortEnable,
       sorter: config.messageSorter ?? _newestFirst,
       order: config.groupedListOrder,
-      enableSeparator: featureActiveConfig?.enableChatSeparator ?? false,
+      enableSeparator: features?.enableChatSeparator ?? false,
     );
     if (adapter == _timelineAdapter) {
       // Only the sorter can differ. Keep the adapter, its stream and the list
@@ -207,8 +206,7 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                   const CircularProgressIndicator.adaptive(),
             );
           } else {
-            final enableSeparator =
-                featureActiveConfig?.enableChatSeparator ?? false;
+            final enableSeparator = features?.enableChatSeparator ?? false;
             final timeline = snapshot.data!;
             final messages = _messages = timeline.messages;
             final messageSeparator = timeline.separators;
@@ -302,11 +300,11 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                 index - (separatorCounts[index] ?? 0);
                             final message = messages[newIndex];
 
-                            final enableScrollToRepliedMsg =
+                            final enableScrollToRepliedMessage =
                                 chatListConfig
                                     .repliedMessageConfig
-                                    ?.repliedMsgAutoScrollConfig
-                                    .enableScrollToRepliedMsg ??
+                                    ?.repliedMessageScrollConfig
+                                    .enableScrollToRepliedMessage ??
                                 false;
                             // ListView is reversed: index 0 = newest (bottom).
                             // isLastInGroup  → avatar shown (newest in group, visually bottom).
@@ -348,8 +346,8 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                 slideAnimation: slideAnimation,
                                 isFirstInGroup: isFirstInGroup,
                                 isLastInGroup: isLastInGroup,
-                                enableScrollToRepliedMsg:
-                                    enableScrollToRepliedMsg,
+                                enableScrollToRepliedMessage:
+                                    enableScrollToRepliedMessage,
                                 isLastMessage:
                                     chatController
                                         ?.initialMessageList
@@ -377,7 +375,7 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                   // bubble while its signature is unchanged.
                                   onSwipe: (swiped) =>
                                       widget.assignReplyMessage(swiped),
-                                  onReplyTap: enableScrollToRepliedMsg
+                                  onReplyTap: enableScrollToRepliedMessage
                                       ? (id) => _onReplyTap(id, _messages)
                                       : null,
                                   isFirstInGroup: isFirstInGroup,
@@ -449,7 +447,7 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
       if (repliedMsgConfig == null) {
         throw Exception(
           'Please provide [loadOldReplyMessage] callback in '
-          '[RepliedMessageConfiguration] to load old messages.',
+          '[RepliedMessageConfig] to load old messages.',
         );
       }
 
@@ -511,23 +509,23 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
       return;
     }
 
-    final repliedMsgAutoScrollConfig =
-        chatListConfig.repliedMessageConfig?.repliedMsgAutoScrollConfig;
+    final repliedMessageScrollConfig =
+        chatListConfig.repliedMessageConfig?.repliedMessageScrollConfig;
     final highlightDuration =
-        repliedMsgAutoScrollConfig?.highlightDuration ??
+        repliedMessageScrollConfig?.highlightDuration ??
         const Duration(milliseconds: 300);
 
     // Scrolls to replied message and highlights
     await Scrollable.ensureVisible(
       repliedMsgState.context,
-      curve: repliedMsgAutoScrollConfig?.highlightScrollCurve ?? Curves.easeIn,
+      curve: repliedMessageScrollConfig?.highlightScrollCurve ?? Curves.easeIn,
       duration: highlightDuration,
       // This value will make widget to be in center when auto scrolled.
-      alignment: repliedMsgAutoScrollConfig?.alignment ?? 0.5,
+      alignment: repliedMessageScrollConfig?.alignment ?? 0.5,
     );
     if (!mounted) return;
 
-    if (repliedMsgAutoScrollConfig?.enableHighlightRepliedMsg ?? false) {
+    if (repliedMessageScrollConfig?.enableHighlightRepliedMessage ?? false) {
       _replyId.value = id;
       _clearHighlightTimer?.cancel();
       _clearHighlightTimer = Timer(
@@ -547,8 +545,8 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
   }
 
   bool _isSameGroup(Message a, Message b) {
-    if (!(featureActiveConfig?.enableMessageGrouping ?? true)) return false;
-    final threshold = featureActiveConfig?.messageGroupingThresholdMinutes ?? 1;
+    if (!(features?.enableMessageGrouping ?? true)) return false;
+    final threshold = features?.messageGroupingThresholdMinutes ?? 1;
     return a.sentBy == b.sentBy &&
         a.createdAt.difference(b.createdAt).inMinutes.abs() < threshold;
   }

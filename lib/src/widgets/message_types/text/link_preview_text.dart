@@ -21,7 +21,7 @@ class LinkPreviewText extends StatefulWidget {
   final List<String> extractedUrls;
 
   /// Provides configuration of chat bubble appearance when link/URL is passed
-  final LinkPreviewConfiguration? linkPreviewConfig;
+  final LinkPreviewConfig? linkPreviewConfig;
 
   /// Callback when a link is tapped.
   final ValueSetter<String> onLinkTap;

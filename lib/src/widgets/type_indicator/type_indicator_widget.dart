@@ -24,7 +24,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/chat_bubble.dart';
 import '../../models/config_models/chat_view/profile_circle_configuration.dart';
 import '../../models/config_models/chat_view/type_indicator/type_indicator_configuration.dart';
@@ -148,9 +148,8 @@ class _TypingIndicatorState extends State<TypingIndicator>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (chatViewIW != null) {
-      profileCircleConfiguration = chatViewIW!.profileCircleConfiguration;
-    }
+    profileCircleConfiguration = ChatViewProvider.of(context)
+        .profileCircleConfiguration;
   }
 
   @override

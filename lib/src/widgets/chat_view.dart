@@ -24,7 +24,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../chatview.dart';
 import '../extensions/extensions.dart';
-import '../inherited_widgets/chat_view_inherited_widget.dart';
+import '../inherited_widgets/chat_view_provider.dart';
 import '../inherited_widgets/configurations_inherited_widgets.dart';
 import '../inherited_widgets/suggestions_config_inherited_widget.dart';
 import '../utils/timeago/timeago.dart';
@@ -197,7 +197,7 @@ class _ChatViewState extends State<ChatView> {
 
   late GlobalKey chatTextFieldViewKey;
 
-  // Created once here, not in ChatViewInheritedWidget, which is rebuilt (and
+  // Created once here, not in ChatViewProvider, which is rebuilt (and
   // would reset them) every time the host rebuilds ChatView.
   final ValueNotifier<bool> _showPopUp = ValueNotifier(false);
   final ValueNotifier<double> _chatTextFieldHeight = ValueNotifier(0);
@@ -235,11 +235,12 @@ class _ChatViewState extends State<ChatView> {
   @override
   Widget build(BuildContext context) {
     final imageUrl = chatBackgroundConfig.backgroundImage;
-    return ChatViewInheritedWidget(
+    return ChatViewProvider(
       chatController: chatController,
       featureActiveConfig: featureActiveConfig,
       profileCircleConfiguration: widget.profileCircleConfig,
       chatTextFieldViewKey: chatTextFieldViewKey,
+      locale: PackageStrings.currentLocale,
       showPopUp: _showPopUp,
       chatTextFieldHeight: _chatTextFieldHeight,
       reactionPopupKey: _reactionPopupKey,
@@ -371,10 +372,10 @@ class _ChatViewState extends State<ChatView> {
                 ),
                 if (featureActiveConfig.enableReactionPopup)
                   ValueListenableBuilder<bool>(
-                    valueListenable: context.chatViewIW!.showPopUp,
+                    valueListenable: _showPopUp,
                     builder: (_, showPopupValue, child) {
                       return ReactionPopup(
-                        key: context.chatViewIW!.reactionPopupKey,
+                        key: _reactionPopupKey,
                         onTap: () => _onChatListTap(context),
                         showPopUp: showPopupValue,
                       );
@@ -395,7 +396,7 @@ class _ChatViewState extends State<ChatView> {
       // changes, so every text field focus would rebuild the whole chat.
       FocusManager.instance.primaryFocus?.unfocus();
     }
-    context.chatViewIW?.showPopUp.value = false;
+    _showPopUp.value = false;
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
   }
 

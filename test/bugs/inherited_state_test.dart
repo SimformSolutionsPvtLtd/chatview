@@ -1,5 +1,5 @@
 import 'package:chatview/chatview.dart';
-import 'package:chatview/src/inherited_widgets/chat_view_inherited_widget.dart';
+import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
 import 'package:chatview/src/utils/constants/constants.dart' show heart;
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
 import 'package:chatview/src/widgets/reactions/reaction_popup.dart';
@@ -51,8 +51,8 @@ void main() {
     await tester.pumpWidget(host(controller, (s) => rebuildHost = s));
     await tester.pumpAndSettle();
 
-    ChatViewInheritedWidget inherited() =>
-        tester.widget(find.byType(ChatViewInheritedWidget));
+    ChatViewProvider inherited() =>
+        tester.widget(find.byType(ChatViewProvider));
 
     final before = inherited();
     before.showPopUp.value = true;
@@ -104,8 +104,8 @@ void main() {
     final controller = newController();
     await tester.pumpWidget(host(controller, (_) {}));
     await tester.pumpAndSettle();
-    final inherited = tester.widget<ChatViewInheritedWidget>(
-      find.byType(ChatViewInheritedWidget),
+    final inherited = tester.widget<ChatViewProvider>(
+      find.byType(ChatViewProvider),
     );
 
     await tester.pumpWidget(const SizedBox());
@@ -143,9 +143,7 @@ void main() {
     await tester.pumpAndSettle();
     // On the fixed code this is a no-op, the popup is still open.
     tester
-            .widget<ChatViewInheritedWidget>(
-              find.byType(ChatViewInheritedWidget),
-            )
+            .widget<ChatViewProvider>(find.byType(ChatViewProvider))
             .showPopUp
             .value =
         true;
@@ -207,7 +205,7 @@ void main() {
             .bottom;
 
     double fieldHeight() => tester
-        .widget<ChatViewInheritedWidget>(find.byType(ChatViewInheritedWidget))
+        .widget<ChatViewProvider>(find.byType(ChatViewProvider))
         .chatTextFieldViewKey
         .currentContext!
         .size!

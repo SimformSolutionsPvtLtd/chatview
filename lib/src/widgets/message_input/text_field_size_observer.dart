@@ -33,8 +33,8 @@ import '../../extensions/extensions.dart';
 /// Example: typing a fourth line grows the field from 66 to 114, so the list's
 /// bottom padding becomes 114 and the last message stays above the field.
 ///
-/// [child] must hold the `chatTextFieldViewKey` of the `ChatViewInheritedWidget`,
-/// that key is what gets measured.
+/// [child] must hold the `chatTextFieldViewKey` of the `ChatViewProvider`, that
+/// key is what gets measured.
 class TextFieldSizeObserver extends StatefulWidget {
   const TextFieldSizeObserver({required this.child, super.key});
 

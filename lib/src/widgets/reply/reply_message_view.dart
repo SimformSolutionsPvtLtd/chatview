@@ -1,7 +1,7 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/models.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/package_strings.dart';
@@ -41,9 +41,8 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
   ChatUser? currentUser;
 
   ChatUser? get repliedUser => replyMessage.value.replyTo.isNotEmpty
-      ? context.chatViewIW?.chatController.getUserFromId(
-          replyMessage.value.replyTo,
-        )
+      ? ChatViewProvider.of(context).chatController
+            .getUserFromId(replyMessage.value.replyTo)
       : null;
 
   String get _replyTo => replyMessage.value.replyTo == currentUser?.id
@@ -59,9 +58,7 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (chatViewIW != null) {
-      currentUser = chatViewIW!.chatController.currentUser;
-    }
+    currentUser = ChatViewProvider.of(context).chatController.currentUser;
   }
 
   @override

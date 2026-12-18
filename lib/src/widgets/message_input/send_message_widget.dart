@@ -24,6 +24,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/message/message_configuration.dart';
 import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
 import '../../utils/constants/constants.dart';
@@ -99,14 +100,13 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (chatViewIW != null) {
-      currentUser = chatViewIW!.chatController.currentUser;
-    }
+    currentUser = ChatViewProvider.of(context).chatController.currentUser;
   }
 
   @override
   Widget build(BuildContext context) {
     final isCustomTextField = widget.sendMessageBuilder != null;
+    final provider = ChatViewProvider.of(context);
     final scrollToBottomButtonConfig =
         chatListConfig.scrollToBottomButtonConfig;
     return Align(
@@ -116,7 +116,7 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
               child: Builder(
                 // Assign the key only when using a custom text field to measure its height,
                 // to preventing overlap with the message list.
-                key: chatViewIW?.chatTextFieldViewKey,
+                key: provider.chatTextFieldViewKey,
                 builder: (context) =>
                     widget.sendMessageBuilder?.call(_replyMessage) ??
                     const SizedBox.shrink(),
@@ -149,10 +149,9 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (chatViewIW
-                                ?.featureActiveConfig
-                                .enableScrollToBottomButton ??
-                            true)
+                        if (provider
+                            .featureActiveConfig
+                            .enableScrollToBottomButton)
                           Align(
                             alignment:
                                 scrollToBottomButtonConfig
@@ -168,7 +167,7 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                           ),
                         TextFieldSizeObserver(
                           child: Padding(
-                            key: chatViewIW?.chatTextFieldViewKey,
+                            key: provider.chatTextFieldViewKey,
                             padding: EdgeInsets.fromLTRB(
                               bottomPadding4,
                               bottomPadding4,

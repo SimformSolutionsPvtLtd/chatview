@@ -24,6 +24,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/message_input/reply_suggestions_config.dart';
 
 class SuggestionItem extends StatelessWidget {
@@ -41,7 +42,7 @@ class SuggestionItem extends StatelessWidget {
       onTap: () {
         suggestionsConfig.onTap?.call(suggestionItemData);
         if (suggestionsConfig.autoDismissOnSelection) {
-          context.chatViewIW?.chatController.removeReplySuggestions();
+          ChatViewProvider.of(context).chatController.removeReplySuggestions();
         }
       },
       child: Container(

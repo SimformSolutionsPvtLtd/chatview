@@ -24,6 +24,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../inherited_widgets/configurations_inherited_widgets.dart';
 import '../../models/config_models/chat_view/feature_active_config.dart';
 import '../../values/typedefs.dart';
@@ -107,11 +108,10 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _cachedChatListConfig = null; // config may have changed; re-read lazily
-    if (chatViewIW != null) {
-      featureActiveConfig = chatViewIW!.featureActiveConfig;
-      chatController = chatViewIW!.chatController;
-      currentUser = chatController?.currentUser;
-    }
+    final provider = ChatViewProvider.of(context);
+    featureActiveConfig = provider.featureActiveConfig;
+    chatController = provider.chatController;
+    currentUser = chatController?.currentUser;
     _updateIsOutsideBubbleEmoji();
   }
 

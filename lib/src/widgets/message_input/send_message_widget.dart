@@ -29,13 +29,11 @@ import '../../models/config_models/chat_view/message/message_configuration.dart'
 import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
 import '../../utils/constants/constants.dart';
 import '../../values/typedefs.dart';
-import '../message_list/scroll_to_bottom_button.dart';
 import '../reply/reply_message_view.dart';
 import 'chatui_textfield.dart';
 import 'edit_message_view.dart';
 import 'message_editor_controller.dart';
 import 'selected_image_view_widget.dart';
-import 'text_field_size_observer.dart';
 
 class SendMessageWidget extends StatefulWidget {
   const SendMessageWidget({
@@ -87,130 +85,83 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final isCustomTextField = widget.sendMessageBuilder != null;
-    final provider = ChatViewProvider.of(context);
-    final scrollToBottomButtonConfig =
-        chatListConfig.scrollToBottomButtonConfig;
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: isCustomTextField
-          ? TextFieldSizeObserver(
-              child: Column(
-                // Assign the key only when using a custom text field to measure its height,
-                // to prevent overlap with the message list.
-                key: provider.chatTextFieldViewKey,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // The default preview is laid out to sit under
-                  // ChatUITextField, so above a custom text field only a
-                  // custom replyMessageBuilder is shown.
-                  if (widget.replyMessageBuilder != null)
-                    ReplyMessageView(
-                      sendMessageConfig: widget.sendMessageConfig,
-                      messageConfig: widget.messageConfig,
-                      builder: widget.replyMessageBuilder,
-                    ),
-                  // Keeps a tall custom text field within the chat area.
-                  Flexible(
-                    child: ValueListenableBuilder<ReplyMessage>(
-                      valueListenable: _editor.replyMessage,
-                      builder: (_, replyMessage, _) =>
-                          widget.sendMessageBuilder?.call(replyMessage) ??
-                          const SizedBox.shrink(),
-                    ),
-                  ),
-                ],
-              ),
-            )
-          : SizedBox(
-              width: context.screenSize.width,
-              child: Stack(
-                children: [
-                  // This has been added to prevent messages from being
-                  // displayed below the text field
-                  // when the user scrolls the message list.
-                  Positioned(
-                    right: 0,
-                    left: 0,
-                    bottom: 0,
-                    child: Container(
-                      height:
-                          context.screenSize.height /
-                          (defaultTargetPlatform.isNativeIOS ? 24 : 28),
-                      color:
-                          chatListConfig.chatBackgroundConfig.backgroundColor ??
-                          Colors.white,
-                    ),
-                  ),
-                  Positioned(
-                    right: 0,
-                    left: 0,
-                    bottom: 0,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (provider
-                            .featureActiveConfig
-                            .enableScrollToBottomButton)
-                          Align(
-                            alignment:
-                                scrollToBottomButtonConfig
-                                    ?.alignment
-                                    ?.alignment ??
-                                Alignment.bottomCenter,
-                            child: Padding(
-                              padding:
-                                  scrollToBottomButtonConfig?.padding ??
-                                  EdgeInsets.zero,
-                              child: const ScrollToBottomButton(),
-                            ),
-                          ),
-                        TextFieldSizeObserver(
-                          child: Padding(
-                            key: provider.chatTextFieldViewKey,
-                            padding: EdgeInsets.fromLTRB(
-                              bottomPadding4,
-                              bottomPadding4,
-                              bottomPadding4,
-                              _bottomPadding,
-                            ),
-                            child: Stack(
-                              alignment: Alignment.bottomCenter,
-                              children: [
-                                ReplyMessageView(
-                                  sendMessageConfig: widget.sendMessageConfig,
-                                  messageConfig: widget.messageConfig,
-                                  builder: widget.replyMessageBuilder,
-                                ),
-                                EditMessageView(
-                                  sendMessageConfig: widget.sendMessageConfig,
-                                ),
-                                if (widget
-                                    .sendMessageConfig
-                                    .shouldSendImageWithText)
-                                  SelectedImageViewWidget(
-                                    sendMessageConfig: widget.sendMessageConfig,
-                                  ),
-                                ChatUITextField(
-                                  focusNode: _editor.focusNode,
-                                  textEditingController:
-                                      _editor.textEditingController,
-                                  onPressed: _onPressed,
-                                  sendMessageConfig: widget.sendMessageConfig,
-                                  onRecordingComplete: _onRecordingComplete,
-                                  onImageSelected: (imagePath, _) =>
-                                      widget.onImageSelected(imagePath),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+    if (widget.sendMessageBuilder case final builder?) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // The default preview is laid out to sit under ChatUITextField, so
+          // above a custom text field only a custom replyMessageBuilder is
+          // shown.
+          if (widget.replyMessageBuilder != null)
+            ReplyMessageView(
+              sendMessageConfig: widget.sendMessageConfig,
+              messageConfig: widget.messageConfig,
+              builder: widget.replyMessageBuilder,
             ),
+          // Keeps a tall custom text field within the chat area.
+          Flexible(
+            child: ValueListenableBuilder<ReplyMessage>(
+              valueListenable: _editor.replyMessage,
+              builder: (_, replyMessage, _) => builder(replyMessage),
+            ),
+          ),
+        ],
+      );
+    }
+    return SizedBox(
+      width: double.infinity,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          // Keeps messages from showing below the text field when the user
+          // scrolls the message list.
+          Positioned(
+            right: 0,
+            left: 0,
+            bottom: 0,
+            child: Container(
+              height:
+                  context.screenSize.height /
+                  (defaultTargetPlatform.isNativeIOS ? 24 : 28),
+              color:
+                  chatListConfig.chatBackgroundConfig.backgroundColor ??
+                  Colors.white,
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              bottomPadding4,
+              bottomPadding4,
+              bottomPadding4,
+              _bottomPadding,
+            ),
+            child: Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                ReplyMessageView(
+                  sendMessageConfig: widget.sendMessageConfig,
+                  messageConfig: widget.messageConfig,
+                  builder: widget.replyMessageBuilder,
+                ),
+                EditMessageView(sendMessageConfig: widget.sendMessageConfig),
+                if (widget.sendMessageConfig.shouldSendImageWithText)
+                  SelectedImageViewWidget(
+                    sendMessageConfig: widget.sendMessageConfig,
+                  ),
+                ChatUITextField(
+                  focusNode: _editor.focusNode,
+                  textEditingController: _editor.textEditingController,
+                  onPressed: _onPressed,
+                  sendMessageConfig: widget.sendMessageConfig,
+                  onRecordingComplete: _onRecordingComplete,
+                  onImageSelected: (imagePath, _) =>
+                      widget.onImageSelected(imagePath),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 

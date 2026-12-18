@@ -54,7 +54,6 @@ const BorderRadius textFieldBorderRadius = BorderRadius.all(
   Radius.circular(27),
 );
 const String defaultChatSeparatorDatePattern = 'MMM dd, yyyy';
-const double defaultChatTextFieldHeight = 10;
 const Color primaryColor = Color(0xffEE5366);
 const String defaultDateFormat = 'dd/MM/yyyy';
 const double userAvatarRadius = 24;

@@ -1,11 +1,13 @@
 import 'package:chatview/chatview.dart';
-import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
+import 'package:chatview/src/widgets/message_input/send_message_widget.dart';
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
+import 'package:chatview/src/widgets/message_list/scroll_to_bottom_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The message list reserves bottom padding equal to the text field's height.
-/// It must follow the field as it grows and shrinks while typing.
+/// It must follow the field as it grows and shrinks while typing, in the same
+/// frame, and so must the scroll-to-bottom button above the field.
 void main() {
   Future<void> mount(
     WidgetTester tester, {
@@ -30,7 +32,9 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.hasMessages,
-            featureActiveConfig: const FeatureActiveConfig(),
+            featureActiveConfig: const FeatureActiveConfig(
+              enableScrollToBottomButton: true,
+            ),
             sendMessageBuilder: sendMessageBuilder,
           ),
         ),
@@ -52,12 +56,8 @@ void main() {
               as EdgeInsets)
           .bottom;
 
-  double fieldHeight(WidgetTester tester) => tester
-      .widget<ChatViewProvider>(find.byType(ChatViewProvider))
-      .chatTextFieldViewKey
-      .currentContext!
-      .size!
-      .height;
+  double fieldHeight(WidgetTester tester) =>
+      tester.getSize(find.byType(SendMessageWidget)).height;
 
   testWidgets('padding follows the default text field while typing', (
     tester,
@@ -67,12 +67,13 @@ void main() {
     expect(single, fieldHeight(tester));
 
     await tester.enterText(find.byType(TextField), 'one\ntwo\nthree\nfour');
-    await tester.pumpAndSettle();
+    // One frame: the padding must not lag the field by a frame.
+    await tester.pump();
     expect(fieldHeight(tester), greaterThan(single), reason: 'field grew');
     expect(
       bottomPadding(tester),
       fieldHeight(tester),
-      reason: 'padding did not follow the grown field',
+      reason: 'padding did not follow the grown field in the same frame',
     );
 
     await tester.enterText(find.byType(TextField), '');
@@ -92,13 +93,15 @@ void main() {
     expect(single, fieldHeight(tester));
 
     await tester.enterText(find.byType(TextField), 'one\ntwo\nthree\nfour');
-    await tester.pumpAndSettle();
+    // One frame: the padding must not lag the field by a frame.
+    await tester.pump();
     expect(fieldHeight(tester), greaterThan(single), reason: 'field grew');
     expect(
       bottomPadding(tester),
       fieldHeight(tester),
-      reason: 'padding did not follow the grown custom field',
+      reason: 'padding did not follow the grown custom field in the same frame',
     );
+    await tester.pumpAndSettle();
   });
 
   testWidgets('padding follows the field when a reply preview appears', (
@@ -118,5 +121,28 @@ void main() {
       fieldHeight(tester),
       reason: 'padding did not follow the reply preview',
     );
+  });
+
+  testWidgets('scroll-to-bottom button stays right above the growing field', (
+    tester,
+  ) async {
+    await mount(tester);
+    double buttonBottom() =>
+        tester.getBottomLeft(find.byType(ScrollToBottomButton)).dy;
+    double fieldTop() => tester.getTopLeft(find.byType(SendMessageWidget)).dy;
+
+    final singleLineTop = fieldTop();
+    expect(buttonBottom(), singleLineTop);
+
+    await tester.enterText(find.byType(TextField), 'one\ntwo\nthree\nfour');
+    // One frame: the button must not lag the field by a frame.
+    await tester.pump();
+    expect(fieldTop(), lessThan(singleLineTop), reason: 'field grew');
+    expect(
+      buttonBottom(),
+      fieldTop(),
+      reason: 'button did not follow the grown field in the same frame',
+    );
+    await tester.pumpAndSettle();
   });
 }

@@ -53,6 +53,7 @@
 * **Feat**: [502](https://github.com/SimformSolutionsPvtLtd/chatview/pull/502) :sparkles: `ChatView` and `ChatList` use the added locale (`PackageStrings.addLocaleObject`) that matches the app's locale, or English when none matches, until `PackageStrings.setLocale` is called. **Note:** an app that adds a locale without calling `setLocale` now switches to it on devices in that locale. The locale is shared by the whole app, so chats under different locales overwrite each other.
 * **Refactor**: [503](https://github.com/SimformSolutionsPvtLtd/chatview/pull/503) :recycle: `ChatView` shares its state with its widgets through one internal provider that also carries the current `ChatViewLocale`, so messages, reactions and status labels update when the app's locale changes.
 * **Breaking**: [504](https://github.com/SimformSolutionsPvtLtd/chatview/pull/504) :recycle: `EditMessageView` and `EditMessageViewState` are no longer exported. The built-in message input still shows the editing header; a custom `sendMessageBuilder` shows its own. `ChatView.getReplyMessage` returns an empty `ReplyMessage` instead of `null` when the text field is off.
+* **Perf**: [505](https://github.com/SimformSolutionsPvtLtd/chatview/pull/505) :zap: `ChatView` lays out the message list and the text field with `CustomMultiChildLayout`, so the list's bottom padding follows the text field's height in the same frame instead of one frame later.
 
 ## 3.1.0
 

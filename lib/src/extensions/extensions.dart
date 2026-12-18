@@ -28,7 +28,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
-import '../inherited_widgets/chat_view_provider.dart';
 import '../inherited_widgets/configurations_inherited_widgets.dart';
 import '../inherited_widgets/suggestions_config_inherited_widget.dart';
 import '../models/config_models/chat_list/list_type_indicator_config.dart';
@@ -46,7 +45,8 @@ import '../widgets/common/profile_image_widget.dart';
 ///
 /// An [Expando] holds its keys weakly, unlike a `Map`: when a message is no
 /// longer used, it and its URLs are freed. A `Map` would keep them forever.
-final Expando<List<String>> _urlsByMessage = Expando('urlsByMessage');
+@visibleForTesting
+final Expando<List<String>> urlsByMessage = Expando('urlsByMessage');
 
 /// Extension for DateTime to get specific formats of dates and time.
 extension TimeDifference on DateTime {
@@ -340,29 +340,6 @@ extension BuildContextExtension on BuildContext {
   double widthFraction({double sizeFraction = 1}) =>
       screenSize.width * sizeFraction;
 
-  /// This method calculates and updates the height of the chat text field.
-  /// It retrieves the height from the current context and updates the
-  /// `chatTextFieldHeight` in the `ChatViewProvider`.
-  void calculateAndUpdateTextFieldHeight() {
-    if (!mounted) return;
-    // Update the chat text field height based on the current context size.
-    ChatViewProvider.of(this).chatTextFieldHeight.value = textFieldHeight;
-  }
-
-  /// This getter will provide the height of the text field from the
-  /// current context if available, otherwise it will return the
-  /// default height of the text field.
-  ///
-  /// **Note**: Make sure the `chatTextFieldViewKey` is assigned to retrieve
-  /// actual height of text field.
-  double get textFieldHeight =>
-      ChatViewProvider.of(this)
-          .chatTextFieldViewKey
-          .currentContext
-          ?.size
-          ?.height ??
-      defaultChatTextFieldHeight;
-
   ReplySuggestionsConfig? get suggestionsConfig =>
       mounted ? SuggestionsConfigIW.of(this)?.suggestionsConfig : null;
 
@@ -576,5 +553,5 @@ extension MessageUrls on Message {
   /// message.copyWith(message: 'no link').urls; // a new message: [], runs again
   /// ```
   List<String> get urls =>
-      _urlsByMessage[this] ??= List.unmodifiable(message.extractedUrls);
+      urlsByMessage[this] ??= List.unmodifiable(message.extractedUrls);
 }

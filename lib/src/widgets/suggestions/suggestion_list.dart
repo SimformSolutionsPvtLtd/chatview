@@ -29,6 +29,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/message_input/suggestion_list_config.dart';
 import '../../utils/constants/constants.dart';
 import 'suggestion_item.dart';
@@ -51,6 +52,14 @@ class _SuggestionListState extends State<SuggestionList>
   /// widget lookup on every tick.
   ValueListenable<List<SuggestionItemData>>? _newSuggestions;
 
+  late ChatController _chatController;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _chatController = ChatViewProvider.of(context).chatController;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -60,8 +69,8 @@ class _SuggestionListState extends State<SuggestionList>
       vsync: this,
     )..addStatusListener(_clearSuggestionsOnCollapse);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _newSuggestions = chatViewIW?.chatController.newSuggestions
-        ?..addListener(animateSuggestionList);
+      _newSuggestions = _chatController.newSuggestions
+        ..addListener(animateSuggestionList);
     });
   }
 
@@ -94,20 +103,18 @@ class _SuggestionListState extends State<SuggestionList>
   @override
   void activate() {
     super.activate();
-    _newSuggestions = chatViewIW?.chatController.newSuggestions
-      ?..addListener(animateSuggestionList);
+    _newSuggestions = _chatController.newSuggestions
+      ..addListener(animateSuggestionList);
   }
 
   void animateSuggestionList() {
-    final newSuggestions = chatViewIW?.chatController.newSuggestions;
-    if (newSuggestions != null) {
-      isSuggestionListEmpty = newSuggestions.value.isEmpty;
-      // Keep the old items while the list collapses; show new ones at once.
-      if (!isSuggestionListEmpty) _setSuggestions(newSuggestions.value);
-      unawaited(
-        isSuggestionListEmpty ? _controller.reverse() : _controller.forward(),
-      );
-    }
+    final newSuggestions = _chatController.newSuggestions;
+    isSuggestionListEmpty = newSuggestions.value.isEmpty;
+    // Keep the old items while the list collapses; show new ones at once.
+    if (!isSuggestionListEmpty) _setSuggestions(newSuggestions.value);
+    unawaited(
+      isSuggestionListEmpty ? _controller.reverse() : _controller.forward(),
+    );
   }
 
   @override

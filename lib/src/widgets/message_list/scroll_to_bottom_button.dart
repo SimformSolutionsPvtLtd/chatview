@@ -24,6 +24,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/message/scroll_to_bottom_button_config.dart';
 
 class ScrollToBottomButton extends StatefulWidget {
@@ -36,21 +37,25 @@ class ScrollToBottomButton extends StatefulWidget {
 class ScrollToBottomButtonState extends State<ScrollToBottomButton> {
   bool isButtonVisible = false;
 
-  /// The controller our scroll listener is on. Kept because `chatViewIW` is
-  /// null in [dispose], and the controller can change (a chat switch).
+  /// The controller our scroll listener is on. Kept because the provider
+  /// cannot be read in [dispose], and the controller can change (a chat
+  /// switch).
   ScrollController? _scrollController;
+
+  late ChatController _chatController;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final scrollController = chatViewIW?.chatController.scrollController;
+    _chatController = ChatViewProvider.of(context).chatController;
+    final scrollController = _chatController.scrollController;
     // Same controller: the listener is already added.
     if (scrollController == _scrollController) return;
     // The ChatView got another controller (a chat switch): leave the old one,
     // then listen to the new one.
     _scrollController?.removeListener(_updateScrollButtonVisibility);
     _scrollController = scrollController
-      ?..addListener(_updateScrollButtonVisibility);
+      ..addListener(_updateScrollButtonVisibility);
   }
 
   @override
@@ -71,7 +76,7 @@ class ScrollToBottomButtonState extends State<ScrollToBottomButton> {
             child: InkWell(
               onTap: () => _onScrollTap(
                 config: scrollToBottomButtonConfig,
-                chatController: chatViewIW?.chatController,
+                chatController: _chatController,
               ),
               child: Container(
                 decoration: BoxDecoration(
@@ -116,8 +121,7 @@ class ScrollToBottomButtonState extends State<ScrollToBottomButton> {
   void _updateScrollButtonVisibility() {
     if (!mounted) return;
 
-    final currentOffset =
-        chatViewIW?.chatController.scrollController.offset ?? 0;
+    final currentOffset = _scrollController?.offset ?? 0;
     final buttonDisplayOffset =
         chatListConfig.scrollToBottomButtonConfig?.buttonDisplayOffset ?? 300;
 

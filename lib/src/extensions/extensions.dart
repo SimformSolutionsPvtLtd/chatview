@@ -28,7 +28,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
-import '../inherited_widgets/chat_view_inherited_widget.dart';
+import '../inherited_widgets/chat_view_provider.dart';
 import '../inherited_widgets/configurations_inherited_widgets.dart';
 import '../inherited_widgets/suggestions_config_inherited_widget.dart';
 import '../models/config_models/chat_list/list_type_indicator_config.dart';
@@ -315,9 +315,6 @@ extension type const TypingStatusConfigExtension(TypingStatusConfig config) {
 
 /// Extension on State for accessing inherited widget.
 extension StatefulWidgetExtension on State {
-  ChatViewInheritedWidget? get chatViewIW =>
-      context.mounted ? ChatViewInheritedWidget.of(context) : null;
-
   ReplySuggestionsConfig? get suggestionsConfig => context.mounted
       ? SuggestionsConfigIW.of(context)?.suggestionsConfig
       : null;
@@ -345,11 +342,11 @@ extension BuildContextExtension on BuildContext {
 
   /// This method calculates and updates the height of the chat text field.
   /// It retrieves the height from the current context and updates the
-  /// `chatTextFieldHeight` in the `ChatViewInheritedWidget`.
+  /// `chatTextFieldHeight` in the `ChatViewProvider`.
   void calculateAndUpdateTextFieldHeight() {
     if (!mounted) return;
     // Update the chat text field height based on the current context size.
-    chatViewIW?.chatTextFieldHeight.value = textFieldHeight;
+    ChatViewProvider.of(this).chatTextFieldHeight.value = textFieldHeight;
   }
 
   /// This getter will provide the height of the text field from the
@@ -359,11 +356,12 @@ extension BuildContextExtension on BuildContext {
   /// **Note**: Make sure the `chatTextFieldViewKey` is assigned to retrieve
   /// actual height of text field.
   double get textFieldHeight =>
-      chatViewIW?.chatTextFieldViewKey.currentContext?.size?.height ??
+      ChatViewProvider.of(this)
+          .chatTextFieldViewKey
+          .currentContext
+          ?.size
+          ?.height ??
       defaultChatTextFieldHeight;
-
-  ChatViewInheritedWidget? get chatViewIW =>
-      mounted ? ChatViewInheritedWidget.of(this) : null;
 
   ReplySuggestionsConfig? get suggestionsConfig =>
       mounted ? SuggestionsConfigIW.of(this)?.suggestionsConfig : null;

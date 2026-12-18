@@ -4,6 +4,8 @@ import 'package:chatview/src/widgets/reactions/reaction_popup.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/chat_view_provider_host.dart';
+
 /// A pop-up built already showing must open with the configured
 /// `animationDuration`, not the 180ms default.
 void main() {
@@ -11,14 +13,16 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(
-        home: ConfigurationsInheritedWidget(
-          chatBackgroundConfig: ChatBackgroundConfiguration(),
-          reactionPopupConfig: ReactionPopupConfiguration(
-            animationDuration: Duration(seconds: 1),
-          ),
-          child: Stack(
-            children: [ReactionPopup(onTap: _noop, showPopUp: true)],
+      const ChatViewProviderHost(
+        child: MaterialApp(
+          home: ConfigurationsInheritedWidget(
+            chatBackgroundConfig: ChatBackgroundConfiguration(),
+            reactionPopupConfig: ReactionPopupConfiguration(
+              animationDuration: Duration(seconds: 1),
+            ),
+            child: Stack(
+              children: [ReactionPopup(onTap: _noop, showPopUp: true)],
+            ),
           ),
         ),
       ),

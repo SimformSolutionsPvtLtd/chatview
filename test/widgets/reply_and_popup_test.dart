@@ -1,5 +1,5 @@
 import 'package:chatview/chatview.dart';
-import 'package:chatview/src/inherited_widgets/chat_view_inherited_widget.dart';
+import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
 import 'package:chatview/src/widgets/reply/reply_message_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -114,9 +114,9 @@ void main() {
     expect(find.text('👍'), findsOneWidget);
 
     // Hide, then show again without a new long-press, so no message is set.
-    final showPopUp = ChatViewInheritedWidget.of(
+    final showPopUp = ChatViewProvider.of(
       tester.element(find.byType(ChatGroupedListWidget)),
-    )!.showPopUp;
+    ).showPopUp;
     showPopUp.value = false;
     await tester.pump();
     showPopUp.value = true;

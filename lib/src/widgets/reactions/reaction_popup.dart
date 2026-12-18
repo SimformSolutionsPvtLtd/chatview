@@ -26,6 +26,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/reactions/reaction_popup_configuration.dart';
 import 'emoji_row.dart';
 import 'reaction_popup_background.dart';
@@ -94,10 +95,8 @@ class ReactionPopupState extends State<ReactionPopup>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (chatViewIW != null) {
-      chatController = chatViewIW!.chatController;
-      currentUser = chatController?.currentUser;
-    }
+    chatController = ChatViewProvider.of(context).chatController;
+    currentUser = chatController?.currentUser;
     _animationController.duration =
         reactionPopupConfig?.animationDuration ?? _defaultDuration;
     // Started here, not in initState, so a pop-up built already showing uses
@@ -158,7 +157,12 @@ class ReactionPopupState extends State<ReactionPopup>
       setState(() {
         final yPosition =
             yCoordinate -
-            (chatViewIW!.reactionPopupKey.currentContext?.size?.height ?? 0);
+            (ChatViewProvider.of(context)
+                    .reactionPopupKey
+                    .currentContext
+                    ?.size
+                    ?.height ??
+                0);
         _message = message;
         _xCoordinate = xCoordinate;
         _yCoordinate = yPosition < 0 ? 0 : yPosition;

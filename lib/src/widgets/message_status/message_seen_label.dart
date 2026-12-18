@@ -23,7 +23,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
-import '../../inherited_widgets/chat_view_inherited_widget.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/chat_bubble.dart';
 import '../../utils/constants/constants.dart';
 import 'message_last_seen_ago.dart';
@@ -57,10 +57,9 @@ class MessageSeenLabel extends StatelessWidget {
         final showSeen =
             controller?.initialMessageList.lastOrNull?.id == message.id &&
             status.isRead &&
-            (ChatViewInheritedWidget.of(context)
-                    ?.featureActiveConfig
-                    .lastSeenAgoBuilderVisibility ??
-                true);
+            ChatViewProvider.of(context)
+                .featureActiveConfig
+                .lastSeenAgoBuilderVisibility;
         return AnimatedSwitcher(
           duration: seenAppearanceAnimationDuration,
           switchInCurve: seenAppearanceAnimationCurve,

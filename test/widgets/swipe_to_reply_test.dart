@@ -2,6 +2,8 @@ import 'package:chatview/src/widgets/reply/swipe_to_reply.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/chat_view_provider_host.dart';
+
 /// Swiping a bubble towards the reply side moves it up to 50px, fires
 /// `onSwipe` once at the limit and eases it back on release.
 void main() {
@@ -13,18 +15,20 @@ void main() {
     required VoidCallback onSwipe,
     bool isMessageByCurrentUser = true,
   }) => tester.pumpWidget(
-    MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: SwipeToReply(
-            onSwipe: onSwipe,
-            isMessageByCurrentUser: isMessageByCurrentUser,
-            // Coloured so it takes part in hit testing, like a real bubble.
-            child: const SizedBox(
-              key: bubble,
-              width: 200,
-              height: 40,
-              child: ColoredBox(color: Colors.blue),
+    ChatViewProviderHost(
+      child: MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SwipeToReply(
+              onSwipe: onSwipe,
+              isMessageByCurrentUser: isMessageByCurrentUser,
+              // Coloured so it takes part in hit testing, like a real bubble.
+              child: const SizedBox(
+                key: bubble,
+                width: 200,
+                height: 40,
+                child: ColoredBox(color: Colors.blue),
+              ),
             ),
           ),
         ),

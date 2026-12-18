@@ -1,5 +1,5 @@
 import 'package:chatview/chatview.dart';
-import 'package:chatview/src/inherited_widgets/chat_view_inherited_widget.dart';
+import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -57,9 +57,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(separatorBuilds, greaterThan(0));
 
-    final showPopUp = ChatViewInheritedWidget.of(
+    final showPopUp = ChatViewProvider.of(
       tester.element(find.byType(ChatGroupedListWidget)),
-    )!.showPopUp;
+    ).showPopUp;
 
     final buildsBefore = separatorBuilds;
     showPopUp.value = true;

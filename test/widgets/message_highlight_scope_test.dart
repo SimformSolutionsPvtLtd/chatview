@@ -6,6 +6,8 @@ import 'package:chatview/src/widgets/message_types/image/image_message_view.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/chat_view_provider_host.dart';
+
 void main() {
   testWidgets('moving the highlight rebuilds only the two messages involved', (
     tester,
@@ -163,19 +165,21 @@ void main() {
 
     Future<void> mount(WidgetTester tester, Message message) =>
         tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: MessageHighlightScope(
-                id: message.id,
-                highlightedId: highlightedId,
-                child: MessageContent(
-                  message: message,
-                  isMessageBySender: false,
-                  isOutsideBubbleEmoji: false,
-                  highlightColor: highlightColor,
-                  highlightScale: 1.5,
-                  isFirstInGroup: true,
-                  isLastInGroup: true,
+          ChatViewProviderHost(
+            child: MaterialApp(
+              home: Scaffold(
+                body: MessageHighlightScope(
+                  id: message.id,
+                  highlightedId: highlightedId,
+                  child: MessageContent(
+                    message: message,
+                    isMessageBySender: false,
+                    isOutsideBubbleEmoji: false,
+                    highlightColor: highlightColor,
+                    highlightScale: 1.5,
+                    isFirstInGroup: true,
+                    isLastInGroup: true,
+                  ),
                 ),
               ),
             ),

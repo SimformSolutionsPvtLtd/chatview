@@ -518,26 +518,18 @@ extension PlatformExtension on TargetPlatform {
 }
 
 extension CupertinoContextMenuActionExtension on CupertinoContextMenuAction {
-  PopupMenuItem<T> toPopUpMenuItem<T>({
-    T? value,
-    Color? errorColor,
-  }) => PopupMenuItem<T>(
-    value: value,
-    onTap: onPressed,
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (trailingIcon case final icon?) ...[
-          Icon(icon, size: 18, color: isDestructiveAction ? errorColor : null),
-          const SizedBox(width: 8),
-        ],
-        Flexible(
-          child: DefaultTextStyle.merge(
-            child: child,
-            style: isDestructiveAction ? TextStyle(color: errorColor) : null,
+  MenuItemButton toMenuItemButton({Color? errorColor}) => MenuItemButton(
+    onPressed: onPressed,
+    leadingIcon: trailingIcon == null
+        ? null
+        : Icon(
+            trailingIcon,
+            size: 18,
+            color: isDestructiveAction ? errorColor : null,
           ),
-        ),
-      ],
+    child: DefaultTextStyle.merge(
+      child: child,
+      style: isDestructiveAction ? TextStyle(color: errorColor) : null,
     ),
   );
 }

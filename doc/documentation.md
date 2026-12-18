@@ -1317,6 +1317,28 @@ Android voice message waveforms now look about 1.4× taller. `audio_waveforms` 3
 Android decodes 8-bit, 16-bit and float audio samples ([#512](https://github.com/SimformSolutionsPvtLtd/audio_waveforms/issues/512)),
 which used to draw them too short, so they now match the audio. iOS and macOS are unchanged.
 
+### Chat list menu on web and desktop
+
+The chat list's web/desktop menu now uses `MenuAnchor`. Style it with `menuTheme`/`menuButtonTheme`
+instead of `popupMenuTheme`:
+
+```dart
+MaterialApp(
+  theme: ThemeData(
+    menuTheme: const MenuThemeData(
+      style: MenuStyle(
+        padding: WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 8)),
+      ),
+    ),
+    menuButtonTheme: MenuButtonThemeData(
+      style: MenuItemButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+    ),
+  ),
+)
+```
+
 ## Migration Guide for ChatView 3.0.0
 This guide will help you migrate your code from previous versions of ChatView to version 3.0.0.
 

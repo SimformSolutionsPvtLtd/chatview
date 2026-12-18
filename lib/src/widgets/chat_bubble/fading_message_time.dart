@@ -23,12 +23,13 @@ import 'package:flutter/widgets.dart';
 
 import '../../utils/constants/constants.dart';
 import '../message_status/message_time_widget.dart';
+import 'reveal_progress.dart';
 
 /// The message time shown behind a bubble while it is swiped aside.
 ///
 /// It fades in as the messages slide: invisible at rest, fully visible once
-/// they have slid [timeRevealDistance]. Only this widget rebuilds on each swipe
-/// frame, not the message list.
+/// they have slid [timeRevealDistance]. Nothing rebuilds on a swipe frame,
+/// only the time is repainted.
 ///
 /// Example: with a [timeRevealDistance] of 120, a slide of `Offset(-60, 0)`
 /// shows the time at 50% opacity.
@@ -52,28 +53,21 @@ class FadingMessageTime extends StatelessWidget {
   final bool isCurrentUser;
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: slideAnimation,
-    child: Align(
-      alignment: Alignment.centerRight,
-      child: MessageTimeWidget(
-        messageTime: messageTime,
-        isCurrentUser: isCurrentUser,
+  Widget build(BuildContext context) => Positioned.fill(
+    // Repaints on each swipe frame, it never rebuilds. Fully faded out, it
+    // paints nothing and leaves the semantics tree. It never takes taps meant
+    // for the bubble it sits on.
+    child: IgnorePointer(
+      child: FadeTransition(
+        opacity: RevealProgress(slideAnimation),
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: MessageTimeWidget(
+            messageTime: messageTime,
+            isCurrentUser: isCurrentUser,
+          ),
+        ),
       ),
     ),
-    builder: (_, child) {
-      final progress = (-slideAnimation.value.dx / timeRevealDistance).clamp(
-        0.0,
-        1.0,
-      );
-      return Visibility(
-        visible: progress > 0,
-        // Opacity goes inside Positioned, which must stay directly under
-        // the Stack.
-        child: Positioned.fill(
-          child: Opacity(opacity: progress, child: child),
-        ),
-      );
-    },
   );
 }

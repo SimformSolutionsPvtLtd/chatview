@@ -31,6 +31,7 @@ import '../utils/timeago/timeago.dart';
 import '../values/custom_time_messages.dart';
 import '../values/enumeration.dart';
 import 'common/chatview_state_widget.dart';
+import 'message_input/message_editor_controller.dart';
 import 'message_input/send_message_widget.dart';
 import 'message_list/chat_list_widget.dart';
 import 'reactions/reaction_popup.dart';
@@ -154,26 +155,23 @@ class ChatView extends StatefulWidget {
   /// Provides a configuration for scroll to bottom button config
   final ScrollToBottomButtonConfig? scrollToBottomButtonConfig;
 
-  static void closeReplyMessageView(BuildContext context) {
-    final state = context.findAncestorStateOfType<_ChatViewState>();
+  /// Closes the reply and edit previews of the message input of the
+  /// [ChatView] above [context].
+  static void closeReplyMessageView(BuildContext context) =>
+      _editorOf(context)?.close();
 
+  /// The message the message input of the [ChatView] above [context] replies
+  /// to.
+  static ReplyMessage? getReplyMessage(BuildContext context) =>
+      _editorOf(context)?.replyMessage.value;
+
+  static MessageEditorController? _editorOf(BuildContext context) {
+    final provider = context.getInheritedWidgetOfExactType<ChatViewProvider>();
     assert(
-      state != null,
-      'ChatViewState not found. Make sure to use correct context that contains the ChatViewState',
+      provider != null,
+      'ChatView not found. Make sure to use a context below the ChatView',
     );
-
-    state?.replyMessageViewClose();
-  }
-
-  static ReplyMessage? getReplyMessage(BuildContext context) {
-    final state = context.findAncestorStateOfType<_ChatViewState>();
-
-    assert(
-      state != null,
-      'ChatViewState not found. Make sure to use correct context that contains the ChatViewState',
-    );
-
-    return state?._sendMessageKey.currentState?.replyMessage;
+    return provider?.editor;
   }
 
   /// Adds [imagePath] to the image preview above the text field, to be sent
@@ -198,10 +196,10 @@ class ChatView extends StatefulWidget {
 
     assert(
       state != null,
-      'ChatViewState not found. Make sure to use correct context that contains the ChatViewState',
+      'ChatView not found. Make sure to use a context below the ChatView',
     );
 
-    state?._sendMessageKey.currentState?.handleImageSelection(imagePath);
+    state?._handleImageSelection(imagePath);
   }
 
   @override
@@ -209,8 +207,6 @@ class ChatView extends StatefulWidget {
 }
 
 class _ChatViewState extends State<ChatView> {
-  final GlobalKey<SendMessageWidgetState> _sendMessageKey = GlobalKey();
-
   ChatController get chatController => widget.chatController;
 
   ChatBackgroundConfiguration get chatBackgroundConfig =>
@@ -227,6 +223,7 @@ class _ChatViewState extends State<ChatView> {
 
   // Created once here, not in ChatViewProvider, which is rebuilt (and
   // would reset them) every time the host rebuilds ChatView.
+  final _editor = MessageEditorController();
   final ValueNotifier<bool> _showPopUp = ValueNotifier(false);
   final ValueNotifier<double> _chatTextFieldHeight = ValueNotifier(0);
   final GlobalKey<ReactionPopupState> _reactionPopupKey = GlobalKey();
@@ -268,6 +265,7 @@ class _ChatViewState extends State<ChatView> {
       featureActiveConfig: featureActiveConfig,
       profileCircleConfiguration: widget.profileCircleConfig,
       chatTextFieldViewKey: chatTextFieldViewKey,
+      editor: _editor,
       locale: PackageStrings.currentLocale,
       showPopUp: _showPopUp,
       chatTextFieldHeight: _chatTextFieldHeight,
@@ -353,8 +351,10 @@ class _ChatViewState extends State<ChatView> {
                                   loadingWidget: widget.loadingWidget,
                                   onChatListTap: widget.onChatListTap,
                                   assignReplyMessage: (message) =>
-                                      _sendMessageKey.currentState
-                                          ?.assignReplyMessage(message),
+                                      _editor.reply(
+                                        message,
+                                        chatController.currentUser,
+                                      ),
                                   // Only wire assignEditMessage when the built-in
                                   // SendMessageWidget is active. When a custom
                                   // sendMessageBuilder is provided, the caller is
@@ -363,31 +363,16 @@ class _ChatViewState extends State<ChatView> {
                                   assignEditMessage:
                                       widget.sendMessageBuilder == null &&
                                           widget.onEditTap != null
-                                      ? (message) => _sendMessageKey
-                                            .currentState
-                                            ?.assignEditMessage(message)
+                                      ? _editor.edit
                                       : null,
                                 ),
                               ),
                             if (featureActiveConfig.enableTextField)
                               SendMessageWidget(
-                                key: _sendMessageKey,
                                 sendMessageBuilder: widget.sendMessageBuilder,
                                 sendMessageConfig: widget.sendMessageConfig,
-                                onSendTap:
-                                    (message, replyMessage, messageType) {
-                                      if (context
-                                              .suggestionsConfig
-                                              ?.autoDismissOnSelection ??
-                                          true) {
-                                        chatController.removeReplySuggestions();
-                                      }
-                                      _onSendTap(
-                                        message,
-                                        replyMessage,
-                                        messageType,
-                                      );
-                                    },
+                                onSendTap: _onSendTap,
+                                onImageSelected: _handleImageSelection,
                                 onEditTap: widget.onEditTap,
                                 messageConfig: widget.messageConfig,
                                 replyMessageBuilder: widget.replyMessageBuilder,
@@ -433,16 +418,38 @@ class _ChatViewState extends State<ChatView> {
     ReplyMessage replyMessage,
     MessageType messageType,
   ) {
+    if (widget.replySuggestionsConfig?.autoDismissOnSelection ?? true) {
+      chatController.removeReplySuggestions();
+    }
     if (widget.sendMessageBuilder == null) {
       widget.onSendTap?.call(message, replyMessage, messageType);
     }
     chatController.scrollToLastMessage();
   }
 
-  void replyMessageViewClose() => _sendMessageKey.currentState?.onCloseTap();
+  /// Adds a picked image to the preview above the text field, or sends it right
+  /// away when [SendMessageConfiguration.shouldSendImageWithText] is false.
+  void _handleImageSelection(String imagePath) {
+    // Only the built-in text field shows the preview and sends images.
+    if (imagePath.isEmpty ||
+        !featureActiveConfig.enableTextField ||
+        widget.sendMessageBuilder != null) {
+      return;
+    }
+    if (widget.sendMessageConfig.shouldSendImageWithText) {
+      _editor
+        ..addImage(imagePath)
+        ..focusNode.requestFocus();
+      return;
+    }
+    _onSendTap(imagePath, _editor.replyMessage.value, MessageType.image);
+    // Clears the reply and hides its preview.
+    _editor.replyMessage.value = const ReplyMessage();
+  }
 
   @override
   void dispose() {
+    _editor.dispose();
     _showPopUp.dispose();
     _chatTextFieldHeight.dispose();
     super.dispose();

@@ -1417,6 +1417,52 @@ Android voice message waveforms now look about 1.4× taller. `audio_waveforms` 3
 Android decodes 8-bit, 16-bit and float audio samples ([#512](https://github.com/SimformSolutionsPvtLtd/audio_waveforms/issues/512)),
 which used to draw them too short, so they now match the audio. iOS and macOS are unchanged.
 
+### Chat list menu on web and desktop
+
+The chat list's web/desktop menu now uses `MenuAnchor`. `popupMenuTheme` no longer styles it, and
+it is a little more compact by default. Move that styling to `menuTheme`/`menuButtonTheme`:
+
+**Before (3.x):**
+```dart
+MaterialApp(
+  theme: ThemeData(
+    popupMenuTheme: PopupMenuThemeData(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      textStyle: const TextStyle(fontSize: 14),
+      menuPadding: const EdgeInsets.symmetric(vertical: 8),
+    ),
+  ),
+)
+```
+
+**After (4.0.0):**
+```dart
+MaterialApp(
+  theme: ThemeData(
+    // The menu: background, shape and padding.
+    menuTheme: MenuThemeData(
+      style: MenuStyle(
+        backgroundColor: const WidgetStatePropertyAll(Colors.white),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(vertical: 8),
+        ),
+      ),
+    ),
+    // Each item: text style and padding.
+    menuButtonTheme: MenuButtonThemeData(
+      style: MenuItemButton.styleFrom(
+        textStyle: const TextStyle(fontSize: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+    ),
+  ),
+)
+```
+
 ## Migration Guide for ChatView 3.0.0
 This guide will help you migrate your code from previous versions of ChatView to version 3.0.0.
 

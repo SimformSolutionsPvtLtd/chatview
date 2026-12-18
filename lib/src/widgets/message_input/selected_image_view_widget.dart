@@ -1,10 +1,8 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
 import '../../utils/constants/constants.dart';
+import '../../utils/local_file/local_file.dart';
 
 class SelectedImageViewWidget extends StatefulWidget {
   const SelectedImageViewWidget({required this.sendMessageConfig, super.key});
@@ -64,17 +62,10 @@ class SelectedImageViewWidgetState extends State<SelectedImageViewWidget> {
                               widget.sendMessageConfig?.imageBorderRadius ?? 12,
                             ),
                           ),
-                          // Image.file is not supported on Flutter Web.
-                          // Consider using either Image.asset or Image.network instead.
-                          child: kIsWeb
-                              ? Image.network(
-                                  imagePath,
-                                  height: mqSize.height * 0.125,
-                                )
-                              : Image.file(
-                                  File(imagePath),
-                                  height: mqSize.height * 0.125,
-                                ),
+                          child: Image(
+                            image: localImage(imagePath),
+                            height: mqSize.height * 0.125,
+                          ),
                         ),
                         Positioned(
                           right: -10,

@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
@@ -8,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../extensions/extensions.dart';
 import '../../../models/config_models/chat_view/message/image_message_configuration.dart';
 import '../../../utils/constants/constants.dart';
+import '../../../utils/local_file/local_file.dart';
 
 class AdaptiveImage extends StatelessWidget {
   const AdaptiveImage({
@@ -54,17 +54,11 @@ class AdaptiveImage extends StatelessWidget {
             _buildError(context, error),
       );
     } else {
-      return kIsWeb
-          ? Image.network(
-              imageUrl,
-              fit: fit,
-              errorBuilder: (context, error, _) => _buildError(context, error),
-            )
-          : Image.file(
-              File(imageUrl),
-              fit: fit,
-              errorBuilder: (context, error, _) => _buildError(context, error),
-            );
+      return Image(
+        image: localImage(imageUrl),
+        fit: fit,
+        errorBuilder: (context, error, _) => _buildError(context, error),
+      );
     }
   }
 

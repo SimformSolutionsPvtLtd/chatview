@@ -1,31 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/local_file/local_file.dart';
 
-class SelectedImageViewWidget extends StatefulWidget {
+class SelectedImageViewWidget extends StatelessWidget {
   const SelectedImageViewWidget({required this.sendMessageConfig, super.key});
 
   /// Provides configuration for selected image view appearance.
   final SendMessageConfiguration? sendMessageConfig;
 
   @override
-  State<SelectedImageViewWidget> createState() =>
-      SelectedImageViewWidgetState();
-}
-
-class SelectedImageViewWidgetState extends State<SelectedImageViewWidget> {
-  ValueNotifier<List<String>> selectedImages = ValueNotifier<List<String>>([]);
-
-  @override
   Widget build(BuildContext context) {
     final mqSize = MediaQuery.sizeOf(context);
+    final editor = ChatViewProvider.of(context).editor;
+    final onImageRemove = editor.removeImage;
     return ValueListenableBuilder<List<String>>(
-      valueListenable: selectedImages,
+      valueListenable: editor.selectedImages,
       builder: (context, images, child) {
-        if (widget.sendMessageConfig?.selectedImageViewBuilder != null) {
-          return widget.sendMessageConfig?.selectedImageViewBuilder?.call(
+        if (sendMessageConfig?.selectedImageViewBuilder != null) {
+          return sendMessageConfig?.selectedImageViewBuilder?.call(
                 images,
                 onImageRemove,
               ) ??
@@ -48,18 +43,18 @@ class SelectedImageViewWidgetState extends State<SelectedImageViewWidget> {
                 final imagePath = images[index];
                 return SizedBox(
                   height:
-                      widget.sendMessageConfig?.selectedImageViewHeight ??
+                      sendMessageConfig?.selectedImageViewHeight ??
                       mqSize.height / 6,
                   child: Container(
                     margin:
-                        widget.sendMessageConfig?.selectedImageMargin ??
+                        sendMessageConfig?.selectedImageMargin ??
                         const EdgeInsets.symmetric(horizontal: 10),
                     child: Stack(
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.all(
                             Radius.circular(
-                              widget.sendMessageConfig?.imageBorderRadius ?? 12,
+                              sendMessageConfig?.imageBorderRadius ?? 12,
                             ),
                           ),
                           child: Image(
@@ -72,16 +67,13 @@ class SelectedImageViewWidgetState extends State<SelectedImageViewWidget> {
                           top: -10,
                           child: IconButton(
                             iconSize:
-                                widget.sendMessageConfig?.removeImageIconSize ??
-                                18,
+                                sendMessageConfig?.removeImageIconSize ?? 18,
                             icon:
-                                widget.sendMessageConfig?.removeImageIcon ??
+                                sendMessageConfig?.removeImageIcon ??
                                 Icon(
                                   Icons.cancel,
                                   color:
-                                      widget
-                                          .sendMessageConfig
-                                          ?.removeImageIconColor ??
+                                      sendMessageConfig?.removeImageIconColor ??
                                       Colors.white,
                                   weight: 1,
                                 ),
@@ -98,16 +90,5 @@ class SelectedImageViewWidgetState extends State<SelectedImageViewWidget> {
         );
       },
     );
-  }
-
-  @override
-  void dispose() {
-    selectedImages.dispose();
-    super.dispose();
-  }
-
-  void onImageRemove(String imagePath) {
-    final imageList = selectedImages.value;
-    selectedImages.value = List.from(imageList..remove(imagePath));
   }
 }

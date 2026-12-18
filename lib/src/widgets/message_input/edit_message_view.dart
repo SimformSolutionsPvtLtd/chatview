@@ -23,6 +23,7 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/package_strings.dart';
@@ -30,53 +31,31 @@ import '../../utils/package_strings.dart';
 /// A widget shown above the text field when the user is editing a message.
 ///
 /// Displays an "Editing" header and a close button to cancel the edit.
-class EditMessageView extends StatefulWidget {
-  const EditMessageView({
-    required this.sendMessageConfig,
-    required this.onChange,
-    super.key,
-  });
+class EditMessageView extends StatelessWidget {
+  const EditMessageView({required this.sendMessageConfig, super.key});
 
   /// Configuration for the send-message text field area.
   final SendMessageConfiguration? sendMessageConfig;
 
-  /// Called whenever the edit-mode message changes (including when cleared).
-  final ValueSetter<Message?> onChange;
-
-  @override
-  State<EditMessageView> createState() => EditMessageViewState();
-}
-
-class EditMessageViewState extends State<EditMessageView> {
-  /// The message currently being edited. `null` means edit mode is inactive.
-  final ValueNotifier<Message?> editMessage = ValueNotifier(null);
-
-  @override
-  void initState() {
-    super.initState();
-    editMessage.addListener(_handleChange);
-  }
-
   @override
   Widget build(BuildContext context) {
+    final editor = ChatViewProvider.of(context).editor;
     return ValueListenableBuilder<Message?>(
-      valueListenable: editMessage,
+      valueListenable: editor.editingMessage,
       builder: (_, state, _) {
         if (state == null) return const SizedBox.shrink();
 
         final editLabel =
-            (widget.sendMessageConfig?.editLabel?.trim().isNotEmpty ?? false)
-            ? widget.sendMessageConfig!.editLabel!.trim()
+            (sendMessageConfig?.editLabel?.trim().isNotEmpty ?? false)
+            ? sendMessageConfig!.editLabel!.trim()
             : PackageStrings.currentLocale.editing;
         final titleColor =
-            widget.sendMessageConfig?.replyTitleColor ??
+            sendMessageConfig?.replyTitleColor ??
             Theme.of(context).colorScheme.primary;
 
         return Container(
           decoration: BoxDecoration(
-            color:
-                widget.sendMessageConfig?.textFieldBackgroundColor ??
-                Colors.white,
+            color: sendMessageConfig?.textFieldBackgroundColor ?? Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
           ),
           padding: const EdgeInsets.only(
@@ -103,34 +82,15 @@ class EditMessageViewState extends State<EditMessageView> {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 icon: Icon(
                   Icons.close,
-                  color:
-                      widget.sendMessageConfig?.closeIconColor ??
-                      Colors.black54,
+                  color: sendMessageConfig?.closeIconColor ?? Colors.black54,
                   size: 18,
                 ),
-                onPressed: onClose,
+                onPressed: editor.closeEdit,
               ),
             ],
           ),
         );
       },
     );
-  }
-
-  void _handleChange() {
-    widget.onChange.call(editMessage.value);
-  }
-
-  /// Clears the edit state, exiting edit mode.
-  void onClose() {
-    editMessage.value = null;
-  }
-
-  @override
-  void dispose() {
-    editMessage
-      ..removeListener(_handleChange)
-      ..dispose();
-    super.dispose();
   }
 }

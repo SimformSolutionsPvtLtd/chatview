@@ -1,5 +1,6 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
+import 'package:chatview/src/widgets/message_input/message_editor_controller.dart';
 import 'package:flutter/widgets.dart';
 
 /// Puts [child] below a [ChatViewProvider], for widgets that must be built
@@ -19,6 +20,7 @@ class ChatViewProviderHost extends StatelessWidget {
     ),
     featureActiveConfig: const FeatureActiveConfig(),
     chatTextFieldViewKey: GlobalKey(),
+    editor: MessageEditorController(),
     locale: ChatViewLocale.en,
     showPopUp: ValueNotifier(false),
     chatTextFieldHeight: ValueNotifier(0),

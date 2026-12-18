@@ -8,6 +8,7 @@ class ConfigurationsInheritedWidget extends InheritedWidget {
     required super.child,
     required this.chatBackgroundConfig,
     super.key,
+    this.messageListConfig = const MessageListConfig(),
     this.typingIndicatorConfig = const TypingIndicatorConfig(),
     this.reactionPopupConfig,
     this.messageConfig,
@@ -22,6 +23,9 @@ class ConfigurationsInheritedWidget extends InheritedWidget {
 
   /// Provides configuration for background of chat.
   final ChatBackgroundConfig chatBackgroundConfig;
+
+  /// Provides configuration for the message list.
+  final MessageListConfig messageListConfig;
 
   /// Provides configuration for reaction pop up appearance.
   final ReactionPopupConfig? reactionPopupConfig;
@@ -63,6 +67,7 @@ class ConfigurationsInheritedWidget extends InheritedWidget {
   @override
   bool updateShouldNotify(covariant ConfigurationsInheritedWidget oldWidget) {
     return !identical(oldWidget.chatBackgroundConfig, chatBackgroundConfig) ||
+        !identical(oldWidget.messageListConfig, messageListConfig) ||
         !identical(oldWidget.reactionPopupConfig, reactionPopupConfig) ||
         !identical(oldWidget.messageConfig, messageConfig) ||
         !identical(oldWidget.chatBubbleConfig, chatBubbleConfig) ||

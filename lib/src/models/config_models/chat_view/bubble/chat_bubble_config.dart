@@ -35,6 +35,7 @@ class ChatBubbleConfig {
     this.outgoingBubbleStyle,
     this.onDoubleTap,
     this.disableLinkPreview = false,
+    this.messageGroupingConfig,
   });
 
   /// Used for giving padding of chat bubble.
@@ -66,4 +67,7 @@ class ChatBubbleConfig {
   ///
   /// Default value: `false`.
   final bool disableLinkPreview;
+
+  /// How consecutive messages from the same sender are grouped.
+  final MessageGroupingConfig? messageGroupingConfig;
 }

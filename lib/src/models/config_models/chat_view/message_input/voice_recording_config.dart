@@ -23,6 +23,8 @@
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:flutter/widgets.dart';
 
+import 'cancel_record_config.dart';
+
 class VoiceRecordingConfig {
   /// Styling configuration for the recorder widget as well as
   /// configuring the audio recording quality.
@@ -36,6 +38,7 @@ class VoiceRecordingConfig {
     this.micIcon,
     this.recorderIconColor,
     this.stopIcon,
+    this.cancelRecordConfig,
   });
 
   /// Applies styles to waveform.
@@ -68,4 +71,7 @@ class VoiceRecordingConfig {
   ///
   /// Default is [RecorderSettings] with default values.
   final RecorderSettings recorderSettings;
+
+  /// The button that cancels a recording. Shown only when set.
+  final CancelRecordConfig? cancelRecordConfig;
 }

@@ -36,6 +36,7 @@ import '../chat_bubble/chat_bubble_widget.dart';
 import '../message/message_highlight_scope.dart';
 import 'chat_group_header.dart';
 import 'end_message_footer.dart';
+import 'message_input_inset_padding.dart';
 import 'message_rebuild_gate.dart';
 import 'message_timeline_adapter.dart';
 import 'pagination_loader.dart';
@@ -223,8 +224,8 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
               onNotification: (notification) =>
                   _onScrollUpdateNotification(notification, messages),
               child: ListenableBuilder(
-                // Not chatTextFieldHeight: a height change only moves the
-                // bottom spacer below, it must not rebuild every bubble.
+                // Not the message input's height: a height change only moves
+                // the bottom spacer below, it must not rebuild every bubble.
                 listenable: Listenable.merge([_listKey, _isPrevPageLoading]),
                 builder: (context, child) {
                   // Whether to reserve an extra slot at the top (the list is
@@ -248,15 +249,9 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                     slivers: [
                       // Bottom space so the list sits above the message text
                       // field. The list is reversed, so the first sliver is the
-                      // bottom one. Own listener: a height change (reply bar,
+                      // bottom one. Own widget: a height change (reply bar,
                       // multi-line input) resizes only this box.
-                      ValueListenableBuilder<double>(
-                        valueListenable: ChatViewProvider.of(context)
-                            .chatTextFieldHeight,
-                        builder: (_, height, _) => SliverPadding(
-                          padding: EdgeInsets.only(bottom: height),
-                        ),
-                      ),
+                      const MessageInputInsetPadding(),
                       SliverList(
                         delegate: SliverChildBuilderDelegate(
                           childCount: effectiveItemCount,

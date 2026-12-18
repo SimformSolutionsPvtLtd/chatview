@@ -1,14 +1,14 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
 import 'package:chatview/src/utils/constants/constants.dart' show heart;
+import 'package:chatview/src/widgets/message_input/send_message_widget.dart';
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
 import 'package:chatview/src/widgets/reactions/reaction_popup.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Plan 1.1 (inherited widget state reset): the popup flag, the text field
-/// height and the message editor must survive the host app rebuilding
-/// [ChatView].
+/// Plan 1.1 (inherited widget state reset): the popup flag and the editor
+/// state must survive the host app rebuilding [ChatView].
 void main() {
   ChatController newController() => ChatController(
     initialMessageList: [
@@ -43,8 +43,7 @@ void main() {
         ),
       );
 
-  testWidgets('popup state, text field height and editor survive a host '
-      'rebuild', (tester) async {
+  testWidgets('popup state and editor survive a host rebuild', (tester) async {
     final controller = newController();
     late StateSetter rebuildHost;
 
@@ -56,7 +55,6 @@ void main() {
 
     final before = inherited();
     before.showPopUp.value = true;
-    before.chatTextFieldHeight.value = 56;
 
     rebuildHost(() {});
     await tester.pump();
@@ -67,11 +65,9 @@ void main() {
       same(before.showPopUp),
       reason: 'the popup notifier is recreated on every host rebuild',
     );
-    expect(after.chatTextFieldHeight, same(before.chatTextFieldHeight));
     expect(after.editor, same(before.editor));
     expect(after.reactionPopupKey, same(before.reactionPopupKey));
     expect(after.showPopUp.value, isTrue);
-    expect(after.chatTextFieldHeight.value, 56);
 
     // scrollToLastMessage leaves a short timer behind.
     await tester.pump(const Duration(seconds: 1));
@@ -99,8 +95,9 @@ void main() {
     expect(popupOpen(), isTrue, reason: 'host rebuild closed the popup');
   });
 
-  testWidgets('the notifiers and the editor are disposed when ChatView is '
-      'removed', (tester) async {
+  testWidgets('popup flag and editor are disposed when ChatView is removed', (
+    tester,
+  ) async {
     final controller = newController();
     await tester.pumpWidget(host(controller, (_) {}));
     await tester.pumpAndSettle();
@@ -116,11 +113,6 @@ void main() {
       () => inherited.showPopUp.addListener(() {}),
       throwsFlutterError,
       reason: 'showPopUp not disposed',
-    );
-    expect(
-      () => inherited.chatTextFieldHeight.addListener(() {}),
-      throwsFlutterError,
-      reason: 'chatTextFieldHeight not disposed',
     );
     expect(
       () => inherited.editor.replyMessage.addListener(() {}),
@@ -166,8 +158,7 @@ void main() {
     ], reason: 'the long-pressed message was forgotten, tap did nothing');
   });
 
-  // chatTextFieldHeight: the list reserves this much bottom padding above the
-  // text field.
+  // The list reserves the message input's height as bottom padding.
   testWidgets('list bottom padding does not reset on a host rebuild', (
     tester,
   ) async {
@@ -209,12 +200,8 @@ void main() {
                 as EdgeInsets)
             .bottom;
 
-    double fieldHeight() => tester
-        .widget<ChatViewProvider>(find.byType(ChatViewProvider))
-        .chatTextFieldViewKey
-        .currentContext!
-        .size!
-        .height;
+    double fieldHeight() =>
+        tester.getSize(find.byType(SendMessageWidget)).height;
     final before = bottomPadding();
     rebuildHost(() {});
     await tester.pump();

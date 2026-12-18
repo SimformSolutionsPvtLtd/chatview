@@ -27,18 +27,15 @@ class _ChatViewProviderHostState extends State<ChatViewProviderHost> {
     currentUser: const ChatUser(id: '1', name: 'me'),
     otherUsers: const [],
   );
-  final _chatTextFieldViewKey = GlobalKey();
   final _editor = MessageEditorController();
   final _reactionPopupKey = GlobalKey<ReactionPopupState>();
   final _showPopUp = ValueNotifier(false);
-  final _chatTextFieldHeight = ValueNotifier<double>(0);
 
   @override
   void dispose() {
     _chatController.dispose();
     _editor.dispose();
     _showPopUp.dispose();
-    _chatTextFieldHeight.dispose();
     super.dispose();
   }
 
@@ -46,11 +43,9 @@ class _ChatViewProviderHostState extends State<ChatViewProviderHost> {
   Widget build(BuildContext context) => ChatViewProvider(
     chatController: _chatController,
     featureActiveConfig: const FeatureActiveConfig(),
-    chatTextFieldViewKey: _chatTextFieldViewKey,
     editor: _editor,
     locale: ChatViewLocale.en,
     showPopUp: _showPopUp,
-    chatTextFieldHeight: _chatTextFieldHeight,
     reactionPopupKey: _reactionPopupKey,
     child: widget.child,
   );

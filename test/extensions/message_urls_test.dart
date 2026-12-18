@@ -1,8 +1,6 @@
-import 'dart:convert';
-import 'dart:math';
-
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/extensions/extensions.dart';
+import 'package:chatview/src/widgets/message_types/image/image_message_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -47,24 +45,23 @@ void main() {
   });
 
   testWidgets('an image message does not run the URL regex', (tester) async {
-    // The URL regex needs over 2 seconds for 1 MB of base64 text, so mounting
-    // this image bubble would take about 3 seconds if it ran, and under 1.5
-    // seconds when it does not.
-    final rnd = Random(1);
-    final bytes = List<int>.generate(1024 * 1024, (_) => rnd.nextInt(256));
-    final image = 'data:image/png;base64,${base64Encode(bytes)}';
+    // The regex takes seconds on a large base64 image. Message.urls is the only
+    // way a bubble runs it, and it leaves an entry in urlsByMessage.
+    final message = _message(
+      'data:image/png;base64,iVBORw0KGgo=',
+      type: MessageType.image,
+    );
     tester.view
       ..physicalSize = const Size(720, 2400)
       ..devicePixelRatio = 2;
     addTearDown(tester.view.reset);
 
     final controller = ChatController(
-      initialMessageList: [_message(image, type: MessageType.image)],
+      initialMessageList: [message],
       scrollController: ScrollController(),
       currentUser: ChatUser(id: '1', name: 'me'),
       otherUsers: [ChatUser(id: '2', name: 'other')],
     );
-    final sw = Stopwatch()..start();
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -80,6 +77,14 @@ void main() {
     );
     await tester.pump(const Duration(seconds: 1));
 
-    expect(sw.elapsedMilliseconds, lessThan(1500));
+    final bubble = tester.widget<ImageMessageView>(
+      find.byType(ImageMessageView),
+    );
+    expect(bubble.message, same(message));
+    expect(urlsByMessage[message], isNull);
+
+    // The entry does appear once the regex runs.
+    expect(message.urls, isEmpty);
+    expect(urlsByMessage[message], isNotNull);
   });
 }

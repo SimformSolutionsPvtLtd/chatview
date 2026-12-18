@@ -33,6 +33,7 @@ import '../message_list/scroll_to_bottom_button.dart';
 import '../reply/reply_message_view.dart';
 import 'chatui_textfield.dart';
 import 'edit_message_view.dart';
+import 'message_editor_controller.dart';
 import 'selected_image_view_widget.dart';
 import 'text_field_size_observer.dart';
 
@@ -67,40 +68,16 @@ class SendMessageWidget extends StatefulWidget {
   final CustomViewForReplyMessage? replyMessageBuilder;
 
   @override
-  State<SendMessageWidget> createState() => SendMessageWidgetState();
+  State<SendMessageWidget> createState() => _SendMessageWidgetState();
 }
 
-class SendMessageWidgetState extends State<SendMessageWidget> {
-  final _textEditingController = TextEditingController();
-
-  final _focusNode = FocusNode();
-
-  final GlobalKey<ReplyMessageViewState> _replyMessageTextFieldViewKey =
-      GlobalKey();
-
-  final GlobalKey<EditMessageViewState> _editMessageViewKey = GlobalKey();
-
-  final GlobalKey<SelectedImageViewWidgetState> _selectedImageViewWidgetKey =
-      GlobalKey();
-  ReplyMessage _replyMessage = const ReplyMessage();
-
-  /// The message currently being edited, or `null` if not in edit mode.
-  Message? _currentlyEditingMessage;
-
-  /// Whether the text field is currently in edit mode.
-  bool get isEditMode => _currentlyEditingMessage != null;
-
-  /// Public read-only access to the message currently being edited.
-  Message? get currentlyEditingMessage => _currentlyEditingMessage;
-
-  ReplyMessage get replyMessage => _replyMessage;
-
-  ChatUser? currentUser;
+class _SendMessageWidgetState extends State<SendMessageWidget> {
+  late MessageEditorController _editor;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    currentUser = ChatViewProvider.of(context).chatController.currentUser;
+    _editor = ChatViewProvider.of(context).editor;
   }
 
   @override
@@ -117,9 +94,12 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                 // Assign the key only when using a custom text field to measure its height,
                 // to preventing overlap with the message list.
                 key: provider.chatTextFieldViewKey,
-                builder: (context) =>
-                    widget.sendMessageBuilder?.call(_replyMessage) ??
-                    const SizedBox.shrink(),
+                builder: (context) => ValueListenableBuilder<ReplyMessage>(
+                  valueListenable: _editor.replyMessage,
+                  builder: (_, replyMessage, _) =>
+                      widget.sendMessageBuilder?.call(replyMessage) ??
+                      const SizedBox.shrink(),
+                ),
               ),
             )
           : SizedBox(
@@ -178,59 +158,35 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                               alignment: Alignment.bottomCenter,
                               children: [
                                 ReplyMessageView(
-                                  key: _replyMessageTextFieldViewKey,
                                   sendMessageConfig: widget.sendMessageConfig,
                                   messageConfig: widget.messageConfig,
                                   builder: widget.replyMessageBuilder,
-                                  onChange: (value) => _replyMessage = value,
                                 ),
                                 EditMessageView(
-                                  key: _editMessageViewKey,
                                   sendMessageConfig: widget.sendMessageConfig,
-                                  onChange: (value) {
-                                    // When the user cancels via the X button
-                                    // on EditMessageView, clear the text field.
-                                    if (value == null &&
-                                        _currentlyEditingMessage != null) {
-                                      _textEditingController.clear();
-                                    }
-                                    _currentlyEditingMessage = value;
-                                  },
                                 ),
                                 if (widget
                                     .sendMessageConfig
                                     .shouldSendImageWithText)
                                   SelectedImageViewWidget(
-                                    key: _selectedImageViewWidgetKey,
                                     sendMessageConfig: widget.sendMessageConfig,
                                   ),
                                 ChatUITextField(
-                                  focusNode: _focusNode,
-                                  textEditingController: _textEditingController,
+                                  focusNode: _editor.focusNode,
+                                  textEditingController:
+                                      _editor.textEditingController,
                                   onPressed: _onPressed,
                                   sendMessageConfig: widget.sendMessageConfig,
                                   onRecordingComplete: _onRecordingComplete,
-                                  onImageSelected: (images, messageId) {
-                                    if (widget
+                                  onImageSelected: (image, messageId) {
+                                    if (!widget
                                         .sendMessageConfig
                                         .shouldSendImageWithText) {
-                                      if (images.isNotEmpty) {
-                                        _selectedImageViewWidgetKey
-                                            .currentState
-                                            ?.selectedImages
-                                            .value = [
-                                          ...?_selectedImageViewWidgetKey
-                                              .currentState
-                                              ?.selectedImages
-                                              .value,
-                                          images,
-                                        ];
-
-                                        FocusScope.of(context)
-                                            .requestFocus(_focusNode);
-                                      }
-                                    } else {
-                                      _onImageSelected(images, '');
+                                      _onImageSelected(image);
+                                    } else if (image.isNotEmpty) {
+                                      _editor
+                                        ..addImage(image)
+                                        ..focusNode.requestFocus();
                                     }
                                   },
                                 ),
@@ -249,151 +205,70 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
 
   void _onRecordingComplete(String? path) {
     if (path != null) {
-      widget.onSendTap.call(path, _replyMessage, MessageType.voice);
-      onCloseTap();
+      widget.onSendTap.call(
+        path,
+        _editor.replyMessage.value,
+        MessageType.voice,
+      );
+      _editor.close();
     }
   }
 
-  void _onImageSelected(String imagePath, String error) {
+  void _onImageSelected(String imagePath) {
     if (imagePath.isEmpty) return;
 
-    widget.onSendTap.call(imagePath, _replyMessage, MessageType.image);
-    _assignRepliedMessage();
-  }
-
-  void _assignRepliedMessage() {
-    if (_replyMessage.message.isEmpty) return;
-    _replyMessage = const ReplyMessage();
+    widget.onSendTap.call(
+      imagePath,
+      _editor.replyMessage.value,
+      MessageType.image,
+    );
+    _editor.replyMessage.value = const ReplyMessage();
   }
 
   void _onPressed() {
-    final messageText = _textEditingController.text.trim();
+    final textController = _editor.textEditingController;
+    final messageText = textController.text.trim();
     if (messageText.isEmpty) {
-      _textEditingController.clear();
+      textController.clear();
       return;
     }
 
     // If in edit mode, delegate to onEditTap instead of onSendTap.
-    if (isEditMode) {
+    if (_editor.editingMessage.value case final editingMessage?) {
       // Only confirm the edit if a handler is registered; otherwise keep edit
       // mode active so the user's text is not silently discarded.
       if (widget.onEditTap == null) return;
-      _textEditingController.clear();
-      if (messageText == _currentlyEditingMessage!.message) {
-        _closeEditMode();
-        return;
+      if (messageText != editingMessage.message) {
+        widget.onEditTap!.call(
+          editingMessage,
+          editingMessage.copyWith(
+            message: messageText,
+            updatedAt: DateTime.now(),
+          ),
+        );
       }
-      widget.onEditTap!.call(
-        _currentlyEditingMessage!,
-        _currentlyEditingMessage!.copyWith(
-          message: messageText,
-          updatedAt: DateTime.now(),
-        ),
-      );
-      _closeEditMode();
+      _editor.closeEdit();
       return;
     }
-    _textEditingController.clear();
+    textController.clear();
 
-    if (_selectedImageViewWidgetKey.currentState?.selectedImages.value
-        case final selectedImages?) {
-      for (final image in selectedImages) {
-        _onImageSelected(image, '');
-      }
-      _selectedImageViewWidgetKey.currentState?.selectedImages.value = [];
-    }
+    final selectedImages = _editor.selectedImages.value;
+    _editor.selectedImages.value = const [];
+    selectedImages.forEach(_onImageSelected);
 
-    widget.onSendTap.call(messageText.trim(), _replyMessage, MessageType.text);
-    onCloseTap();
-  }
-
-  /// Puts the text field into edit mode for [message].
-  /// Pre-fills the text field with the existing message content.
-  void assignEditMessage(Message message) {
-    // Always clear any active reply before entering edit mode.
-    _replyMessage = const ReplyMessage();
-    if (_replyMessageTextFieldViewKey.currentState != null) {
-      _replyMessageTextFieldViewKey.currentState!.replyMessage.value =
-          const ReplyMessage();
-    }
-
-    _currentlyEditingMessage = message;
-    _textEditingController.text = message.message;
-    // Place cursor at end.
-    _textEditingController.selection = TextSelection.fromPosition(
-      TextPosition(offset: message.message.length),
+    widget.onSendTap.call(
+      messageText,
+      _editor.replyMessage.value,
+      MessageType.text,
     );
-    FocusScope.of(context).requestFocus(_focusNode);
-
-    if (_editMessageViewKey.currentState == null) {
-      setState(() {});
-    } else {
-      _editMessageViewKey.currentState!.editMessage.value = message;
-    }
-  }
-
-  void _closeEditMode() {
-    if (_currentlyEditingMessage == null) return; // Nothing to close.
-    // Clear the text field when cancelling an edit.
-    _textEditingController.clear();
-    if (_editMessageViewKey.currentState == null) {
-      setState(() {
-        _currentlyEditingMessage = null;
-      });
-    } else {
-      _editMessageViewKey.currentState?.onClose();
-    }
-  }
-
-  void assignReplyMessage(Message message) {
-    if (currentUser == null) {
-      return;
-    }
-    // Clear any active edit mode before entering reply mode.
-    _closeEditMode();
-
-    FocusScope.of(context).requestFocus(_focusNode);
-    _replyMessage = ReplyMessage(
-      message: message.message,
-      replyBy: currentUser!.id,
-      replyTo: message.sentBy,
-      messageType: message.messageType,
-      messageId: message.id,
-      voiceMessageDuration: message.voiceMessageDuration,
-    );
-
-    if (_replyMessageTextFieldViewKey.currentState == null) {
-      setState(() {});
-    } else {
-      _replyMessageTextFieldViewKey.currentState!.replyMessage.value =
-          _replyMessage;
-    }
-  }
-
-  void onCloseTap() {
-    if (_replyMessageTextFieldViewKey.currentState == null) {
-      setState(() {
-        _replyMessage = const ReplyMessage();
-      });
-    } else {
-      _replyMessageTextFieldViewKey.currentState?.onClose();
-    }
-    // Also clear edit mode if active.
-    _closeEditMode();
+    _editor.close();
   }
 
   double get _bottomPadding => defaultTargetPlatform.isNativeIOS
-      ? (_focusNode.hasFocus
+      ? (_editor.focusNode.hasFocus
             ? bottomPadding1
             : View.of(context).viewPadding.bottom > 0
             ? bottomPadding2
             : bottomPadding3)
       : bottomPadding3;
-
-  @override
-  void dispose() {
-    _textEditingController.dispose();
-    _focusNode.dispose();
-    super.dispose();
-  }
 }

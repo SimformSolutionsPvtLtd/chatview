@@ -6,8 +6,9 @@ import 'package:chatview/src/widgets/reactions/reaction_popup.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Plan 1.1 (inherited widget state reset): the popup flag and the text field
-/// height must survive the host app rebuilding [ChatView].
+/// Plan 1.1 (inherited widget state reset): the popup flag, the text field
+/// height and the message editor must survive the host app rebuilding
+/// [ChatView].
 void main() {
   ChatController newController() => ChatController(
     initialMessageList: [
@@ -42,9 +43,8 @@ void main() {
         ),
       );
 
-  testWidgets('popup state and text field height survive a host rebuild', (
-    tester,
-  ) async {
+  testWidgets('popup state, text field height and editor survive a host '
+      'rebuild', (tester) async {
     final controller = newController();
     late StateSetter rebuildHost;
 
@@ -68,6 +68,7 @@ void main() {
       reason: 'the popup notifier is recreated on every host rebuild',
     );
     expect(after.chatTextFieldHeight, same(before.chatTextFieldHeight));
+    expect(after.editor, same(before.editor));
     expect(after.reactionPopupKey, same(before.reactionPopupKey));
     expect(after.showPopUp.value, isTrue);
     expect(after.chatTextFieldHeight.value, 56);
@@ -98,9 +99,8 @@ void main() {
     expect(popupOpen(), isTrue, reason: 'host rebuild closed the popup');
   });
 
-  testWidgets('both notifiers are disposed when ChatView is removed', (
-    tester,
-  ) async {
+  testWidgets('the notifiers and the editor are disposed when ChatView is '
+      'removed', (tester) async {
     final controller = newController();
     await tester.pumpWidget(host(controller, (_) {}));
     await tester.pumpAndSettle();
@@ -121,6 +121,11 @@ void main() {
       () => inherited.chatTextFieldHeight.addListener(() {}),
       throwsFlutterError,
       reason: 'chatTextFieldHeight not disposed',
+    );
+    expect(
+      () => inherited.editor.replyMessage.addListener(() {}),
+      throwsFlutterError,
+      reason: 'editor not disposed',
     );
   });
 

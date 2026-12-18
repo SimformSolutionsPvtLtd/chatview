@@ -47,6 +47,8 @@
 * **Refactor**: [501](https://github.com/SimformSolutionsPvtLtd/chatview/pull/501) :recycle: The chat list's context menu on web and desktop uses `MenuAnchor`, so it can be used with the arrow keys and Escape, and it closes when you click outside it. Style it with `menuTheme` and `menuButtonTheme` instead of `popupMenuTheme`.
 * **Feat**: [502](https://github.com/SimformSolutionsPvtLtd/chatview/pull/502) :sparkles: Add `couldNotLoadImage` to `ChatViewLocale`, shown in place of an image that failed to load. `ChatView` and `ChatList` use the added locale (`PackageStrings.addLocaleObject`) that matches the app's locale, until `PackageStrings.setLocale` is called.
 * **Breaking**: [503](https://github.com/SimformSolutionsPvtLtd/chatview/pull/503) :recycle: `ReactionWidget`, `ReactionPopup`, `SuggestionList`, `ScrollToBottomButton`, `TypingIndicator` and the message and status widgets must now be built inside a `ChatView`. Outside one they used to run with missing values; now they fail an assertion in debug builds.
+* **Breaking**: [504](https://github.com/SimformSolutionsPvtLtd/chatview/pull/504) :recycle: `EditMessageView` no longer takes `onChange` and must be placed inside a `ChatView`, whose message editor it now reads the message being edited from. `EditMessageViewState` is removed.
+* **Fix**: [504](https://github.com/SimformSolutionsPvtLtd/chatview/pull/504) :bug: Sending an image without text now also closes the reply preview above the text field.
 
 ## 3.1.0
 

@@ -32,9 +32,7 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.hasMessages,
-            featureActiveConfig: const FeatureActiveConfig(
-              enableScrollToBottomButton: true,
-            ),
+            features: const ChatViewFeatures(enableScrollToBottomButton: true),
             sendMessageBuilder: sendMessageBuilder,
           ),
         ),

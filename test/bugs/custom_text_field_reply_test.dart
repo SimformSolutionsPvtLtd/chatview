@@ -53,7 +53,7 @@ void main() {
             builder: (_, _) => ChatView(
               chatController: controller,
               chatViewState: ChatViewState.hasMessages,
-              featureActiveConfig: const FeatureActiveConfig(),
+              features: const ChatViewFeatures(),
               replyMessageBuilder: replyBuilder.value,
               sendMessageBuilder: !useCustomField.value
                   ? null

@@ -32,7 +32,7 @@ void main() {
             onSendTap: (message, reply, _) =>
                 sent.add((message, reply.message)),
             onEditTap: (_, updated) => edited.add(updated.message),
-            sendMessageConfig: SendMessageConfiguration(
+            messageInputConfig: MessageInputConfig(
               shouldSendImageWithText: withText,
               selectedImageViewBuilder: (images, onRemove) => Column(
                 mainAxisSize: MainAxisSize.min,
@@ -46,7 +46,7 @@ void main() {
                   const SizedBox(height: 60),
                 ],
               ),
-              textFieldConfig: TextFieldConfiguration(
+              textFieldConfig: TextFieldConfig(
                 trailingActions:
                     trailingActions ??
                     (context, _) => [

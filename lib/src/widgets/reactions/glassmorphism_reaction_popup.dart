@@ -38,20 +38,20 @@ class GlassMorphismReactionPopup extends StatelessWidget {
   final Widget child;
 
   /// Provides configuration for reaction pop-up appearance.
-  final ReactionPopupConfiguration? reactionPopupConfig;
+  final ReactionPopupConfig? reactionPopupConfig;
 
   Color get backgroundColor =>
-      reactionPopupConfig?.glassMorphismConfig?.backgroundColor ?? Colors.white;
+      reactionPopupConfig?.glassmorphismConfig?.backgroundColor ?? Colors.white;
 
   double get strokeWidth =>
-      reactionPopupConfig?.glassMorphismConfig?.strokeWidth ?? 2;
+      reactionPopupConfig?.glassmorphismConfig?.strokeWidth ?? 2;
 
   Color get borderColor =>
-      reactionPopupConfig?.glassMorphismConfig?.borderColor ??
+      reactionPopupConfig?.glassmorphismConfig?.borderColor ??
       Colors.grey.shade400;
 
   double get borderRadius =>
-      reactionPopupConfig?.glassMorphismConfig?.borderRadius ?? 30;
+      reactionPopupConfig?.glassmorphismConfig?.borderRadius ?? 30;
 
   @override
   Widget build(BuildContext context) {

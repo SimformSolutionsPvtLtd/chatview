@@ -30,11 +30,11 @@ import '../sending_animation/sending_message_animating_widget.dart';
 
 /// Status indicator (sending, sent, read, ...) of an outgoing message that is
 /// rendered next to its chat bubble. This is the "receipt" configured through
-/// `ReceiptsWidgetConfig`.
+/// `ReceiptsConfig`.
 ///
-/// Depending on `ReceiptsWidgetConfig.showReceiptsIn` it is shown for every
+/// Depending on `ReceiptsConfig.showReceiptsIn` it is shown for every
 /// message or only for the last one, and it uses the custom
-/// `ReceiptsWidgetConfig.receiptsBuilder` when one is provided, falling back to
+/// `ReceiptsConfig.receiptsBuilder` when one is provided, falling back to
 /// [SendingMessageAnimatingWidget] otherwise.
 class MessageStatusIndicator extends StatelessWidget {
   const MessageStatusIndicator({
@@ -54,19 +54,19 @@ class MessageStatusIndicator extends StatelessWidget {
     final receiptsConfig = context
         .chatListConfig
         .chatBubbleConfig
-        ?.outgoingChatBubbleConfig
-        ?.receiptsWidgetConfig;
+        ?.outgoingBubbleStyle
+        ?.receiptsConfig;
 
     final receiptScope =
         receiptsConfig?.showReceiptsIn ?? ShowReceiptsIn.lastMessage;
 
-    // Which messages get an indicator, per ReceiptsWidgetConfig.showReceiptsIn.
+    // Which messages get an indicator, per ReceiptsConfig.showReceiptsIn.
     final isMessageEligible =
         receiptScope.isAll || (receiptScope.isLastMessage && isLast);
 
     // The feature flag that switches the indicator off for the whole chat.
     final isFeatureEnabled = ChatViewProvider.of(context)
-        .featureActiveConfig
+        .features
         .receiptsBuilderVisibility;
 
     if (!isMessageEligible || !isFeatureEnabled) return const SizedBox.shrink();

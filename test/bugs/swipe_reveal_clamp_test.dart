@@ -35,7 +35,7 @@ void main() {
               otherUsers: [ChatUser(id: '2', name: 'other')],
             ),
             chatViewState: ChatViewState.hasMessages,
-            featureActiveConfig: const FeatureActiveConfig(
+            features: const ChatViewFeatures(
               enableTextField: false,
             ),
           ),

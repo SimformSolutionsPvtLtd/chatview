@@ -22,7 +22,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
-import '../../models/config_models/chat_view/message/message_list_configuration.dart';
+import '../../models/config_models/chat_view/message_list/group_separator_config.dart';
 import '../../utils/constants/constants.dart';
 
 class ChatGroupHeader extends StatelessWidget {
@@ -36,7 +36,7 @@ class ChatGroupHeader extends StatelessWidget {
   final DateTime day;
 
   /// Provides configuration for separator upon date wise chat.
-  final DefaultGroupSeparatorConfiguration? groupSeparatorConfig;
+  final GroupSeparatorConfig? groupSeparatorConfig;
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +46,7 @@ class ChatGroupHeader extends StatelessWidget {
           const EdgeInsets.symmetric(vertical: 12),
       child: Text(
         day.getDay(
-          groupSeparatorConfig?.chatSeparatorDatePattern ??
-              defaultChatSeparatorDatePattern,
+          groupSeparatorConfig?.datePattern ?? defaultChatSeparatorDatePattern,
         ),
         textAlign: TextAlign.center,
         style: groupSeparatorConfig?.textStyle ?? const TextStyle(fontSize: 17),

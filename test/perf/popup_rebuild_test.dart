@@ -41,13 +41,13 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.hasMessages,
-            chatBackgroundConfig: ChatBackgroundConfiguration(
+            chatBackgroundConfig: ChatBackgroundConfig(
               groupSeparatorBuilder: (separator) {
                 separatorBuilds++;
                 return Text(separator);
               },
             ),
-            featureActiveConfig: const FeatureActiveConfig(
+            features: const ChatViewFeatures(
               enableTextField: false,
             ),
           ),

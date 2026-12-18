@@ -27,7 +27,7 @@ class CustomChatBar extends StatefulWidget {
 
 class _CustomChatBarState extends State<CustomChatBar> {
   RecorderController? controller;
-  final voiceRecordingConfig = const VoiceRecordingConfiguration();
+  final voiceRecordingConfig = const VoiceRecordingConfig();
   final isRecording = ValueNotifier(false);
   final _focusNode = FocusNode();
   final _textController = TextEditingController();

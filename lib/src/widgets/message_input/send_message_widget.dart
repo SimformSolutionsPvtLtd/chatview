@@ -25,8 +25,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/message/message_configuration.dart';
-import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
+import '../../models/config_models/chat_view/message/message_config.dart';
+import '../../models/config_models/chat_view/message_input/message_input_config.dart';
 import '../../utils/constants/constants.dart';
 import '../../values/typedefs.dart';
 import '../reply/reply_message_view.dart';
@@ -39,7 +39,7 @@ class SendMessageWidget extends StatefulWidget {
   const SendMessageWidget({
     required this.onSendTap,
     required this.onImageSelected,
-    required this.sendMessageConfig,
+    required this.messageInputConfig,
     this.onEditTap,
     this.sendMessageBuilder,
     this.messageConfig,
@@ -55,7 +55,7 @@ class SendMessageWidget extends StatefulWidget {
   final ValueSetter<String> onImageSelected;
 
   /// Provides configuration for text field appearance.
-  final SendMessageConfiguration sendMessageConfig;
+  final MessageInputConfig messageInputConfig;
 
   /// Callback invoked when the user confirms an edit.
   /// Receives the original [Message] and the updated [Message] with new content.
@@ -65,7 +65,7 @@ class SendMessageWidget extends StatefulWidget {
   final ReplyMessageWithReturnWidget? sendMessageBuilder;
 
   /// Provides configuration of all types of messages.
-  final MessageConfiguration? messageConfig;
+  final MessageConfig? messageConfig;
 
   /// Provides a callback for the view when replying to message
   final CustomViewForReplyMessage? replyMessageBuilder;
@@ -94,7 +94,7 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
           // shown.
           if (widget.replyMessageBuilder != null)
             ReplyMessageView(
-              sendMessageConfig: widget.sendMessageConfig,
+              messageInputConfig: widget.messageInputConfig,
               messageConfig: widget.messageConfig,
               builder: widget.replyMessageBuilder,
             ),
@@ -139,20 +139,20 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
               alignment: Alignment.bottomCenter,
               children: [
                 ReplyMessageView(
-                  sendMessageConfig: widget.sendMessageConfig,
+                  messageInputConfig: widget.messageInputConfig,
                   messageConfig: widget.messageConfig,
                   builder: widget.replyMessageBuilder,
                 ),
-                EditMessageView(sendMessageConfig: widget.sendMessageConfig),
-                if (widget.sendMessageConfig.shouldSendImageWithText)
+                EditMessageView(messageInputConfig: widget.messageInputConfig),
+                if (widget.messageInputConfig.shouldSendImageWithText)
                   SelectedImageViewWidget(
-                    sendMessageConfig: widget.sendMessageConfig,
+                    messageInputConfig: widget.messageInputConfig,
                   ),
                 ChatUITextField(
                   focusNode: _editor.focusNode,
                   textEditingController: _editor.textEditingController,
                   onPressed: _onPressed,
-                  sendMessageConfig: widget.sendMessageConfig,
+                  messageInputConfig: widget.messageInputConfig,
                   onRecordingComplete: _onRecordingComplete,
                   onImageSelected: (imagePath, _) =>
                       widget.onImageSelected(imagePath),

@@ -10,17 +10,17 @@ import 'reply_message_type_view.dart';
 
 class ReplyMessageView extends StatelessWidget {
   const ReplyMessageView({
-    required this.sendMessageConfig,
+    required this.messageInputConfig,
     required this.messageConfig,
     required this.builder,
     super.key,
   });
 
   /// Provides configuration for sending message.
-  final SendMessageConfiguration? sendMessageConfig;
+  final MessageInputConfig? messageInputConfig;
 
   /// Provides configuration for message view.
-  final MessageConfiguration? messageConfig;
+  final MessageConfig? messageConfig;
 
   /// Provides a callback for the view when replying to message
   final CustomViewForReplyMessage? builder;
@@ -49,7 +49,8 @@ class ReplyMessageView extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 color:
-                    sendMessageConfig?.textFieldBackgroundColor ?? Colors.white,
+                    messageInputConfig?.textFieldBackgroundColor ??
+                    Colors.white,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(14),
                 ),
@@ -66,7 +67,7 @@ class ReplyMessageView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
                 decoration: BoxDecoration(
                   color:
-                      sendMessageConfig?.replyDialogColor ??
+                      messageInputConfig?.replyDialogColor ??
                       Colors.grey.shade200,
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                 ),
@@ -84,7 +85,7 @@ class ReplyMessageView extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color:
-                                  sendMessageConfig?.replyTitleColor ??
+                                  messageInputConfig?.replyTitleColor ??
                                   Colors.deepPurple,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0.25,
@@ -97,7 +98,7 @@ class ReplyMessageView extends StatelessWidget {
                           icon: Icon(
                             Icons.close,
                             color:
-                                sendMessageConfig?.closeIconColor ??
+                                messageInputConfig?.closeIconColor ??
                                 Colors.black,
                             size: 16,
                           ),
@@ -110,7 +111,7 @@ class ReplyMessageView extends StatelessWidget {
                       message: state,
                       customMessageReplyViewBuilder:
                           messageConfig?.customMessageReplyViewBuilder,
-                      sendMessageConfig: sendMessageConfig,
+                      messageInputConfig: messageInputConfig,
                     ),
                   ],
                 ),

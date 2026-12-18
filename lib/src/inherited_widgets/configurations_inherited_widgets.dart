@@ -8,46 +8,46 @@ class ConfigurationsInheritedWidget extends InheritedWidget {
     required super.child,
     required this.chatBackgroundConfig,
     super.key,
-    this.typeIndicatorConfig = const TypeIndicatorConfiguration(),
+    this.typingIndicatorConfig = const TypingIndicatorConfig(),
     this.reactionPopupConfig,
     this.messageConfig,
     this.chatBubbleConfig,
-    this.profileCircleConfig,
+    this.avatarConfig,
     this.swipeToReplyConfig,
     this.repliedMessageConfig,
-    this.replyPopupConfig,
+    this.messageActionsPopupConfig,
     this.emojiPickerSheetConfig,
     this.scrollToBottomButtonConfig,
   });
 
   /// Provides configuration for background of chat.
-  final ChatBackgroundConfiguration chatBackgroundConfig;
+  final ChatBackgroundConfig chatBackgroundConfig;
 
   /// Provides configuration for reaction pop up appearance.
-  final ReactionPopupConfiguration? reactionPopupConfig;
+  final ReactionPopupConfig? reactionPopupConfig;
 
   /// Provides configuration for customisation of different types
   /// messages.
-  final MessageConfiguration? messageConfig;
+  final MessageConfig? messageConfig;
 
   /// Provides configuration of chat bubble's appearance.
-  final ChatBubbleConfiguration? chatBubbleConfig;
+  final ChatBubbleConfig? chatBubbleConfig;
 
   /// Provides configuration for profile circle avatar of user.
-  final ProfileCircleConfiguration? profileCircleConfig;
+  final MessageAvatarConfig? avatarConfig;
 
   /// Provides configuration for when user swipe to chat bubble.
-  final SwipeToReplyConfiguration? swipeToReplyConfig;
+  final SwipeToReplyConfig? swipeToReplyConfig;
 
   /// Provides configuration for replied message view which is located upon chat
   /// bubble.
-  final RepliedMessageConfiguration? repliedMessageConfig;
+  final RepliedMessageConfig? repliedMessageConfig;
 
   /// Provides configuration of typing indicator's appearance.
-  final TypeIndicatorConfiguration typeIndicatorConfig;
+  final TypingIndicatorConfig typingIndicatorConfig;
 
   /// Provides configuration for reply snack bar's appearance and options.
-  final ReplyPopupConfiguration? replyPopupConfig;
+  final MessageActionsPopupConfig? messageActionsPopupConfig;
 
   /// Configuration for emoji picker sheet
   final Config? emojiPickerSheetConfig;
@@ -66,11 +66,14 @@ class ConfigurationsInheritedWidget extends InheritedWidget {
         !identical(oldWidget.reactionPopupConfig, reactionPopupConfig) ||
         !identical(oldWidget.messageConfig, messageConfig) ||
         !identical(oldWidget.chatBubbleConfig, chatBubbleConfig) ||
-        !identical(oldWidget.profileCircleConfig, profileCircleConfig) ||
+        !identical(oldWidget.avatarConfig, avatarConfig) ||
         !identical(oldWidget.swipeToReplyConfig, swipeToReplyConfig) ||
         !identical(oldWidget.repliedMessageConfig, repliedMessageConfig) ||
-        !identical(oldWidget.typeIndicatorConfig, typeIndicatorConfig) ||
-        !identical(oldWidget.replyPopupConfig, replyPopupConfig) ||
+        !identical(oldWidget.typingIndicatorConfig, typingIndicatorConfig) ||
+        !identical(
+          oldWidget.messageActionsPopupConfig,
+          messageActionsPopupConfig,
+        ) ||
         !identical(oldWidget.emojiPickerSheetConfig, emojiPickerSheetConfig) ||
         !identical(
           oldWidget.scrollToBottomButtonConfig,

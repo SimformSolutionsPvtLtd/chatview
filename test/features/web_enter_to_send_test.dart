@@ -28,7 +28,7 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.noData,
-            featureActiveConfig: const FeatureActiveConfig(),
+            features: const ChatViewFeatures(),
             onSendTap: (message, replyMessage, messageType) =>
                 sent.add(message),
           ),

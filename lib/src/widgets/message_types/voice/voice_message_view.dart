@@ -37,16 +37,16 @@ class VoiceMessageView extends StatefulWidget {
     required this.message,
     required this.isMessageBySender,
     super.key,
-    this.inComingChatBubbleConfig,
-    this.outgoingChatBubbleConfig,
+    this.incomingBubbleStyle,
+    this.outgoingBubbleStyle,
     this.onMaxDuration,
     this.messageReactionConfig,
     this.config,
-    this.featureActiveConfig,
+    this.features,
   });
 
   /// Provides configuration related to voice message.
-  final VoiceMessageConfiguration? config;
+  final VoiceMessageConfig? config;
 
   /// Allow user to set width of chat bubble.
   final double screenWidth;
@@ -59,16 +59,16 @@ class VoiceMessageView extends StatefulWidget {
   final bool isMessageBySender;
 
   /// Provides configuration of reaction appearance in chat bubble.
-  final MessageReactionConfiguration? messageReactionConfig;
+  final MessageReactionConfig? messageReactionConfig;
 
   /// Provides configuration of chat bubble appearance from other user of chat.
-  final ChatBubble? inComingChatBubbleConfig;
+  final ChatBubbleStyle? incomingBubbleStyle;
 
   /// Provides configuration of chat bubble appearance from current user of chat.
-  final ChatBubble? outgoingChatBubbleConfig;
+  final ChatBubbleStyle? outgoingBubbleStyle;
 
   /// Provides configuration of active features in chat.
-  final FeatureActiveConfig? featureActiveConfig;
+  final ChatViewFeatures? features;
 
   @override
   State<VoiceMessageView> createState() => _VoiceMessageViewState();
@@ -83,7 +83,7 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
   );
 
   /// Auto-detected duration read from [PlayerController.maxDuration] once
-  /// the audio file is prepared. Used when [VoiceMessageConfiguration.showDuration]
+  /// the audio file is prepared. Used when [VoiceMessageConfig.showDuration]
   /// is `true` and [Message.voiceMessageDuration] is not set.
   final ValueNotifier<Duration?> _detectedDuration = ValueNotifier(null);
 
@@ -94,7 +94,7 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
   PlayerWaveStyle get _waveStyle =>
       (widget.isMessageBySender
           ? widget.config?.outgoingPlayerWaveStyle
-          : widget.config?.inComingPlayerWaveStyle) ??
+          : widget.config?.incomingPlayerWaveStyle) ??
       widget.config?.playerWaveStyle ??
       playerWaveStyle;
 
@@ -131,11 +131,11 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
 
   @override
   Widget build(BuildContext context) {
-    final showTime = widget.featureActiveConfig?.showTimeInChatBubble ?? false;
+    final showTime = widget.features?.showTimeInChatBubble ?? false;
     final showReceipt = InBubbleTimeAndReceipt.shouldShowReceipt(
       isMessageBySender: widget.isMessageBySender,
-      outgoingChatBubbleConfig: widget.outgoingChatBubbleConfig,
-      featureActiveConfig: widget.featureActiveConfig,
+      outgoingBubbleStyle: widget.outgoingBubbleStyle,
+      features: widget.features,
     );
     final reactions = widget.message.reaction.reactions;
     final verticalMargin = reactions.isNotEmpty ? 15.0 : 0.0;
@@ -148,11 +148,11 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
               BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: widget.isMessageBySender
-                    ? widget.outgoingChatBubbleConfig?.color
-                    : widget.inComingChatBubbleConfig?.color,
+                    ? widget.outgoingBubbleStyle?.color
+                    : widget.incomingBubbleStyle?.color,
                 border: widget.isMessageBySender
-                    ? widget.outgoingChatBubbleConfig?.border
-                    : widget.inComingChatBubbleConfig?.border,
+                    ? widget.outgoingBubbleStyle?.border
+                    : widget.incomingBubbleStyle?.border,
               ),
           padding:
               widget.config?.padding ??
@@ -244,7 +244,7 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
                     message: widget.message,
                     showTime: showTime,
                     showReceipt: showReceipt,
-                    outgoingChatBubbleConfig: widget.outgoingChatBubbleConfig,
+                    outgoingBubbleStyle: widget.outgoingBubbleStyle,
                     timeStyle:
                         TextStyle(
                           fontSize: 12,
@@ -254,11 +254,9 @@ class _VoiceMessageViewState extends State<VoiceMessageView> {
                               : Colors.black54,
                         ).merge(
                           widget.isMessageBySender
-                              ? widget
-                                    .outgoingChatBubbleConfig
-                                    ?.messageTimeTextStyle
+                              ? widget.outgoingBubbleStyle?.messageTimeTextStyle
                               : widget
-                                    .inComingChatBubbleConfig
+                                    .incomingBubbleStyle
                                     ?.messageTimeTextStyle,
                         ),
                   ),

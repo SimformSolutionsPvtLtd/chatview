@@ -25,7 +25,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/message/scroll_to_bottom_button_config.dart';
+import '../../models/config_models/chat_view/message_list/scroll_to_bottom_button_config.dart';
 
 class ScrollToBottomButton extends StatefulWidget {
   const ScrollToBottomButton({super.key});
@@ -94,7 +94,7 @@ class ScrollToBottomButtonState extends State<ScrollToBottomButton> {
                   boxShadow: scrollToBottomButtonConfig?.boxShadow,
                 ),
                 padding:
-                    scrollToBottomButtonConfig?.insidePadding ??
+                    scrollToBottomButtonConfig?.iconPadding ??
                     const EdgeInsets.all(4),
                 child:
                     scrollToBottomButtonConfig?.icon ??

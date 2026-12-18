@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../chatview.dart' show ChatView;
-import '../../models/config_models/chat_view/message_input/image_picker_configuration.dart';
+import '../../models/config_models/chat_view/message_input/image_picker_config.dart';
 import '../../utils/helper.dart';
 import '../../values/typedefs.dart';
 import 'text_field_action_button.dart';
@@ -12,7 +12,7 @@ class CameraActionButton extends TextFieldActionButton {
   CameraActionButton({
     required super.icon,
     required CameraActionCallback? onPressed,
-    this.imagePickerConfiguration,
+    this.imagePickerConfig,
     super.key,
     super.color,
     super.style,
@@ -23,7 +23,7 @@ class CameraActionButton extends TextFieldActionButton {
                  FocusManager.instance.primaryFocus?.unfocus();
                  final path = await onMediaActionButtonPressed(
                    ImageSource.camera,
-                   config: imagePickerConfiguration,
+                   config: imagePickerConfig,
                  );
                  final replyMessage = context.mounted
                      ? ChatView.getReplyMessage(context)
@@ -32,7 +32,7 @@ class CameraActionButton extends TextFieldActionButton {
                },
        );
 
-  final ImagePickerConfiguration? imagePickerConfiguration;
+  final ImagePickerConfig? imagePickerConfig;
 
   @override
   State<CameraActionButton> createState() => _CameraActionButtonState();

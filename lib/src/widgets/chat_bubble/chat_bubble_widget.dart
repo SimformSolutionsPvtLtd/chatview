@@ -26,7 +26,7 @@ import 'package:flutter/widgets.dart';
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_provider.dart';
 import '../../inherited_widgets/configurations_inherited_widgets.dart';
-import '../../models/config_models/chat_view/feature_active_config.dart';
+import '../../models/config_models/chat_view/chat_view_features.dart';
 import '../../values/typedefs.dart';
 import '../common/profile_circle.dart';
 import '../message_status/message_status_indicator.dart';
@@ -78,7 +78,7 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
   bool get isLastMessage =>
       chatController?.initialMessageList.last.id == widget.message.id;
 
-  FeatureActiveConfig? featureActiveConfig;
+  ChatViewFeatures? features;
   ChatController? chatController;
   ChatUser? currentUser;
   int? maxDuration;
@@ -109,7 +109,7 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
     super.didChangeDependencies();
     _cachedChatListConfig = null; // config may have changed; re-read lazily
     final provider = ChatViewProvider.of(context);
-    featureActiveConfig = provider.featureActiveConfig;
+    features = provider.features;
     chatController = provider.chatController;
     currentUser = chatController?.currentUser;
     _updateIsOutsideBubbleEmoji();
@@ -134,16 +134,14 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
     final messagedUser = chatController?.getUserFromId(widget.message.sentBy);
 
     // showTimeInChatBubble and enableSwipeToSeeTime are mutually exclusive
-    // (enforced by FeatureActiveConfig's assert). Only one can ever be true.
-    final showTimeInChatBubble =
-        featureActiveConfig?.showTimeInChatBubble ?? false;
+    // (enforced by ChatViewFeatures's assert). Only one can ever be true.
+    final showTimeInChatBubble = features?.showTimeInChatBubble ?? false;
 
     // Use swipe-to-see-time only when in-bubble timestamps are not active.
     final useSwipeToSeeTime =
-        !showTimeInChatBubble &&
-        (featureActiveConfig?.enableSwipeToSeeTime ?? true);
+        !showTimeInChatBubble && (features?.enableSwipeToSeeTime ?? true);
 
-    final profileCircleConfig = _chatListConfig.profileCircleConfig;
+    final avatarConfig = _chatListConfig.avatarConfig;
 
     return ChatBubbleSlideWrapper(
       slideAnimation: widget.slideAnimation,
@@ -156,7 +154,7 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
         isMessageBySender: isMessageBySender,
         isOutsideBubbleEmoji: _isOutsideBubbleEmoji,
         chatListConfig: _chatListConfig,
-        featureActiveConfig: featureActiveConfig,
+        features: features,
         chatController: chatController,
         currentUser: currentUser,
         onSwipe: isMessageBySender ? onLeftSwipe : onRightSwipe,
@@ -171,9 +169,9 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
         ),
         profileCircle: ProfileCircle(
           bottomPadding: widget.message.reaction.reactions.isNotEmpty
-              ? profileCircleConfig?.bottomPadding ?? 15
-              : profileCircleConfig?.bottomPadding ?? 2,
-          profileCirclePadding: profileCircleConfig?.padding,
+              ? avatarConfig?.bottomPadding ?? 15
+              : avatarConfig?.bottomPadding ?? 2,
+          profileCirclePadding: avatarConfig?.padding,
           imageUrl: messagedUser?.profilePhoto,
           imageType: messagedUser?.imageType,
           defaultAvatarImage:
@@ -182,7 +180,7 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
               messagedUser?.networkImageProgressIndicatorBuilder,
           assetImageErrorBuilder: messagedUser?.assetImageErrorBuilder,
           networkImageErrorBuilder: messagedUser?.networkImageErrorBuilder,
-          circleRadius: profileCircleConfig?.circleRadius,
+          circleRadius: avatarConfig?.circleRadius,
           onTap: () => _onAvatarTap(messagedUser),
           onLongPress: () => _onAvatarLongPress(messagedUser),
         ),
@@ -217,12 +215,12 @@ class _ChatBubbleWidgetState extends State<ChatBubbleWidget> {
   }
 
   void _onAvatarTap(ChatUser? user) {
-    final onTap = _chatListConfig.profileCircleConfig?.onAvatarTap;
+    final onTap = _chatListConfig.avatarConfig?.onAvatarTap;
     if (onTap != null && user != null) onTap(user);
   }
 
   void _onAvatarLongPress(ChatUser? user) {
-    final onLongPress = _chatListConfig.profileCircleConfig?.onAvatarLongPress;
+    final onLongPress = _chatListConfig.avatarConfig?.onAvatarLongPress;
     if (onLongPress != null && user != null) onLongPress(user);
   }
 

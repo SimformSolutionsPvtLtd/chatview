@@ -44,62 +44,61 @@ class ChatView extends StatefulWidget {
     required this.chatController,
     required this.chatViewState,
     super.key,
-    this.typeIndicatorConfig = const TypeIndicatorConfiguration(),
+    this.typingIndicatorConfig = const TypingIndicatorConfig(),
     this.onSendTap,
     this.onEditTap,
-    this.profileCircleConfig,
+    this.avatarConfig,
     this.chatBubbleConfig,
     this.repliedMessageConfig,
     this.swipeToReplyConfig,
-    this.replyPopupConfig,
+    this.messageActionsPopupConfig,
     this.reactionPopupConfig,
     this.loadMoreData,
     this.loadingWidget,
     this.messageConfig,
     this.isLastPage,
     this.appBar,
-    ChatBackgroundConfiguration? chatBackgroundConfig,
+    ChatBackgroundConfig? chatBackgroundConfig,
     this.sendMessageBuilder,
     this.onChatListTap,
-    ChatViewStateConfiguration? chatViewStateConfig,
-    this.featureActiveConfig = const FeatureActiveConfig(),
-    this.sendMessageConfig = const SendMessageConfiguration(),
+    ChatViewStateConfig? chatViewStateConfig,
+    this.features = const ChatViewFeatures(),
+    this.messageInputConfig = const MessageInputConfig(),
     this.emojiPickerSheetConfig,
     this.replyMessageBuilder,
     this.replySuggestionsConfig,
     this.scrollToBottomButtonConfig,
   }) : chatBackgroundConfig =
-           chatBackgroundConfig ?? const ChatBackgroundConfiguration(),
-       chatViewStateConfig =
-           chatViewStateConfig ?? const ChatViewStateConfiguration();
+           chatBackgroundConfig ?? const ChatBackgroundConfig(),
+       chatViewStateConfig = chatViewStateConfig ?? const ChatViewStateConfig();
 
   /// Provides configuration related to user profile circle avatar.
-  final ProfileCircleConfiguration? profileCircleConfig;
+  final MessageAvatarConfig? avatarConfig;
 
   /// Provides configurations related to chat bubble such as padding, margin, max
   /// width etc.
-  final ChatBubbleConfiguration? chatBubbleConfig;
+  final ChatBubbleConfig? chatBubbleConfig;
 
   /// Allow user to giving customisation different types
   /// messages.
-  final MessageConfiguration? messageConfig;
+  final MessageConfig? messageConfig;
 
   /// Provides configuration for replied message view which is located upon chat
   /// bubble.
-  final RepliedMessageConfiguration? repliedMessageConfig;
+  final RepliedMessageConfig? repliedMessageConfig;
 
   /// Provides configurations related to swipe chat bubble which triggers
   /// when user swipe chat bubble.
-  final SwipeToReplyConfiguration? swipeToReplyConfig;
+  final SwipeToReplyConfig? swipeToReplyConfig;
 
   /// Provides configuration for reply snack bar's appearance and options.
-  final ReplyPopupConfiguration? replyPopupConfig;
+  final MessageActionsPopupConfig? messageActionsPopupConfig;
 
   /// Provides configuration for reaction pop up appearance.
-  final ReactionPopupConfiguration? reactionPopupConfig;
+  final ReactionPopupConfig? reactionPopupConfig;
 
   /// Allow user to give customisation to background of chat
-  final ChatBackgroundConfiguration chatBackgroundConfig;
+  final ChatBackgroundConfig chatBackgroundConfig;
 
   /// Provides callback when user actions reaches to top and needs to load more
   /// chat
@@ -123,22 +122,22 @@ class ChatView extends StatefulWidget {
   final ReplyMessageWithReturnWidget? sendMessageBuilder;
 
   /// Allow user to giving customisation typing indicator.
-  final TypeIndicatorConfiguration typeIndicatorConfig;
+  final TypingIndicatorConfig typingIndicatorConfig;
 
   /// Provides controller for accessing few function for running chat.
   final ChatController chatController;
 
   /// Provides configuration of default text field in chat.
-  final SendMessageConfiguration sendMessageConfig;
+  final MessageInputConfig messageInputConfig;
 
   /// Provides current state of chat.
   final ChatViewState chatViewState;
 
   /// Provides configuration for chat view state appearance and functionality.
-  final ChatViewStateConfiguration chatViewStateConfig;
+  final ChatViewStateConfig chatViewStateConfig;
 
   /// Provides configuration for turn on/off specific features.
-  final FeatureActiveConfig featureActiveConfig;
+  final ChatViewFeatures features;
 
   /// Provides parameter so user can assign ChatViewAppbar.
   final Widget? appBar;
@@ -179,14 +178,14 @@ class ChatView extends StatefulWidget {
 
   /// Adds [imagePath] to the image preview above the text field, to be sent
   /// with the next text message, when
-  /// [SendMessageConfiguration.shouldSendImageWithText] is true. Otherwise the
+  /// [MessageInputConfig.shouldSendImageWithText] is true. Otherwise the
   /// image is sent right away through [onSendTap], with the current reply.
   ///
   /// Does nothing with a custom text field ([sendMessageBuilder]), which has
   /// no preview and sends its own messages.
   ///
   /// Call it from your own action buttons, such as a [GalleryActionButton] or
-  /// [CameraActionButton] in [TextFieldConfiguration.trailingActions]. The
+  /// [CameraActionButton] in [TextFieldConfig.trailingActions]. The
   /// built-in camera and gallery buttons already do this.
   ///
   /// [context] must be below [ChatView], such as the context passed to
@@ -212,15 +211,13 @@ class ChatView extends StatefulWidget {
 class _ChatViewState extends State<ChatView> {
   ChatController get chatController => widget.chatController;
 
-  ChatBackgroundConfiguration get chatBackgroundConfig =>
-      widget.chatBackgroundConfig;
+  ChatBackgroundConfig get chatBackgroundConfig => widget.chatBackgroundConfig;
 
   ChatViewState get chatViewState => widget.chatViewState;
 
-  ChatViewStateConfiguration get chatViewStateConfig =>
-      widget.chatViewStateConfig;
+  ChatViewStateConfig get chatViewStateConfig => widget.chatViewStateConfig;
 
-  FeatureActiveConfig get featureActiveConfig => widget.featureActiveConfig;
+  ChatViewFeatures get features => widget.features;
 
   // Created once here, not in ChatViewProvider, which is rebuilt (and
   // would reset them) every time the host rebuilds ChatView.
@@ -247,8 +244,8 @@ class _ChatViewState extends State<ChatView> {
     super.didUpdateWidget(oldWidget);
     // The notifier outlives host rebuilds, so a feature switched off must
     // clear what it left behind: its scroll lock.
-    final old = oldWidget.featureActiveConfig;
-    if (old.enableReactionPopup && !featureActiveConfig.enableReactionPopup) {
+    final old = oldWidget.features;
+    if (old.enableReactionPopup && !features.enableReactionPopup) {
       _showPopUp.value = false;
     }
   }
@@ -259,8 +256,8 @@ class _ChatViewState extends State<ChatView> {
     final useDefaultSendMessage = widget.sendMessageBuilder == null;
     return ChatViewProvider(
       chatController: chatController,
-      featureActiveConfig: featureActiveConfig,
-      profileCircleConfiguration: widget.profileCircleConfig,
+      features: features,
+      avatarConfig: widget.avatarConfig,
       editor: _editor,
       locale: PackageStrings.currentLocale,
       showPopUp: _showPopUp,
@@ -270,11 +267,11 @@ class _ChatViewState extends State<ChatView> {
         child: ConfigurationsInheritedWidget(
           chatBackgroundConfig: widget.chatBackgroundConfig,
           reactionPopupConfig: widget.reactionPopupConfig,
-          typeIndicatorConfig: widget.typeIndicatorConfig,
+          typingIndicatorConfig: widget.typingIndicatorConfig,
           chatBubbleConfig: widget.chatBubbleConfig,
-          replyPopupConfig: widget.replyPopupConfig,
+          messageActionsPopupConfig: widget.messageActionsPopupConfig,
           messageConfig: widget.messageConfig,
-          profileCircleConfig: widget.profileCircleConfig,
+          avatarConfig: widget.avatarConfig,
           repliedMessageConfig: widget.repliedMessageConfig,
           swipeToReplyConfig: widget.swipeToReplyConfig,
           emojiPickerSheetConfig: widget.emojiPickerSheetConfig,
@@ -359,7 +356,7 @@ class _ChatViewState extends State<ChatView> {
                                       // built-in SendMessageWidget is active.
                                       // With a custom sendMessageBuilder, the
                                       // caller handles edit via
-                                      // ReplyPopupConfiguration.onEditTap.
+                                      // MessageActionsPopupConfig.onEditTap.
                                       assignEditMessage:
                                           useDefaultSendMessage &&
                                               widget.onEditTap != null
@@ -370,9 +367,9 @@ class _ChatViewState extends State<ChatView> {
                                 },
                               ),
                             ),
-                            if (featureActiveConfig.enableTextField &&
+                            if (features.enableTextField &&
                                 useDefaultSendMessage &&
-                                featureActiveConfig.enableScrollToBottomButton)
+                                features.enableScrollToBottomButton)
                               LayoutId(
                                 id: ChatBodySlot.scrollToBottomButton,
                                 child: Align(
@@ -393,12 +390,12 @@ class _ChatViewState extends State<ChatView> {
                                   ),
                                 ),
                               ),
-                            if (featureActiveConfig.enableTextField)
+                            if (features.enableTextField)
                               LayoutId(
                                 id: ChatBodySlot.messageInput,
                                 child: SendMessageWidget(
                                   sendMessageBuilder: widget.sendMessageBuilder,
-                                  sendMessageConfig: widget.sendMessageConfig,
+                                  messageInputConfig: widget.messageInputConfig,
                                   onSendTap: _onSendTap,
                                   onImageSelected: _handleImageSelection,
                                   onEditTap: widget.onEditTap,
@@ -413,7 +410,7 @@ class _ChatViewState extends State<ChatView> {
                     ],
                   ),
                 ),
-                if (featureActiveConfig.enableReactionPopup)
+                if (features.enableReactionPopup)
                   ValueListenableBuilder<bool>(
                     valueListenable: _showPopUp,
                     builder: (_, showPopupValue, child) {
@@ -458,15 +455,15 @@ class _ChatViewState extends State<ChatView> {
   }
 
   /// Adds a picked image to the preview above the text field, or sends it right
-  /// away when [SendMessageConfiguration.shouldSendImageWithText] is false.
+  /// away when [MessageInputConfig.shouldSendImageWithText] is false.
   void _handleImageSelection(String imagePath) {
     // Only the built-in text field shows the preview and sends images.
     if (imagePath.isEmpty ||
-        !featureActiveConfig.enableTextField ||
+        !features.enableTextField ||
         widget.sendMessageBuilder != null) {
       return;
     }
-    if (widget.sendMessageConfig.shouldSendImageWithText) {
+    if (widget.messageInputConfig.shouldSendImageWithText) {
       _editor
         ..addImage(imagePath)
         ..focusNode.requestFocus();

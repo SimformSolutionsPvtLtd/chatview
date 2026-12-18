@@ -23,6 +23,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/reactions/message_reaction_configuration.dart';
 import '../../utils/measure_size.dart';
 import 'reactions_bottomsheet.dart';
@@ -59,9 +60,7 @@ class _ReactionWidgetState extends State<ReactionWidget> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (chatViewIW != null) {
-      chatController = chatViewIW!.chatController;
-    }
+    chatController = ChatViewProvider.of(context).chatController;
   }
 
   @override

@@ -13,6 +13,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
 
+import '../helpers/chat_view_provider_host.dart';
+
 /// Sending indicators start no animation for a settled message, and a custom
 /// typing indicator runs no dot tickers and scales out when hidden.
 void main() {
@@ -78,10 +80,12 @@ void main() {
   testWidgets('a custom typing indicator runs no dot tickers', (tester) async {
     const custom = Key('custom');
     Widget indicator({required bool show}) => app(
-      TypingIndicator(
-        showIndicator: show,
-        typeIndicatorConfig: const TypeIndicatorConfiguration(
-          customIndicator: SizedBox(key: custom, width: 20, height: 20),
+      ChatViewProviderHost(
+        child: TypingIndicator(
+          showIndicator: show,
+          typeIndicatorConfig: const TypeIndicatorConfiguration(
+            customIndicator: SizedBox(key: custom, width: 20, height: 20),
+          ),
         ),
       ),
     );
@@ -165,10 +169,12 @@ void main() {
 
   group('default typing dots', () {
     Widget indicator({required bool show, Widget? custom}) => app(
-      TypingIndicator(
-        showIndicator: show,
-        typeIndicatorConfig: TypeIndicatorConfiguration(
-          customIndicator: custom,
+      ChatViewProviderHost(
+        child: TypingIndicator(
+          showIndicator: show,
+          typeIndicatorConfig: TypeIndicatorConfiguration(
+            customIndicator: custom,
+          ),
         ),
       ),
     );

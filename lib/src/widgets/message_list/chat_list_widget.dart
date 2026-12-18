@@ -24,6 +24,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../chatview.dart';
 import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../reply/reply_popup_widget.dart';
 import 'chat_groupedlist_widget.dart';
 
@@ -73,6 +74,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
 
   ScrollController get scrollController => chatController.scrollController;
 
+  late ChatViewProvider _provider;
   FeatureActiveConfig? featureActiveConfig;
   ChatUser? currentUser;
 
@@ -100,10 +102,9 @@ class _ChatListWidgetState extends State<ChatListWidget> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (chatViewIW != null) {
-      featureActiveConfig = chatViewIW!.featureActiveConfig;
-      currentUser = chatViewIW!.chatController.currentUser;
-    }
+    _provider = ChatViewProvider.of(context);
+    featureActiveConfig = _provider.featureActiveConfig;
+    currentUser = _provider.chatController.currentUser;
   }
 
   @override
@@ -112,15 +113,15 @@ class _ChatListWidgetState extends State<ChatListWidget> {
       isLastPage: widget.isLastPage,
       loadMoreData: widget.loadMoreData,
       loadingWidget: widget.loadingWidget,
-      showPopUp: chatViewIW!.showPopUp,
+      showPopUp: _provider.showPopUp,
       scrollController: scrollController,
       isEnableSwipeToSeeTime: _resolveSwipeToSeeTime,
       assignReplyMessage: widget.assignReplyMessage,
       onChatListTap: _onChatListTap,
       onChatBubbleLongPress: (yCoordinate, xCoordinate, message) {
         if (featureActiveConfig?.enableReactionPopup ?? false) {
-          chatViewIW
-            ?..reactionPopupKey.currentState?.refreshWidget(
+          _provider
+            ..reactionPopupKey.currentState?.refreshWidget(
               message: message,
               xCoordinate: xCoordinate,
               yCoordinate: yCoordinate,
@@ -180,7 +181,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
                 onReplyTap: () {
                   widget.assignReplyMessage(message);
                   if (featureActiveConfig?.enableReactionPopup ?? false) {
-                    chatViewIW?.showPopUp.value = false;
+                    _provider.showPopUp.value = false;
                   }
                   ScaffoldMessenger.of(context).hideCurrentSnackBar();
                   replyPopup?.onReplyTap?.call(message);
@@ -202,7 +203,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
   void _handleEditTap(Message message, ReplyPopupConfiguration? replyPopup) {
     widget.assignEditMessage?.call(message);
     if (featureActiveConfig?.enableReactionPopup ?? false) {
-      chatViewIW?.showPopUp.value = false;
+      _provider.showPopUp.value = false;
     }
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     replyPopup?.onEditTap?.call(message);
@@ -215,7 +216,7 @@ class _ChatListWidgetState extends State<ChatListWidget> {
       // changes, so every text field focus would rebuild the whole list.
       FocusManager.instance.primaryFocus?.unfocus();
     }
-    chatViewIW?.showPopUp.value = false;
+    _provider.showPopUp.value = false;
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
   }
 }

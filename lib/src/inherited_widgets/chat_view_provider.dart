@@ -25,16 +25,21 @@ import 'package:flutter/widgets.dart';
 
 import '../models/config_models/chat_view/feature_active_config.dart';
 import '../models/config_models/chat_view/profile_circle_configuration.dart';
+import '../utils/chat_view_locale.dart';
 import '../widgets/reactions/reaction_popup.dart';
 
-/// This widget for alternative of excessive amount of passing arguments
-/// over widgets.
-class ChatViewInheritedWidget extends InheritedWidget {
-  const ChatViewInheritedWidget({
+/// Shares what `ChatView` owns with the widgets below it: the controller, the
+/// feature switches, the text field state and the reaction pop-up state.
+///
+/// The notifiers and keys are created once by `ChatView`'s state, so they
+/// outlive host rebuilds of `ChatView`.
+class ChatViewProvider extends InheritedWidget {
+  const ChatViewProvider({
     required super.child,
     required this.featureActiveConfig,
     required this.chatController,
     required this.chatTextFieldViewKey,
+    required this.locale,
     required this.showPopUp,
     required this.chatTextFieldHeight,
     required this.reactionPopupKey,
@@ -47,19 +52,32 @@ class ChatViewInheritedWidget extends InheritedWidget {
   final ChatController chatController;
   final GlobalKey chatTextFieldViewKey;
 
-  /// Owned by `ChatView`'s state, so they outlive rebuilds of this widget.
+  /// The strings in use. A new locale wakes the dependents, also the message
+  /// bubbles that otherwise skip rebuilds.
+  final ChatViewLocale locale;
+
   final ValueNotifier<bool> showPopUp;
   final ValueNotifier<double> chatTextFieldHeight;
   final GlobalKey<ReactionPopupState> reactionPopupKey;
 
-  static ChatViewInheritedWidget? of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<ChatViewInheritedWidget>();
+  /// The closest [ChatViewProvider]. The widgets that use it are only built
+  /// inside a `ChatView`.
+  static ChatViewProvider of(BuildContext context) {
+    final provider = context
+        .dependOnInheritedWidgetOfExactType<ChatViewProvider>();
+    assert(
+      provider != null,
+      'No ChatViewProvider found: use this inside a ChatView',
+    );
+    return provider!;
+  }
 
   @override
-  bool updateShouldNotify(covariant ChatViewInheritedWidget oldWidget) =>
+  bool updateShouldNotify(covariant ChatViewProvider oldWidget) =>
       oldWidget.featureActiveConfig != featureActiveConfig ||
       // Widgets cache the controller in `didChangeDependencies`, so a
       // controller swapped in place must wake them.
       !identical(oldWidget.chatController, chatController) ||
-      oldWidget.profileCircleConfiguration != profileCircleConfiguration;
+      oldWidget.profileCircleConfiguration != profileCircleConfiguration ||
+      !identical(oldWidget.locale, locale);
 }

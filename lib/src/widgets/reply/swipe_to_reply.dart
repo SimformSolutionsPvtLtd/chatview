@@ -23,7 +23,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import 'reply_icon.dart';
 
 class SwipeToReply extends StatefulWidget {
@@ -72,7 +72,7 @@ class _SwipeToReplyState extends State<SwipeToReply>
 
   @override
   Widget build(BuildContext context) {
-    return !(chatViewIW?.featureActiveConfig.enableSwipeToReply ?? true)
+    return !ChatViewProvider.of(context).featureActiveConfig.enableSwipeToReply
         ? widget.child
         : GestureDetector(
             onHorizontalDragStart: (details) {

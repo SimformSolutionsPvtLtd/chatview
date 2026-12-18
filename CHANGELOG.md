@@ -51,6 +51,7 @@
 * **Breaking**: [501](https://github.com/SimformSolutionsPvtLtd/chatview/pull/501) :recycle: The chat list's context menu on web and desktop uses `MenuAnchor`, so it can be used with the arrow keys and Escape, and it closes when you click outside it or tap a custom action. `popupMenuTheme` no longer styles it and it is a little more compact by default; style it with `menuTheme` and `menuButtonTheme` instead.
 * **Feat**: [502](https://github.com/SimformSolutionsPvtLtd/chatview/pull/502) :sparkles: Add `couldNotLoadImage` to `ChatViewLocale`, shown in place of an image that failed to load.
 * **Feat**: [502](https://github.com/SimformSolutionsPvtLtd/chatview/pull/502) :sparkles: `ChatView` and `ChatList` use the added locale (`PackageStrings.addLocaleObject`) that matches the app's locale, or English when none matches, until `PackageStrings.setLocale` is called. **Note:** an app that adds a locale without calling `setLocale` now switches to it on devices in that locale. The locale is shared by the whole app, so chats under different locales overwrite each other.
+* **Refactor**: [503](https://github.com/SimformSolutionsPvtLtd/chatview/pull/503) :recycle: `ChatView` shares its state with its widgets through one internal provider that also carries the current `ChatViewLocale`, so messages, reactions and status labels update when the app's locale changes.
 
 ## 3.1.0
 

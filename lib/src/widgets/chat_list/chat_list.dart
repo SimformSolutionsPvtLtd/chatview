@@ -167,6 +167,9 @@ class _ChatListState extends State<ChatList> {
 
   @override
   Widget build(BuildContext context) {
+    // In build, before the children: didChangeDependencies here adds a
+    // listener each time it runs.
+    PackageStrings.followAppLocale(Localizations.maybeLocaleOf(context));
     return CustomScrollView(
       controller: _scrollController,
       // Older Flutter versions don't accept null for this parameter, so a null

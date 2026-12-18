@@ -64,6 +64,7 @@ final class ChatViewLocale {
     this.read = 'Read',
     this.notDelivered = 'Not delivered',
     this.moreReactions = 'More reactions',
+    this.couldNotLoadImage = "Couldn't load image",
   });
 
   /// Create from `Map<String, String>`
@@ -110,6 +111,8 @@ final class ChatViewLocale {
       read: map['read']?.toString() ?? 'Read',
       notDelivered: map['notDelivered']?.toString() ?? 'Not delivered',
       moreReactions: map['moreReactions']?.toString() ?? 'More reactions',
+      couldNotLoadImage:
+          map['couldNotLoadImage']?.toString() ?? "Couldn't load image",
     );
   }
 
@@ -170,6 +173,9 @@ final class ChatViewLocale {
 
   /// Accessibility label for the "+" button in the reaction pop-up.
   final String moreReactions;
+
+  /// Shown in place of an image message that failed to load.
+  final String couldNotLoadImage;
 
   /// English defaults
   static const en = ChatViewLocale(

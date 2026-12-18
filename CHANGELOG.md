@@ -45,6 +45,7 @@
 * **Refactor**: [497](https://github.com/SimformSolutionsPvtLtd/chatview/pull/497) :recycle: `dart:io` is no longer imported, so the package builds for Wasm. Local images and files go through a conditional import, and a locally stored image on web is loaded as a network image.
 * **Perf**: [500](https://github.com/SimformSolutionsPvtLtd/chatview/pull/500) :zap: The "+" menu uses `OverlayPortal`, and the message time fades with `FadeTransition` instead of `Opacity`.
 * **Refactor**: [501](https://github.com/SimformSolutionsPvtLtd/chatview/pull/501) :recycle: The chat list's context menu on web and desktop uses `MenuAnchor`, so it can be used with the arrow keys and Escape, and it closes when you click outside it. Style it with `menuTheme` and `menuButtonTheme` instead of `popupMenuTheme`.
+* **Feat**: [502](https://github.com/SimformSolutionsPvtLtd/chatview/pull/502) :sparkles: Add `couldNotLoadImage` to `ChatViewLocale`, shown in place of an image that failed to load. `ChatView` and `ChatList` use the added locale (`PackageStrings.addLocaleObject`) that matches the app's locale, until `PackageStrings.setLocale` is called.
 
 ## 3.1.0
 

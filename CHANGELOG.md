@@ -49,6 +49,8 @@
 * **Perf**: [500](https://github.com/SimformSolutionsPvtLtd/chatview/pull/500) :zap: The "+" menu uses `OverlayPortal`, and the message time fades with `FadeTransition` instead of `Opacity`.
 * **Feat**: [500](https://github.com/SimformSolutionsPvtLtd/chatview/pull/500) :sparkles: Add `menuBackgroundColor` to `OverlayActionButton` to set the "+" menu's background. It stays white by default.
 * **Breaking**: [501](https://github.com/SimformSolutionsPvtLtd/chatview/pull/501) :recycle: The chat list's context menu on web and desktop uses `MenuAnchor`, so it can be used with the arrow keys and Escape, and it closes when you click outside it or tap a custom action. `popupMenuTheme` no longer styles it and it is a little more compact by default; style it with `menuTheme` and `menuButtonTheme` instead.
+* **Feat**: [502](https://github.com/SimformSolutionsPvtLtd/chatview/pull/502) :sparkles: Add `couldNotLoadImage` to `ChatViewLocale`, shown in place of an image that failed to load.
+* **Feat**: [502](https://github.com/SimformSolutionsPvtLtd/chatview/pull/502) :sparkles: `ChatView` and `ChatList` use the added locale (`PackageStrings.addLocaleObject`) that matches the app's locale, or English when none matches, until `PackageStrings.setLocale` is called. **Note:** an app that adds a locale without calling `setLocale` now switches to it on devices in that locale. The locale is shared by the whole app, so chats under different locales overwrite each other.
 
 ## 3.1.0
 

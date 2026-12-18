@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../extensions/extensions.dart';
 import '../../../models/config_models/chat_view/message/image_message_configuration.dart';
-import '../../../utils/constants/constants.dart';
 import '../../../utils/local_file/local_file.dart';
+import '../../../utils/package_strings.dart';
 
 class AdaptiveImage extends StatelessWidget {
   const AdaptiveImage({
@@ -64,15 +64,15 @@ class AdaptiveImage extends StatelessWidget {
 
   Widget _buildError(BuildContext context, Object error) =>
       errorBuilder?.call(context, imageUrl, error) ??
-      const Center(
+      Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline, size: 30, color: Colors.white70),
-            SizedBox(height: 8),
+            const Icon(Icons.error_outline, size: 30, color: Colors.white70),
+            const SizedBox(height: 8),
             Text(
-              couldNotLoadImage,
-              style: TextStyle(color: Colors.white70, fontSize: 12),
+              PackageStrings.currentLocale.couldNotLoadImage,
+              style: const TextStyle(color: Colors.white70, fontSize: 12),
             ),
           ],
         ),

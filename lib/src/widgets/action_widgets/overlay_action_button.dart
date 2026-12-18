@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../chatview.dart' show ChatView;
 import '../../models/config_models/chat_view/message_input/overlay_action_widget.dart';
+import 'plus_menu.dart';
 import 'text_field_action_button.dart';
 
 /// Custom action button that displays a plus icon and
@@ -14,6 +15,7 @@ class OverlayActionButton extends TextFieldActionButton {
     required super.icon,
     required this.actions,
     this.isLeading = false,
+    this.menuBackgroundColor = Colors.white,
     super.key,
     super.onPressed,
     super.color,
@@ -27,6 +29,9 @@ class OverlayActionButton extends TextFieldActionButton {
   /// or trailing edge (right).
   final bool isLeading;
 
+  /// Background colour of the menu of [actions].
+  final Color menuBackgroundColor;
+
   @override
   State<OverlayActionButton> createState() => _OverlayActionButtonState();
 }
@@ -36,8 +41,16 @@ class _OverlayActionButtonState
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   static const Duration _overlayDuration = Duration(milliseconds: 250);
 
-  /// The entry while the overlay is shown, null otherwise.
-  OverlayEntry? _plusOverlayEntry;
+  /// Shows the menu in the root overlay. The menu leaves the overlay with
+  /// this button, so a closing screen cannot leave it behind.
+  final _portal = OverlayPortalController();
+
+  /// Where the menu goes and what it holds, set when it opens.
+  double _overlayLeft = 0;
+  double _overlayBottom = 0;
+  double _overlayWidth = 0;
+  List<OverlayActionWidget> _options = const [];
+  ReplyMessage? _replyMessage;
 
   /// True while the overlay slides out, so a second dismiss is ignored.
   bool _isHiding = false;
@@ -71,21 +84,37 @@ class _OverlayActionButtonState
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      key: _plusIconKey,
-      icon: widget.icon,
-      color: widget.color,
-      style: widget.style,
-      onPressed: () {
-        widget.onPressed != null
-            ? widget.onPressed?.call(context)
-            : _showOverlay(
-                widget.actions,
-                plusIconKey: _plusIconKey,
-                isLeading: widget.isLeading, // Pass isLeading
-                replyMessage: ChatView.getReplyMessage(context),
-              );
-      },
+    return OverlayPortal(
+      controller: _portal,
+      overlayLocation: OverlayChildLocation.rootOverlay,
+      overlayChildBuilder: (_) => PlusMenu(
+        left: _overlayLeft,
+        bottom: _overlayBottom,
+        width: _overlayWidth,
+        opacity: _overlayCurve,
+        position: _overlayOffsetAnimation,
+        isLeading: widget.isLeading,
+        backgroundColor: widget.menuBackgroundColor,
+        options: _options,
+        replyMessage: _replyMessage,
+        onDismiss: () => unawaited(hideOverlay()),
+      ),
+      child: IconButton(
+        key: _plusIconKey,
+        icon: widget.icon,
+        color: widget.color,
+        style: widget.style,
+        onPressed: () {
+          widget.onPressed != null
+              ? widget.onPressed?.call(context)
+              : _showOverlay(
+                  widget.actions,
+                  plusIconKey: _plusIconKey,
+                  isLeading: widget.isLeading, // Pass isLeading
+                  replyMessage: ChatView.getReplyMessage(context),
+                );
+        },
+      ),
     );
   }
 
@@ -97,8 +126,6 @@ class _OverlayActionButtonState
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    // The screen can close while the overlay is open or sliding out.
-    _removeOverlay();
     _overlayCurve.dispose();
     _overlayAnimationController.dispose();
     super.dispose();
@@ -119,7 +146,7 @@ class _OverlayActionButtonState
     // Already open: a second one would leave the first entry on screen. This
     // also ignores taps on "+" during the 250 ms slide-out, on purpose: the
     // closing entry is removed only when its animation ends.
-    if (_plusOverlayEntry != null) return;
+    if (_portal.isShowing) return;
 
     _overlayAnimationController.reset();
 
@@ -160,73 +187,12 @@ class _OverlayActionButtonState
       isLeading: isLeading,
     );
 
-    final entry = _plusOverlayEntry = OverlayEntry(
-      builder: (context) {
-        return GestureDetector(
-          onTap: hideOverlay, // Dismiss overlay on outside tap
-          child: Material(
-            color: Colors.transparent,
-            child: Stack(
-              children: [
-                Positioned(
-                  left: overlayLeft,
-                  bottom: overlayBottom,
-                  width: overlayWidth,
-                  child: FadeTransition(
-                    opacity: _overlayCurve,
-                    child: SlideTransition(
-                      position: _overlayOffsetAnimation,
-                      child: Container(
-                        // Overlay container with animation, shadow,
-                        // and rounded corners
-                        margin: const EdgeInsets.only(bottom: 4),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(20),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withAlpha(
-                                (0.08 * 255).round(),
-                              ),
-                              blurRadius: 12,
-                            ),
-                          ],
-                        ),
-                        child: SizedBox(
-                          height: 48,
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            // The root overlay has no Scaffold to remove the screen's
-                            // safe-area insets, which a horizontal list adds itself.
-                            padding: EdgeInsets.zero,
-                            reverse: !isLeading, // Reverse for trailing
-                            itemCount: plusOptions.length,
-                            itemBuilder: (context, index) {
-                              final option = plusOptions[index];
-                              return IconButton(
-                                icon: option.icon,
-                                tooltip: option.label,
-                                onPressed: () {
-                                  unawaited(hideOverlay());
-                                  option.onTap.call(replyMessage);
-                                },
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-    Overlay.of(context, rootOverlay: true).insert(entry);
+    _overlayLeft = overlayLeft;
+    _overlayBottom = overlayBottom;
+    _overlayWidth = overlayWidth;
+    _options = plusOptions;
+    _replyMessage = replyMessage;
+    _portal.show();
     unawaited(_overlayAnimationController.forward());
   }
 
@@ -285,20 +251,12 @@ class _OverlayActionButtonState
   ///
   /// Safe to call more than once: taps while it slides out are ignored.
   Future<void> hideOverlay() async {
-    if (_plusOverlayEntry == null || _isHiding) return;
+    if (!_portal.isShowing || _isHiding) return;
     _isHiding = true;
     await _overlayAnimationController.reverse();
-    // If the widget was disposed meanwhile, dispose() already removed it.
-    _removeOverlay();
-  }
-
-  void _removeOverlay() {
-    final entry = _plusOverlayEntry;
-    if (entry == null) return;
-    _plusOverlayEntry = null;
+    // Disposed meanwhile: the menu already left with this button.
+    if (!mounted) return;
+    _portal.hide();
     _isHiding = false;
-    entry
-      ..remove()
-      ..dispose();
   }
 }

@@ -8,7 +8,11 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   var taps = 0;
 
-  Future<void> mount(WidgetTester tester, {int optionCount = 1}) async {
+  Future<void> mount(
+    WidgetTester tester, {
+    int optionCount = 1,
+    Color menuBackgroundColor = Colors.white,
+  }) async {
     taps = 0;
     final controller = ChatController(
       initialMessageList: const [],
@@ -28,6 +32,7 @@ void main() {
                 leadingActions: (_, _) => [
                   OverlayActionButton(
                     icon: const Icon(Icons.add),
+                    menuBackgroundColor: menuBackgroundColor,
                     actions: [
                       for (var i = 0; i < optionCount; i++)
                         OverlayActionWidget(
@@ -157,5 +162,29 @@ void main() {
     expect(closing, inExclusiveRange(0, 1));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('option')), findsNothing);
+  });
+
+  Future<Color?> openMenuColor(WidgetTester tester) async {
+    await tester.tap(find.byIcon(Icons.add));
+    await tester.pumpAndSettle();
+    final box = tester.widget<Container>(
+      find
+          .ancestor(
+            of: find.byKey(const Key('option')),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+    return (box.decoration! as BoxDecoration).color;
+  }
+
+  testWidgets('the menu is white by default', (tester) async {
+    await mount(tester);
+    expect(await openMenuColor(tester), Colors.white);
+  });
+
+  testWidgets('the menu uses menuBackgroundColor', (tester) async {
+    await mount(tester, menuBackgroundColor: Colors.black);
+    expect(await openMenuColor(tester), Colors.black);
   });
 }

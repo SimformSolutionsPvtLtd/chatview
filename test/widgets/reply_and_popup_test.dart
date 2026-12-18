@@ -1,7 +1,6 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
-import 'package:chatview/src/widgets/reply/reply_message_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -45,11 +44,11 @@ Future<ChatController> _mount(WidgetTester tester) async {
 void main() {
   testWidgets('reply title follows each new reply', (tester) async {
     await _mount(tester);
-    final state = tester.state<ReplyMessageViewState>(
-      find.byType(ReplyMessageView),
-    );
+    final replyMessage = ChatViewProvider.of(
+      tester.element(find.byType(ChatGroupedListWidget)),
+    ).editor.replyMessage;
 
-    state.replyMessage.value = const ReplyMessage(
+    replyMessage.value = const ReplyMessage(
       message: 'hello',
       replyTo: '2',
       replyBy: '1',
@@ -57,7 +56,7 @@ void main() {
     await tester.pump();
     expect(find.text('Replying to Alice'), findsOneWidget);
 
-    state.replyMessage.value = const ReplyMessage(
+    replyMessage.value = const ReplyMessage(
       message: 'hi again',
       replyTo: '3',
       replyBy: '1',

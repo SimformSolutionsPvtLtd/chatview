@@ -8,19 +8,13 @@ import '../../utils/package_strings.dart';
 import '../../values/typedefs.dart';
 import 'reply_message_type_view.dart';
 
-class ReplyMessageView extends StatefulWidget {
+class ReplyMessageView extends StatelessWidget {
   const ReplyMessageView({
     required this.sendMessageConfig,
     required this.messageConfig,
     required this.builder,
-    required this.onChange,
-    this.initialReplyMessage = const ReplyMessage(),
     super.key,
   });
-
-  /// The reply shown when this view is created, so a view added while a
-  /// reply is active starts with that reply instead of empty.
-  final ReplyMessage initialReplyMessage;
 
   /// Provides configuration for sending message.
   final SendMessageConfiguration? sendMessageConfig;
@@ -31,43 +25,11 @@ class ReplyMessageView extends StatefulWidget {
   /// Provides a callback for the view when replying to message
   final CustomViewForReplyMessage? builder;
 
-  /// Provides a callback when reply message changes.
-  final ValueSetter<ReplyMessage> onChange;
-
-  @override
-  State<ReplyMessageView> createState() => ReplyMessageViewState();
-}
-
-class ReplyMessageViewState extends State<ReplyMessageView> {
-  late final ValueNotifier<ReplyMessage> replyMessage = ValueNotifier(
-    widget.initialReplyMessage,
-  );
-
-  ChatUser? currentUser;
-
-  ChatUser? get repliedUser => replyMessage.value.replyTo.isNotEmpty
-      ? ChatViewProvider.of(context).chatController
-            .getUserFromId(replyMessage.value.replyTo)
-      : null;
-
-  String get _replyTo => replyMessage.value.replyTo == currentUser?.id
-      ? PackageStrings.currentLocale.you
-      : repliedUser?.name ?? '';
-
-  @override
-  void initState() {
-    replyMessage.addListener(_handleReplyMessageChange);
-    super.initState();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    currentUser = ChatViewProvider.of(context).chatController.currentUser;
-  }
-
   @override
   Widget build(BuildContext context) {
+    final provider = ChatViewProvider.of(context);
+    final chatController = provider.chatController;
+    final replyMessage = provider.editor.replyMessage;
     return ValueListenableBuilder<ReplyMessage>(
       valueListenable: replyMessage,
       builder: (_, state, child) {
@@ -76,14 +38,18 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
         }
 
         // Computed here so it follows each new reply, not just parent rebuilds.
-        final replyTitle = '${PackageStrings.currentLocale.replyTo} $_replyTo';
+        final replyTo = state.replyTo == chatController.currentUser.id
+            ? PackageStrings.currentLocale.you
+            : state.replyTo.isEmpty
+            ? ''
+            : chatController.getUserFromId(state.replyTo).name;
+        final replyTitle = '${PackageStrings.currentLocale.replyTo} $replyTo';
 
-        return widget.builder?.call(context, state) ??
+        return builder?.call(context, state) ??
             Container(
               decoration: BoxDecoration(
                 color:
-                    widget.sendMessageConfig?.textFieldBackgroundColor ??
-                    Colors.white,
+                    sendMessageConfig?.textFieldBackgroundColor ?? Colors.white,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(14),
                 ),
@@ -100,7 +66,7 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
                 padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
                 decoration: BoxDecoration(
                   color:
-                      widget.sendMessageConfig?.replyDialogColor ??
+                      sendMessageConfig?.replyDialogColor ??
                       Colors.grey.shade200,
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                 ),
@@ -118,7 +84,7 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color:
-                                  widget.sendMessageConfig?.replyTitleColor ??
+                                  sendMessageConfig?.replyTitleColor ??
                                   Colors.deepPurple,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0.25,
@@ -131,19 +97,20 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
                           icon: Icon(
                             Icons.close,
                             color:
-                                widget.sendMessageConfig?.closeIconColor ??
+                                sendMessageConfig?.closeIconColor ??
                                 Colors.black,
                             size: 16,
                           ),
-                          onPressed: onClose,
+                          onPressed: () =>
+                              replyMessage.value = const ReplyMessage(),
                         ),
                       ],
                     ),
                     ReplyMessageTypeView(
                       message: state,
                       customMessageReplyViewBuilder:
-                          widget.messageConfig?.customMessageReplyViewBuilder,
-                      sendMessageConfig: widget.sendMessageConfig,
+                          messageConfig?.customMessageReplyViewBuilder,
+                      sendMessageConfig: sendMessageConfig,
                     ),
                   ],
                 ),
@@ -151,21 +118,5 @@ class ReplyMessageViewState extends State<ReplyMessageView> {
             );
       },
     );
-  }
-
-  @override
-  void dispose() {
-    replyMessage
-      ..removeListener(_handleReplyMessageChange)
-      ..dispose();
-    super.dispose();
-  }
-
-  void _handleReplyMessageChange() {
-    widget.onChange.call(replyMessage.value);
-  }
-
-  void onClose() {
-    replyMessage.value = const ReplyMessage();
   }
 }

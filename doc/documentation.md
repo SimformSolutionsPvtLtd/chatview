@@ -1463,6 +1463,33 @@ MaterialApp(
 )
 ```
 
+### EditMessageView
+
+`EditMessageView` is no longer exported. The built-in message input still shows the *Editing*
+header when a message is edited. With a custom `sendMessageBuilder`, show your own header from
+`ReplyPopupConfiguration.onEditTap`.
+
+### ChatView.getReplyMessage
+
+With the text field off (`enableTextField: false`), `ChatView.getReplyMessage` returns an empty
+`ReplyMessage` instead of `null`. Check for an empty reply instead of `null`:
+
+**Before (3.x):**
+```dart
+final reply = ChatView.getReplyMessage(context);
+if (reply == null) {
+  // Not replying.
+}
+```
+
+**After (4.0.0):**
+```dart
+final reply = ChatView.getReplyMessage(context);
+if (reply == null || reply.messageId.isEmpty) {
+  // Not replying.
+}
+```
+
 ## Migration Guide for ChatView 3.0.0
 This guide will help you migrate your code from previous versions of ChatView to version 3.0.0.
 

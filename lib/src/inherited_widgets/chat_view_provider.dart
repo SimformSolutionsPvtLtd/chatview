@@ -30,8 +30,7 @@ import '../widgets/message_input/message_editor_controller.dart';
 import '../widgets/reactions/reaction_popup.dart';
 
 /// Shares what `ChatView` owns with the widgets below it: the controller, the
-/// feature switches, the message editor, the text field height and the
-/// reaction pop-up state.
+/// feature switches, the message editor and the reaction pop-up state.
 ///
 /// The notifiers and keys are created once by `ChatView`'s state, so they
 /// outlive host rebuilds of `ChatView`.
@@ -40,11 +39,9 @@ class ChatViewProvider extends InheritedWidget {
     required super.child,
     required this.featureActiveConfig,
     required this.chatController,
-    required this.chatTextFieldViewKey,
     required this.editor,
     required this.locale,
     required this.showPopUp,
-    required this.chatTextFieldHeight,
     required this.reactionPopupKey,
     super.key,
     this.profileCircleConfiguration,
@@ -53,7 +50,6 @@ class ChatViewProvider extends InheritedWidget {
   final FeatureActiveConfig featureActiveConfig;
   final ProfileCircleConfiguration? profileCircleConfiguration;
   final ChatController chatController;
-  final GlobalKey chatTextFieldViewKey;
 
   /// The reply, edit, selected images, text and focus of the message input.
   final MessageEditorController editor;
@@ -63,7 +59,6 @@ class ChatViewProvider extends InheritedWidget {
   final ChatViewLocale locale;
 
   final ValueNotifier<bool> showPopUp;
-  final ValueNotifier<double> chatTextFieldHeight;
   final GlobalKey<ReactionPopupState> reactionPopupKey;
 
   /// The closest [ChatViewProvider]. The widgets that use it are only built

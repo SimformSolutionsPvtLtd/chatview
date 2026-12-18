@@ -49,6 +49,7 @@
 * **Breaking**: [503](https://github.com/SimformSolutionsPvtLtd/chatview/pull/503) :recycle: `ReactionWidget`, `ReactionPopup`, `SuggestionList`, `ScrollToBottomButton`, `TypingIndicator` and the message and status widgets must now be built inside a `ChatView`. Outside one they used to run with missing values; now they fail an assertion in debug builds.
 * **Breaking**: [504](https://github.com/SimformSolutionsPvtLtd/chatview/pull/504) :recycle: `EditMessageView` no longer takes `onChange` and must be placed inside a `ChatView`, whose message editor it now reads the message being edited from. `EditMessageViewState` is removed.
 * **Fix**: [504](https://github.com/SimformSolutionsPvtLtd/chatview/pull/504) :bug: Sending an image without text now also closes the reply preview above the text field.
+* **Perf**: [505](https://github.com/SimformSolutionsPvtLtd/chatview/pull/505) :zap: `ChatView` lays out the message list and the text field with `CustomMultiChildLayout`, so the list's bottom padding follows the text field's height in the same frame instead of one frame later.
 
 ## 3.1.0
 

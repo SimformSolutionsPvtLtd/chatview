@@ -19,11 +19,9 @@ class ChatViewProviderHost extends StatelessWidget {
       otherUsers: const [],
     ),
     featureActiveConfig: const FeatureActiveConfig(),
-    chatTextFieldViewKey: GlobalKey(),
     editor: MessageEditorController(),
     locale: ChatViewLocale.en,
     showPopUp: ValueNotifier(false),
-    chatTextFieldHeight: ValueNotifier(0),
     reactionPopupKey: GlobalKey(),
     child: child,
   );

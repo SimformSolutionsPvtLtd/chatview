@@ -1,11 +1,12 @@
 import 'package:chatview/chatview.dart';
-import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
+import 'package:chatview/src/widgets/message_input/send_message_widget.dart';
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The message list reserves bottom padding equal to the text field's height.
-/// It must follow the field as it grows and shrinks while typing.
+/// It must follow the field as it grows and shrinks while typing, in the same
+/// frame.
 void main() {
   Future<void> mount(
     WidgetTester tester, {
@@ -52,12 +53,8 @@ void main() {
               as EdgeInsets)
           .bottom;
 
-  double fieldHeight(WidgetTester tester) => tester
-      .widget<ChatViewProvider>(find.byType(ChatViewProvider))
-      .chatTextFieldViewKey
-      .currentContext!
-      .size!
-      .height;
+  double fieldHeight(WidgetTester tester) =>
+      tester.getSize(find.byType(SendMessageWidget)).height;
 
   testWidgets('padding follows the default text field while typing', (
     tester,
@@ -67,12 +64,13 @@ void main() {
     expect(single, fieldHeight(tester));
 
     await tester.enterText(find.byType(TextField), 'one\ntwo\nthree\nfour');
-    await tester.pumpAndSettle();
+    // One frame: the padding must not lag the field by a frame.
+    await tester.pump();
     expect(fieldHeight(tester), greaterThan(single), reason: 'field grew');
     expect(
       bottomPadding(tester),
       fieldHeight(tester),
-      reason: 'padding did not follow the grown field',
+      reason: 'padding did not follow the grown field in the same frame',
     );
 
     await tester.enterText(find.byType(TextField), '');

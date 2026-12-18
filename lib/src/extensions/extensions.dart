@@ -28,7 +28,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
-import '../inherited_widgets/chat_view_provider.dart';
 import '../inherited_widgets/configurations_inherited_widgets.dart';
 import '../inherited_widgets/suggestions_config_inherited_widget.dart';
 import '../models/config_models/chat_list/list_type_indicator_config.dart';
@@ -339,29 +338,6 @@ extension BuildContextExtension on BuildContext {
   /// A [sizeFraction] of the screen width, where `1` is the full width.
   double widthFraction({double sizeFraction = 1}) =>
       screenSize.width * sizeFraction;
-
-  /// This method calculates and updates the height of the chat text field.
-  /// It retrieves the height from the current context and updates the
-  /// `chatTextFieldHeight` in the `ChatViewProvider`.
-  void calculateAndUpdateTextFieldHeight() {
-    if (!mounted) return;
-    // Update the chat text field height based on the current context size.
-    ChatViewProvider.of(this).chatTextFieldHeight.value = textFieldHeight;
-  }
-
-  /// This getter will provide the height of the text field from the
-  /// current context if available, otherwise it will return the
-  /// default height of the text field.
-  ///
-  /// **Note**: Make sure the `chatTextFieldViewKey` is assigned to retrieve
-  /// actual height of text field.
-  double get textFieldHeight =>
-      ChatViewProvider.of(this)
-          .chatTextFieldViewKey
-          .currentContext
-          ?.size
-          ?.height ??
-      defaultChatTextFieldHeight;
 
   ReplySuggestionsConfig? get suggestionsConfig =>
       mounted ? SuggestionsConfigIW.of(this)?.suggestionsConfig : null;

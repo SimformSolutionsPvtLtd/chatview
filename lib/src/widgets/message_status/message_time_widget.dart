@@ -38,9 +38,9 @@ class MessageTimeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chatBackgroundConfig = context.chatListConfig.chatBackgroundConfig;
-    final messageTimeIconColor =
-        chatBackgroundConfig.messageTimeIconColor ?? Colors.black;
+    final messageTimeConfig =
+        context.chatListConfig.messageListConfig.messageTimeConfig;
+    final messageTimeIconColor = messageTimeConfig?.iconColor ?? Colors.black;
     return Align(
       alignment: Alignment.centerRight,
       child: Padding(
@@ -64,8 +64,7 @@ class MessageTimeWidget extends StatelessWidget {
             Text(
               messageTime.getTimeFromDateTime,
               style:
-                  chatBackgroundConfig.messageTimeTextStyle ??
-                  const TextStyle(fontSize: 12),
+                  messageTimeConfig?.textStyle ?? const TextStyle(fontSize: 12),
             ),
           ],
         ),

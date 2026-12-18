@@ -45,17 +45,14 @@ class EditMessageView extends StatelessWidget {
       builder: (_, state, _) {
         if (state == null) return const SizedBox.shrink();
 
-        final editLabel =
-            (messageInputConfig?.editLabel?.trim().isNotEmpty ?? false)
-            ? messageInputConfig!.editLabel!.trim()
-            : PackageStrings.currentLocale.editing;
+        final replyPreviewConfig = messageInputConfig?.replyPreviewConfig;
         final titleColor =
-            messageInputConfig?.replyTitleColor ??
+            replyPreviewConfig?.titleColor ??
             Theme.of(context).colorScheme.primary;
 
         return Container(
           decoration: BoxDecoration(
-            color: messageInputConfig?.textFieldBackgroundColor ?? Colors.white,
+            color: messageInputConfig?.backgroundColor ?? Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
           ),
           padding: const EdgeInsets.only(
@@ -67,7 +64,7 @@ class EditMessageView extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  editLabel,
+                  PackageStrings.currentLocale.editing,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -82,7 +79,7 @@ class EditMessageView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 icon: Icon(
                   Icons.close,
-                  color: messageInputConfig?.closeIconColor ?? Colors.black54,
+                  color: replyPreviewConfig?.closeIconColor ?? Colors.black54,
                   size: 18,
                 ),
                 onPressed: editor.closeEdit,

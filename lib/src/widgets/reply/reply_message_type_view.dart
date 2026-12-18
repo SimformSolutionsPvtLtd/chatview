@@ -24,7 +24,7 @@ import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../models/config_models/chat_view/message_input/message_input_config.dart';
+import '../../models/config_models/chat_view/message_input/reply_preview_config.dart';
 import '../../utils/package_strings.dart';
 import '../../values/typedefs.dart';
 
@@ -33,7 +33,7 @@ class ReplyMessageTypeView extends StatelessWidget {
     required this.message,
     super.key,
     this.customMessageReplyViewBuilder,
-    this.messageInputConfig,
+    this.replyPreviewConfig,
   });
 
   /// Provides reply message instance of chat.
@@ -42,22 +42,22 @@ class ReplyMessageTypeView extends StatelessWidget {
   /// Provides builder callback to build the custom view of the reply message view.
   final CustomMessageReplyViewBuilder? customMessageReplyViewBuilder;
 
-  /// Provides configuration for send message
-  final MessageInputConfig? messageInputConfig;
+  /// Colors of the reply preview.
+  final ReplyPreviewConfig? replyPreviewConfig;
 
   @override
   Widget build(BuildContext context) {
     return switch (message.messageType) {
       MessageType.voice => Row(
         children: [
-          Icon(Icons.mic, color: messageInputConfig?.micIconColor),
+          Icon(Icons.mic, color: replyPreviewConfig?.micIconColor),
           const SizedBox(width: 4),
           if (message.voiceMessageDuration != null)
             Text(
               message.voiceMessageDuration!.toHHMMSS(),
               style: TextStyle(
                 fontSize: 12,
-                color: messageInputConfig?.replyMessageColor ?? Colors.black,
+                color: replyPreviewConfig?.messageColor ?? Colors.black,
               ),
             ),
         ],
@@ -67,13 +67,12 @@ class ReplyMessageTypeView extends StatelessWidget {
           Icon(
             Icons.photo,
             size: 20,
-            color:
-                messageInputConfig?.replyMessageColor ?? Colors.grey.shade700,
+            color: replyPreviewConfig?.messageColor ?? Colors.grey.shade700,
           ),
           Text(
             PackageStrings.currentLocale.photo,
             style: TextStyle(
-              color: messageInputConfig?.replyMessageColor ?? Colors.black,
+              color: replyPreviewConfig?.messageColor ?? Colors.black,
             ),
           ),
         ],
@@ -86,7 +85,7 @@ class ReplyMessageTypeView extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontSize: 12,
-          color: messageInputConfig?.replyMessageColor ?? Colors.black,
+          color: replyPreviewConfig?.messageColor ?? Colors.black,
         ),
       ),
     };

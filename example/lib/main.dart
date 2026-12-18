@@ -609,6 +609,8 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
           ),
           chatBackgroundConfig: ChatBackgroundConfig(
             backgroundColor: _theme.backgroundColor,
+          ),
+          messageListConfig: MessageListConfig(
             groupSeparatorBuilder: (separator) =>
                 _customSeparatorWidget(separator),
           ),
@@ -616,12 +618,20 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
             // Picked images wait in a preview above the text field and are
             // sent with the next text message.
             shouldSendImageWithText: true,
-            closeIconColor: _theme.iconColor,
-            replyTitleColor: _theme.textColor,
-            replyMessageColor: _theme.textColor,
-            replyDialogColor: _theme.backgroundColor,
-            defaultSendButtonColor: Colors.white,
-            textFieldBackgroundColor: _theme.textField,
+            backgroundColor: _theme.textField,
+            replyPreviewConfig: ReplyPreviewConfig(
+              closeIconColor: _theme.iconColor,
+              titleColor: _theme.textColor,
+              messageColor: _theme.textColor,
+              backgroundColor: _theme.backgroundColor,
+            ),
+            sendButtonConfig: SendButtonConfig(
+              color: Colors.white,
+              style: IconButton.styleFrom(
+                backgroundColor: AppColors.uiOnePurple,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+              ),
+            ),
             voiceRecordingConfig: VoiceRecordingConfig(
               recorderIconColor: _theme.iconColor,
               waveStyle: WaveStyle(
@@ -634,10 +644,6 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                 waveThickness: 3,
                 spacing: 4,
               ),
-            ),
-            sendButtonStyle: IconButton.styleFrom(
-              backgroundColor: AppColors.uiOnePurple,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
             ),
             textFieldConfig: TextFieldConfig(
               hintText: 'Message...',

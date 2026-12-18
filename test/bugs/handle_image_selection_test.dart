@@ -31,9 +31,13 @@ void main() {
             messageInputConfig: MessageInputConfig(
               shouldSendImageWithText: shouldSendImageWithText,
               // Shows the paths, so no image file has to exist.
-              selectedImageViewBuilder: (images, _) => Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [for (final image in images) Text('preview $image')],
+              selectedImagesConfig: SelectedImagesConfig(
+                builder: (images, _) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (final image in images) Text('preview $image'),
+                  ],
+                ),
               ),
             ),
           ),

@@ -778,7 +778,7 @@ You can control timestamp typography per bubble side using `ChatBubbleStyle.mess
 
 `ChatBubbleStyle.messageTimeTextStyle` applies to **both** timestamp display modes:
 - **In-bubble** (`ChatViewFeatures.showTimeInChatBubble: true`) — text style inside the bubble.
-- **Swipe-to-reveal** (`ChatViewFeatures.enableSwipeToSeeTime: true`) — per-bubble style for the swipe-out timestamp. When set, this takes priority over the global `MessageListConfiguration.messageTimeTextStyle` fallback.
+- **Swipe-to-reveal** (`ChatViewFeatures.enableSwipeToSeeTime: true`) — per-bubble style for the swipe-out timestamp. When set, this takes priority over the global `MessageTimeConfig.textStyle` fallback set in `MessageListConfig.messageTimeConfig`.
 
 ## Swipe to Reply Configuration
 
@@ -814,15 +814,15 @@ ChatView(
         waveColor: Colors.white,
         extendWaveform: true,
       ),
-    ),
-    cancelRecordConfig: CancelRecordConfig(
-      icon: const Icon(
-        Icons.cancel_outlined,
+      cancelRecordConfig: CancelRecordConfig(
+        icon: const Icon(
+          Icons.cancel_outlined,
+        ),
+        onCancel: () {
+          debugPrint('Voice recording cancelled');
+        },
+        iconColor: Colors.black,
       ),
-      onCancel: () {
-        debugPrint('Voice recording cancelled');
-      },
-      iconColor: Colors.black,
     ),
     voiceMessageConfig: VoiceMessageConfig(
       // Determines whether single or multi player mode is enabled for audio playback.
@@ -893,11 +893,14 @@ ChatView(
     enableTextSelection: true,        // Enable text selection in bubbles (default: false)
     enableMessageEditing: true,       // Enable the edit message feature (default: false)
 
-    // Message Grouping
-    enableMessageGrouping: true,               // Enable/disable grouping (default: true)
-    messageGroupingThresholdMinutes: 5,        // Max gap in minutes to be in the same group (default: 1)
-    chainedCornerRadius: 4.0,             // Connecting corner radius; null → 30% of base radius
-    messageGroupSpacing: 2.0,                  // Vertical gap (px) between grouped messages; null → 2.0
+    enableMessageGrouping: true,      // Group consecutive messages of one sender (default: true)
+  ),
+  chatBubbleConfig: ChatBubbleConfig(
+    messageGroupingConfig: MessageGroupingConfig(
+      threshold: Duration(minutes: 5), // Max gap to stay in the same group (default: 1 minute)
+      chainedCornerRadius: 4.0,        // Connecting corner radius; null → 30% of base radius
+      spacing: 2.0,                    // Vertical gap between grouped messages (default: 2)
+    ),
   ),
   // ...
 )
@@ -1340,40 +1343,38 @@ messageInputConfig: MessageInputConfig(
 ),
 ```
 
-You can also customize the view by using the `selectedImageViewBuilder` field of the `messageInputConfig`:
+You can also customize the view by using the `builder` field of `MessageInputConfig.selectedImagesConfig`:
 
 ```dart
 messageInputConfig: MessageInputConfig(
   shouldSendImageWithText: true,
-  selectedImageViewBuilder: (images, onImageRemove) {
-    if (images.isNotEmpty) {
-      return SizedBox(
-        width: MediaQuery.sizeOf(context).width,
-        child: Stack(
-          children: [
-            Image.file(
-              File(images.first),
-              height: 100,
-            ),
-            Positioned(
-            right: 0,
-            top: 0,
-            child: IconButton(
-              icon: const Icon(
-                Icons.close,
+  selectedImagesConfig: SelectedImagesConfig(
+    builder: (images, onImageRemove) {
+      if (images.isNotEmpty) {
+        return SizedBox(
+          width: MediaQuery.sizeOf(context).width,
+          child: Stack(
+            children: [
+              Image.file(
+                File(images.first),
+                height: 100,
               ),
-              onPressed: () {
-                 onImageRemove(images.first);
-               },
-             ),
-            ),
-          ],
-        ),
-      );
-    } else {
-      return const SizedBox.shrink();
-    }
-  },
+              Positioned(
+                right: 0,
+                top: 0,
+                child: IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => onImageRemove(images.first),
+                ),
+              ),
+            ],
+          ),
+        );
+      } else {
+        return const SizedBox.shrink();
+      }
+    },
+  ),
 ),
 ```
 
@@ -1389,7 +1390,7 @@ real-time messaging with supporting media uploads.
 ## Migration Guide for ChatView 4.0.0
 This guide will help you migrate your app from ChatView 3.x to version 4.0.0.
 
-ChatView 4.0.0 renames the configuration classes and moves them into feature folders, one class per file. The old names are removed, not deprecated, so update them as listed here.
+ChatView 4.0.0 renames and regroups the configuration classes and moves them into feature folders, one class per file. The old names are removed, not deprecated, so update them as listed here.
 
 ### Minimum Flutter and Dart versions
 
@@ -1509,6 +1510,7 @@ header when a message is edited. With a custom `sendMessageBuilder`, show your o
 | `TypeIndicatorConfiguration` | `TypingIndicatorConfig` |
 | `ListStateConfig` | `ChatListStateConfig` |
 | `ListTileConfig` | `ChatTileConfig` |
+| `MuteIconConfig`, `PinIconConfig` | `StatusIconConfig` |
 
 ### Renamed parameters
 
@@ -1527,12 +1529,130 @@ header when a message is edited. With a custom `sendMessageBuilder`, show your o
 | `glassMorphismConfig`, `showGlassMorphismEffect` | `glassmorphismConfig`, `showGlassmorphismEffect` |
 | `voiceRecordingConfiguration` | `voiceRecordingConfig` |
 | `imagePickerConfiguration` | `imagePickerConfig` |
-| `cancelRecordConfiguration` | `cancelRecordConfig` |
 | `ShareIconConfig.defaultIconColor`, `ShareIconConfig.defaultIconBackgroundColor` | `iconColor`, `iconBackgroundColor` |
 | `ScrollToBottomButtonConfig.insidePadding` | `iconPadding` |
 | `MessageReactionConfig.profileCircleRadius`, `MessageReactionConfig.profileCirclePadding` | `avatarRadius`, `avatarPadding` |
 | `ReactionsBottomSheetConfig.profileCircleRadius` | `avatarRadius` |
 | `DefaultGroupSeparatorConfiguration.chatSeparatorDatePattern` | `GroupSeparatorConfig.datePattern` |
+| `MuteIconConfig.widget`, `PinIconConfig.widget` | `StatusIconConfig.icon` |
+
+### Message list settings move to `MessageListConfig`
+Order, sorting, date separators, the loading widget and the swipe-to-see time move from `ChatBackgroundConfiguration` to the new `ChatView.messageListConfig`. `ChatBackgroundConfig` keeps only the background, size and spacing.
+
+Before:
+```dart
+ChatView(
+  chatBackgroundConfig: ChatBackgroundConfiguration(
+    backgroundColor: Colors.white,
+    groupedListOrder: GroupedListOrder.desc,
+    sortEnable: true,
+    messageSorter: (a, b) => a.createdAt.compareTo(b.createdAt),
+    loadingWidget: const MyLoader(),
+    groupSeparatorBuilder: (date) => MySeparator(date),
+    defaultGroupSeparatorConfig: DefaultGroupSeparatorConfiguration(
+      chatSeparatorDatePattern: 'dd MMM',
+    ),
+    messageTimeTextStyle: const TextStyle(fontSize: 11),
+    messageTimeIconColor: Colors.grey,
+    messageTimeAnimationCurve: Curves.easeOut,
+  ),
+)
+```
+
+After:
+```dart
+ChatView(
+  chatBackgroundConfig: const ChatBackgroundConfig(
+    backgroundColor: Colors.white,
+  ),
+  messageListConfig: MessageListConfig(
+    order: GroupedListOrder.desc,
+    enableSorting: true,
+    messageSorter: (a, b) => a.createdAt.compareTo(b.createdAt),
+    loadingWidget: const MyLoader(),
+    groupSeparatorBuilder: (date) => MySeparator(date),
+    groupSeparatorConfig: const GroupSeparatorConfig(datePattern: 'dd MMM'),
+    messageTimeConfig: const MessageTimeConfig(
+      textStyle: TextStyle(fontSize: 11),
+      iconColor: Colors.grey,
+      animationCurve: Curves.easeOut,
+    ),
+  ),
+)
+```
+
+### `MessageInputConfig` groups its fields
+The flat fields of `SendMessageConfiguration` are grouped into `SendButtonConfig`, `ReplyPreviewConfig` and `SelectedImagesConfig`, and `cancelRecordConfig` moves into `VoiceRecordingConfig`.
+
+| 3.x `SendMessageConfiguration` | 4.0.0 `MessageInputConfig` |
+|---|---|
+| `textFieldBackgroundColor` | `backgroundColor` |
+| `defaultSendButtonColor`, `sendButtonIcon`, `sendButtonStyle` | `sendButtonConfig: SendButtonConfig(color:, icon:, style:)` |
+| `replyDialogColor`, `replyTitleColor`, `replyMessageColor`, `closeIconColor`, `micIconColor` | `replyPreviewConfig: ReplyPreviewConfig(backgroundColor:, titleColor:, messageColor:, closeIconColor:, micIconColor:)` |
+| `selectedImageViewHeight`, `selectedImageMargin`, `imageBorderRadius`, `removeImageIcon`, `removeImageIconColor`, `removeImageIconSize`, `selectedImageViewBuilder` | `selectedImagesConfig: SelectedImagesConfig(height:, margin:, borderRadius:, removeIcon:, removeIconColor:, removeIconSize:, builder:)` |
+| `cancelRecordConfiguration` | `voiceRecordingConfig: VoiceRecordingConfig(cancelRecordConfig:)` |
+| `editLabel` | Removed. Set `ChatViewLocale.editing` instead. |
+
+Before:
+```dart
+sendMessageConfig: SendMessageConfiguration(
+  textFieldBackgroundColor: Colors.white,
+  defaultSendButtonColor: Colors.blue,
+  replyTitleColor: Colors.blue,
+  closeIconColor: Colors.grey,
+  cancelRecordConfiguration: const CancelRecordConfiguration(
+    icon: Icon(Icons.close),
+  ),
+),
+```
+
+After:
+```dart
+messageInputConfig: const MessageInputConfig(
+  backgroundColor: Colors.white,
+  sendButtonConfig: SendButtonConfig(color: Colors.blue),
+  replyPreviewConfig: ReplyPreviewConfig(
+    titleColor: Colors.blue,
+    closeIconColor: Colors.grey,
+  ),
+  voiceRecordingConfig: VoiceRecordingConfig(
+    cancelRecordConfig: CancelRecordConfig(icon: Icon(Icons.close)),
+  ),
+),
+```
+
+### Message grouping settings move to `MessageGroupingConfig`
+`ChatViewFeatures` keeps only the on/off flags, `enableMessageGrouping` included. The grouping threshold, spacing and corner radius move to `ChatBubbleConfig.messageGroupingConfig`, and the threshold is now a `Duration`.
+
+Before:
+```dart
+featureActiveConfig: const FeatureActiveConfig(
+  messageGroupingThresholdMinutes: 5,
+  messageGroupSpacing: 4,
+  chainedCornerRadius: 6,
+),
+```
+
+After:
+```dart
+chatBubbleConfig: const ChatBubbleConfig(
+  messageGroupingConfig: MessageGroupingConfig(
+    threshold: Duration(minutes: 5),
+    spacing: 4,
+    chainedCornerRadius: 6,
+  ),
+),
+```
+
+### Pin and mute icons
+`MuteIconConfig` and `PinIconConfig` are replaced by `StatusIconConfig`, and their `widget` field is now `icon`.
+
+```dart
+tileConfig: ChatTileConfig(
+  pinIconConfig: StatusIconConfig(icon: SvgPicture.asset('pin.svg')),
+  muteIconConfig: const StatusIconConfig(color: Colors.grey),
+),
+```
 
 ### ChatView.getReplyMessage
 

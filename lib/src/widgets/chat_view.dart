@@ -59,6 +59,7 @@ class ChatView extends StatefulWidget {
     this.isLastPage,
     this.appBar,
     ChatBackgroundConfig? chatBackgroundConfig,
+    this.messageListConfig = const MessageListConfig(),
     this.sendMessageBuilder,
     this.onChatListTap,
     ChatViewStateConfig? chatViewStateConfig,
@@ -99,6 +100,10 @@ class ChatView extends StatefulWidget {
 
   /// Allow user to give customisation to background of chat
   final ChatBackgroundConfig chatBackgroundConfig;
+
+  /// Order, sorting, date separators and loading state of the message list,
+  /// and the time shown while swiping to see message times.
+  final MessageListConfig messageListConfig;
 
   /// Provides callback when user actions reaches to top and needs to load more
   /// chat
@@ -266,6 +271,7 @@ class _ChatViewState extends State<ChatView> {
         suggestionsConfig: widget.replySuggestionsConfig,
         child: ConfigurationsInheritedWidget(
           chatBackgroundConfig: widget.chatBackgroundConfig,
+          messageListConfig: widget.messageListConfig,
           reactionPopupConfig: widget.reactionPopupConfig,
           typingIndicatorConfig: widget.typingIndicatorConfig,
           chatBubbleConfig: widget.chatBubbleConfig,

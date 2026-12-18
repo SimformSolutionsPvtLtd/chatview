@@ -34,17 +34,19 @@ void main() {
             onEditTap: (_, updated) => edited.add(updated.message),
             messageInputConfig: MessageInputConfig(
               shouldSendImageWithText: withText,
-              selectedImageViewBuilder: (images, onRemove) => Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (final image in images)
-                    TextButton(
-                      onPressed: () => onRemove(image),
-                      child: Text('preview $image'),
-                    ),
-                  // Keeps the preview clear of the text field below it.
-                  const SizedBox(height: 60),
-                ],
+              selectedImagesConfig: SelectedImagesConfig(
+                builder: (images, onRemove) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (final image in images)
+                      TextButton(
+                        onPressed: () => onRemove(image),
+                        child: Text('preview $image'),
+                      ),
+                    // Keeps the preview clear of the text field below it.
+                    const SizedBox(height: 60),
+                  ],
+                ),
               ),
               textFieldConfig: TextFieldConfig(
                 trailingActions:

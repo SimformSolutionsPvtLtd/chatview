@@ -61,13 +61,14 @@ void main() {
       .getTranslation()
       .x;
 
-  /// Opacity of the first time label, or 0 while it is hidden.
+  /// Opacity of the first time label.
   double labelOpacity(WidgetTester tester) {
     final label = find.byType(FadingMessageTime).first;
-    final opacity = find.descendant(of: label, matching: find.byType(Opacity));
-    return opacity.evaluate().isEmpty
-        ? 0
-        : tester.widget<Opacity>(opacity.first).opacity;
+    final fade = find.descendant(
+      of: label,
+      matching: find.byType(FadeTransition),
+    );
+    return tester.widget<FadeTransition>(fade.first).opacity.value;
   }
 
   testWidgets('dragging far left stops at the reveal distance', (tester) async {

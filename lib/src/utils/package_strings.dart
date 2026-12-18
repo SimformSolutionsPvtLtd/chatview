@@ -20,8 +20,16 @@
  * SOFTWARE.
  */
 
+import 'dart:ui' show Locale;
+
 import 'chat_view_locale.dart';
 
+/// The strings ChatView and ChatList show, in the current locale.
+///
+/// The strings follow the app's locale: with
+/// `addLocaleObject('es', ChatViewLocale(today: 'Hoy', ...))` and
+/// `MaterialApp(locale: Locale('es'))`, the chat shows "Hoy" instead of
+/// "Today", with no [setLocale] call. Call [setLocale] to pick a locale by hand.
 class PackageStrings {
   static final Map<String, ChatViewLocale> _localeObjects = {
     'en': ChatViewLocale.en,
@@ -29,14 +37,37 @@ class PackageStrings {
 
   static String _currentLocale = 'en';
 
+  /// Whether the strings follow the app's locale, see [followAppLocale].
+  /// Off once [setLocale] picks a locale by hand.
+  static bool _followsAppLocale = true;
+
   /// Set the current locale for the package strings (e.g., 'en', 'es').
+  ///
+  /// The strings then stop following the app's locale.
   static void setLocale(String locale) {
+    _followsAppLocale = false;
     assert(
       _localeObjects.containsKey(locale),
       'Locale "$locale" not found. Please add it using PackageStrings.addLocaleObject("$locale", ChatViewLocale(...)) before setting.',
     );
     if (_localeObjects.containsKey(locale)) {
       _currentLocale = locale;
+    }
+  }
+
+  /// Uses the added locale that matches the app's [locale], first by its full
+  /// tag (`pt-BR`), then by its language (`pt`). Called by `ChatView` and
+  /// `ChatList` with the locale of their `Localizations`.
+  ///
+  /// Does nothing after [setLocale] was called, or when no added locale
+  /// matches.
+  static void followAppLocale(Locale? locale) {
+    if (!_followsAppLocale || locale == null) return;
+    for (final key in [locale.toLanguageTag(), locale.languageCode]) {
+      if (_localeObjects.containsKey(key)) {
+        _currentLocale = key;
+        return;
+      }
     }
   }
 

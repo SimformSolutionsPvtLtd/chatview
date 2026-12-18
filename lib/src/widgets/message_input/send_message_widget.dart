@@ -205,26 +205,8 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
                                   onPressed: _onPressed,
                                   sendMessageConfig: widget.sendMessageConfig,
                                   onRecordingComplete: _onRecordingComplete,
-                                  onImageSelected: (images, messageId) {
-                                    if (widget.sendMessageConfig
-                                        .shouldSendImageWithText) {
-                                      if (images.isNotEmpty) {
-                                        _selectedImageViewWidgetKey.currentState
-                                            ?.selectedImages.value = [
-                                          ...?_selectedImageViewWidgetKey
-                                              .currentState
-                                              ?.selectedImages
-                                              .value,
-                                          images,
-                                        ];
-
-                                        FocusScope.of(context)
-                                            .requestFocus(_focusNode);
-                                      }
-                                    } else {
-                                      _onImageSelected(images, '');
-                                    }
-                                  },
+                                  onImageSelected: (imagePath, _) =>
+                                      handleImageSelection(imagePath),
                                 ),
                               ],
                             ),
@@ -250,11 +232,32 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
     }
   }
 
-  void _onImageSelected(String imagePath, String error) {
+  void _onImageSelected(String imagePath) {
     if (imagePath.isEmpty) return;
 
     widget.onSendTap.call(imagePath, _replyMessage, MessageType.image);
     _assignRepliedMessage();
+  }
+
+  /// Handles an image picked for this chat.
+  ///
+  /// When [SendMessageConfiguration.shouldSendImageWithText] is true, the image
+  /// is added to the preview above the text field and sent with the next text
+  /// message. Otherwise it is sent right away.
+  ///
+  /// Does nothing with a custom text field ([SendMessageWidget.sendMessageBuilder]):
+  /// it has no preview, and it sends its own messages.
+  void handleImageSelection(String imagePath) {
+    if (imagePath.isEmpty || widget.sendMessageBuilder != null) return;
+    if (!widget.sendMessageConfig.shouldSendImageWithText) {
+      _onImageSelected(imagePath);
+      return;
+    }
+    final selectedImages =
+        _selectedImageViewWidgetKey.currentState?.selectedImages;
+    if (selectedImages == null) return;
+    selectedImages.value = [...selectedImages.value, imagePath];
+    FocusScope.of(context).requestFocus(_focusNode);
   }
 
   void _assignRepliedMessage() {
@@ -294,7 +297,7 @@ class SendMessageWidgetState extends State<SendMessageWidget> {
     if (_selectedImageViewWidgetKey.currentState?.selectedImages.value
         case final selectedImages?) {
       for (final image in selectedImages) {
-        _onImageSelected(image, '');
+        _onImageSelected(image);
       }
       _selectedImageViewWidgetKey.currentState?.selectedImages.value = [];
     }

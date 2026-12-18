@@ -1220,6 +1220,32 @@ sendMessageConfig: SendMessageConfiguration(
 ),
 ```
 
+Picked images wait in a preview above the text field and are sent with the
+next text message. The built-in camera and gallery buttons do this on their
+own. Your own buttons, such as a `GalleryActionButton` or `CameraActionButton`
+in `leadingActions` or `trailingActions`, need to pass the picked image to
+`ChatView.handleImageSelection`. Without the flag, that call sends the image
+right away through `onSendTap`. It does nothing with a custom text field
+(`sendMessageBuilder`), which sends its own messages.
+
+```dart
+sendMessageConfig: SendMessageConfiguration(
+  shouldSendImageWithText: true,
+  textFieldConfig: TextFieldConfiguration(
+    trailingActions: (context, controller) => [
+      GalleryActionButton(
+        icon: const Icon(Icons.photo_rounded),
+        onPressed: (path, replyMessage) {
+          // path is null when the user closes the picker.
+          if (path == null || path.isEmpty) return;
+          ChatView.handleImageSelection(context, path);
+        },
+      ),
+    ],
+  ),
+),
+```
+
 You can also customize the view by using the `selectedImageViewBuilder` field of the `sendMessageConfig`:
 
 ```dart

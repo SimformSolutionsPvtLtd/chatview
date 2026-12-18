@@ -607,6 +607,9 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                 _customSeparatorWidget(separator),
           ),
           sendMessageConfig: SendMessageConfiguration(
+            // Picked images wait in a preview above the text field and are
+            // sent with the next text message.
+            shouldSendImageWithText: true,
             closeIconColor: _theme.iconColor,
             replyTitleColor: _theme.textColor,
             replyMessageColor: _theme.textColor,
@@ -642,63 +645,42 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               contentPadding: const EdgeInsets.symmetric(horizontal: 12),
               leadingActionsAlignment: TextFieldActionsAlignment.bottom,
               trailingActionsAlignment: TextFieldActionsAlignment.bottom,
-              leadingActions: (context, controller) =>
-                  controller.text.trim().isEmpty
-                      ? [
-                          CameraActionButton(
-                            icon: const Icon(
-                              Icons.camera_alt_rounded,
-                              color: Colors.white,
-                            ),
-                            style: IconButton.styleFrom(
-                              backgroundColor: AppColors.uiOnePurple,
-                            ),
-                            onPressed: (path, replyMessage) {
-                              if (path?.isEmpty ?? true) return;
-                              _chatController.addMessage(
-                                Message(
-                                  id: DateTime.now()
-                                      .millisecondsSinceEpoch
-                                      .toString(),
-                                  message: path!,
-                                  createdAt: DateTime.now(),
-                                  messageType: MessageType.image,
-                                  sentBy: _chatController.currentUser.id,
-                                  replyMessage:
-                                      replyMessage ?? const ReplyMessage(),
-                                ),
-                              );
-                              _chatController.addMessage(
-                                Message(
-                                  message: controller.text,
-                                  id: DateTime.now()
-                                      .millisecondsSinceEpoch
-                                      .toString(),
-                                  createdAt: DateTime.now(),
-                                  sentBy: _chatController.currentUser.id,
-                                  replyMessage:
-                                      replyMessage ?? const ReplyMessage(),
-                                ),
-                              );
-                            },
-                          ),
-                        ]
-                      : [
-                          IconButton(
-                            icon: const Icon(
-                              Icons.search_rounded,
-                              color: Colors.white,
-                            ),
-                            style: IconButton.styleFrom(
-                              backgroundColor: AppColors.uiOnePurple,
-                            ),
-                            onPressed: () =>
-                                ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                  content: Text('Search button pressed')),
-                            ),
-                          ),
-                        ],
+              leadingActions: (context, controller) => controller.text
+                      .trim()
+                      .isEmpty
+                  ? [
+                      CameraActionButton(
+                        icon: const Icon(
+                          Icons.camera_alt_rounded,
+                          color: Colors.white,
+                        ),
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppColors.uiOnePurple,
+                        ),
+                        // Adds the photo to the preview above the text
+                        // field instead of sending it right away.
+                        onPressed: (path, _) => ChatView.handleImageSelection(
+                          context,
+                          path ?? '',
+                        ),
+                      ),
+                    ]
+                  : [
+                      IconButton(
+                        icon: const Icon(
+                          Icons.search_rounded,
+                          color: Colors.white,
+                        ),
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppColors.uiOnePurple,
+                        ),
+                        onPressed: () =>
+                            ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                              content: Text('Search button pressed')),
+                        ),
+                      ),
+                    ],
               trailingActions: (context, controller) => [
                 GalleryActionButton(
                   icon: Icon(
@@ -706,19 +688,10 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                     size: 30,
                     color: _theme.iconColor,
                   ),
-                  onPressed: (path, replyMessage) {
-                    if (path?.isEmpty ?? true) return;
-                    _chatController.addMessage(
-                      Message(
-                        id: DateTime.now().millisecondsSinceEpoch.toString(),
-                        message: path!,
-                        createdAt: DateTime.now(),
-                        messageType: MessageType.image,
-                        sentBy: _chatController.currentUser.id,
-                        replyMessage: replyMessage ?? const ReplyMessage(),
-                      ),
-                    );
-                  },
+                  // Adds the image to the preview above the text field
+                  // instead of sending it right away.
+                  onPressed: (path, _) =>
+                      ChatView.handleImageSelection(context, path ?? ''),
                 ),
                 EmojiPickerActionButton(
                   context: context,

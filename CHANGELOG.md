@@ -45,6 +45,7 @@
 * **Fix**: [428](https://github.com/SimformSolutionsPvtLtd/chatview/pull/428) :bug: `replyMessageBuilder` now also shows above a custom text field (`sendMessageBuilder`); before, it was ignored there. Without `replyMessageBuilder`, no preview is drawn above a custom text field. **Note:** if you set both, the preview now appears. Remove any reply banner your text field draws itself, and any bottom margin or padding added to fit the built-in text field.
 * **Feat**: [430](https://github.com/SimformSolutionsPvtLtd/chatview/pull/430) :sparkles: Add `ChatView.handleImageSelection(context, imagePath)`, so your own camera or gallery buttons can add a picked image to the preview when `shouldSendImageWithText` is true. The image is sent with the next text message. If your button already sends the image itself, remove that code or the image is sent twice. Without the flag it sends the image right away through `onSendTap`, and with `sendMessageBuilder` it does nothing.
 * **Fix**: [430](https://github.com/SimformSolutionsPvtLtd/chatview/pull/430) :bug: Sending an image while replying now closes the reply preview. With `shouldSendImageWithText`, every image and the caption keep the reply, not only the first image.
+* **Refactor**: [499](https://github.com/SimformSolutionsPvtLtd/chatview/pull/499) :recycle: `dart:io` is no longer imported, so the package builds for Wasm. Local images and files go through a conditional import, and a locally stored image on web is loaded as a network image.
 
 ## 3.1.0
 

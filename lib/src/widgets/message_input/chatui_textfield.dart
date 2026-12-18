@@ -20,7 +20,6 @@
  * SOFTWARE.
  */
 import 'dart:async';
-import 'dart:io' show File;
 
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:chatview_utils/chatview_utils.dart';
@@ -36,6 +35,7 @@ import '../../models/config_models/chat_view/message_input/text_field_configurat
 import '../../models/config_models/chat_view/message_input/voice_recording_configuration.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/debounce.dart';
+import '../../utils/local_file/local_file.dart';
 import '../../utils/package_strings.dart';
 import '../../values/enumeration.dart';
 import '../../values/typedefs.dart';
@@ -209,9 +209,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
   }
 
   static Future<void> _deleteRecording(String? path) async {
-    if (path == null) return;
-    final file = File(path);
-    if (await file.exists()) await file.delete();
+    if (path != null) await deleteLocalFile(path);
   }
 
   void attachListeners() {

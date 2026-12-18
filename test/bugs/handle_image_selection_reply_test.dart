@@ -1,5 +1,6 @@
 import 'package:chatview/chatview.dart';
-import 'package:chatview/src/widgets/message_input/send_message_widget.dart';
+import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
+import 'package:chatview/src/widgets/message_input/message_editor_controller.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,8 +65,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  SendMessageWidgetState inputState(WidgetTester tester) =>
-      tester.state<SendMessageWidgetState>(find.byType(SendMessageWidget));
+  ChatViewProvider provider(WidgetTester tester) =>
+      tester.widget<ChatViewProvider>(find.byType(ChatViewProvider));
+
+  MessageEditorController editor(WidgetTester tester) =>
+      provider(tester).editor;
 
   Message message(String text, {required String sentBy}) => Message(
     id: '0',
@@ -78,7 +82,10 @@ void main() {
       find.textContaining(PackageStrings.currentLocale.replyTo);
 
   Future<void> reply(WidgetTester tester) async {
-    inputState(tester).assignReplyMessage(message('hello', sentBy: '2'));
+    editor(tester).reply(
+      message('hello', sentBy: '2'),
+      provider(tester).chatController.currentUser,
+    );
     await tester.pumpAndSettle();
   }
 
@@ -155,7 +162,7 @@ void main() {
     tester,
   ) async {
     await mount(tester, withText: true);
-    inputState(tester).assignEditMessage(message('old', sentBy: '1'));
+    editor(tester).edit(message('old', sentBy: '1'));
     await tester.pumpAndSettle();
     // Trailing actions only show while the text field is empty.
     await tester.enterText(find.byType(TextField), '');

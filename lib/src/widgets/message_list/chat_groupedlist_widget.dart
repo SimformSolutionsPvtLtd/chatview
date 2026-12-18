@@ -29,7 +29,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/chat_view_features.dart';
-import '../../models/config_models/chat_view/message_list/chat_background_config.dart';
+import '../../models/config_models/chat_view/message_list/message_list_config.dart';
 import '../../values/enumeration.dart';
 import '../../values/typedefs.dart';
 import '../chat_bubble/chat_bubble_widget.dart';
@@ -108,8 +108,11 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
 
   ChatController? chatController;
 
-  ChatBackgroundConfig get chatBackgroundConfig =>
-      chatListConfig.chatBackgroundConfig;
+  /// Longest gap between two messages of one group. Read here, not while the
+  /// list builds its items.
+  Duration _groupThreshold = const Duration(minutes: 1);
+
+  MessageListConfig get messageListConfig => chatListConfig.messageListConfig;
 
   final Map<String, GlobalKey> _messageKeys = {};
 
@@ -138,6 +141,9 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
     super.didChangeDependencies();
     final provider = ChatViewProvider.of(context);
     features = provider.features;
+    _groupThreshold =
+        chatListConfig.chatBubbleConfig?.messageGroupingConfig?.threshold ??
+        const Duration(minutes: 1);
     chatController = provider.chatController
       ..registerListViewReset(() => _listKey.value = UniqueKey());
     _syncTimelineAdapter();
@@ -152,12 +158,12 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
     final controller = chatController;
     if (controller == null) return;
 
-    final config = chatBackgroundConfig;
+    final config = messageListConfig;
     final adapter = MessageTimelineAdapter(
       controller: controller,
-      sortEnable: config.sortEnable,
+      sortEnable: config.enableSorting,
       sorter: config.messageSorter ?? _newestFirst,
-      order: config.groupedListOrder,
+      order: config.order,
       enableSeparator: features?.enableChatSeparator ?? false,
     );
     if (adapter == _timelineAdapter) {
@@ -183,7 +189,9 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
       enable: widget.isEnableSwipeToSeeTime,
       isPaused: widget.showPopUp,
       onTap: widget.onChatListTap,
-      snapBackCurve: chatBackgroundConfig.messageTimeAnimationCurve,
+      snapBackCurve:
+          messageListConfig.messageTimeConfig?.animationCurve ??
+          Curves.decelerate,
       builder: (context, slideAnimation) => StreamBuilder<MessageTimeline>(
         // A new adapter gets a fresh builder, so no stale snapshot is shown.
         key: ObjectKey(_timelineAdapter),
@@ -202,7 +210,7 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
           if (!snapshot.hasData) {
             return Center(
               child:
-                  chatBackgroundConfig.loadingWidget ??
+                  messageListConfig.loadingWidget ??
                   const CircularProgressIndicator.adaptive(),
             );
           } else {
@@ -284,12 +292,12 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                                   ),
                                 ),
                                 child:
-                                    chatBackgroundConfig.groupSeparatorBuilder
+                                    messageListConfig.groupSeparatorBuilder
                                         ?.call(separator.toString()) ??
                                     ChatGroupHeader(
                                       day: separator,
-                                      groupSeparatorConfig: chatBackgroundConfig
-                                          .defaultGroupSeparatorConfig,
+                                      groupSeparatorConfig: messageListConfig
+                                          .groupSeparatorConfig,
                                     ),
                               );
                             }
@@ -546,9 +554,8 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
 
   bool _isSameGroup(Message a, Message b) {
     if (!(features?.enableMessageGrouping ?? true)) return false;
-    final threshold = features?.messageGroupingThresholdMinutes ?? 1;
     return a.sentBy == b.sentBy &&
-        a.createdAt.difference(b.createdAt).inMinutes.abs() < threshold;
+        a.createdAt.difference(b.createdAt).abs() < _groupThreshold;
   }
 
   bool _onScrollUpdateNotification(

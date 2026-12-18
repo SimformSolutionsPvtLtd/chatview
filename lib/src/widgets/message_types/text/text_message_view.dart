@@ -213,7 +213,14 @@ class TextMessageView extends StatelessWidget {
             decoration: BoxDecoration(
               color: highlighted ? highlightColor : _color,
               border: border,
-              borderRadius: _borderRadius(textMessage, showTimeInChatBubble),
+              borderRadius: _borderRadius(
+                textMessage,
+                showTimeInChatBubble,
+                context
+                    .chatBubbleConfig
+                    ?.messageGroupingConfig
+                    ?.chainedCornerRadius,
+              ),
               boxShadow: isMessageBySender
                   ? outgoingBubbleStyle?.boxShadow
                   : incomingBubbleStyle?.boxShadow,
@@ -255,6 +262,7 @@ class TextMessageView extends StatelessWidget {
   BorderRadiusGeometry _borderRadius(
     String message,
     bool showTimeInChatBubble,
+    double? chainedCornerRadius,
   ) {
     final config = isMessageBySender
         ? outgoingBubbleStyle
@@ -270,9 +278,8 @@ class TextMessageView extends StatelessWidget {
     final standalone = isFirstInGroup && isLastInGroup;
     if (!groupingEnabled || standalone) return BorderRadius.circular(r);
 
-    final small =
-        (features?.chainedCornerRadius ?? (r * messageGroupCornerRadiusFactor))
-            .clamp(0.0, r);
+    final small = (chainedCornerRadius ?? (r * messageGroupCornerRadiusFactor))
+        .clamp(0.0, r);
 
     // Sender → reduce only right-side corners (avatar is on the right).
     // Receiver → reduce only left-side corners (avatar is on the left).

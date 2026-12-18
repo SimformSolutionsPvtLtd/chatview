@@ -101,7 +101,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
   bool get _isEnabled => textFieldConfig?.enabled ?? true;
 
   Color get _backgroundColor =>
-      messageInputConfig.textFieldBackgroundColor ?? Colors.white;
+      messageInputConfig.backgroundColor ?? Colors.white;
 
   /// Text colour used when no `textStyle` is given: white on a dark fill, black
   /// on a light one, so typed text is never white on white.
@@ -111,7 +111,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
       : Colors.black;
 
   CancelRecordConfig? get cancelRecordConfig =>
-      messageInputConfig.cancelRecordConfig;
+      voiceRecordingConfig.cancelRecordConfig;
 
   OutlineInputBorder get _outLineBorder => OutlineInputBorder(
     borderSide: const BorderSide(color: Colors.transparent),
@@ -393,11 +393,12 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
     required bool isRecordingValue,
   }) {
     if (isNotEmpty) {
+      final sendButtonConfig = messageInputConfig.sendButtonConfig;
       return IconButton(
-        color: messageInputConfig.defaultSendButtonColor ?? Colors.green,
-        style: messageInputConfig.sendButtonStyle,
+        color: sendButtonConfig?.color ?? Colors.green,
+        style: sendButtonConfig?.style,
         onPressed: _isEnabled ? _onPressed : null,
-        icon: messageInputConfig.sendButtonIcon ?? const Icon(Icons.send),
+        icon: sendButtonConfig?.icon ?? const Icon(Icons.send),
       );
     } else {
       return Row(

@@ -23,6 +23,7 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../extensions/extensions.dart';
 import '../../../models/config_models/chat_view/bubble/chat_bubble_style.dart';
 import '../../../models/config_models/chat_view/chat_view_features.dart';
 import '../../../models/config_models/chat_view/message/image_message_config.dart';
@@ -89,7 +90,7 @@ class ImageMessageView extends StatelessWidget {
     imageUrl: imageUrl,
   );
 
-  BorderRadius _groupAwareBorderRadius() {
+  BorderRadius _groupAwareBorderRadius(double? chainedCornerRadius) {
     if (imageMessageConfig?.borderRadius != null) {
       return imageMessageConfig!.borderRadius!;
     }
@@ -99,9 +100,8 @@ class ImageMessageView extends StatelessWidget {
     if (!groupingEnabled || standalone) {
       return const BorderRadius.all(Radius.circular(r));
     }
-    final small =
-        (features?.chainedCornerRadius ?? (r * messageGroupCornerRadiusFactor))
-            .clamp(0.0, r);
+    final small = (chainedCornerRadius ?? (r * messageGroupCornerRadiusFactor))
+        .clamp(0.0, r);
 
     // Sender → reduce only right-side corners.
     // Receiver → reduce only left-side corners.
@@ -126,7 +126,9 @@ class ImageMessageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = _groupAwareBorderRadius();
+    final borderRadius = _groupAwareBorderRadius(
+      context.chatBubbleConfig?.messageGroupingConfig?.chainedCornerRadius,
+    );
     final showTime = features?.showTimeInChatBubble ?? false;
     final showReceipt = InBubbleTimeAndReceipt.shouldShowReceipt(
       isMessageBySender: isMessageBySender,

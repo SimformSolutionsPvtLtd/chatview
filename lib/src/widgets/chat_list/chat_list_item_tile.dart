@@ -199,7 +199,7 @@ class ChatListItemTile extends StatelessWidget {
                           enable: isPinned,
                           tag: 'pin',
                           child:
-                              pinIconConfig.widget ??
+                              pinIconConfig.icon ??
                               Icon(
                                 Icons.push_pin,
                                 size: pinIconConfig.size,
@@ -211,7 +211,7 @@ class ChatListItemTile extends StatelessWidget {
                           enable: isMuted,
                           tag: 'mute',
                           child:
-                              muteIconConfig.widget ??
+                              muteIconConfig.icon ??
                               Icon(
                                 Icons.notifications_off,
                                 size: muteIconConfig.size,

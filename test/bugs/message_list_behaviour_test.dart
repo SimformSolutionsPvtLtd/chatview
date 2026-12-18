@@ -26,11 +26,8 @@ void main() {
 
   Widget chat(
     ChatController controller, {
-    ChatViewFeatures features = const ChatViewFeatures(
-      enableTextField: false,
-    ),
-    ChatBackgroundConfig chatBackgroundConfig =
-        const ChatBackgroundConfig(),
+    ChatViewFeatures features = const ChatViewFeatures(enableTextField: false),
+    MessageListConfig messageListConfig = const MessageListConfig(),
     PaginationCallback? loadMoreData,
   }) => MaterialApp(
     home: Scaffold(
@@ -38,7 +35,7 @@ void main() {
         chatController: controller,
         chatViewState: ChatViewState.hasMessages,
         features: features,
-        chatBackgroundConfig: chatBackgroundConfig,
+        messageListConfig: messageListConfig,
         loadMoreData: loadMoreData,
       ),
     ),
@@ -160,8 +157,8 @@ void main() {
       await tester.pumpWidget(
         chat(
           chatController,
-          chatBackgroundConfig: ChatBackgroundConfig(
-            sortEnable: true,
+          messageListConfig: MessageListConfig(
+            enableSorting: true,
             messageSorter: (a, b) {
               if (throwNow) throw StateError('bad sorter');
               return a.createdAt.compareTo(b.createdAt);

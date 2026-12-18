@@ -101,7 +101,8 @@ class ChatBubbleContent extends StatelessWidget {
           chatBubbleConfig?.margin ??
           EdgeInsets.only(
             bottom: (features?.enableMessageGrouping ?? true) && !isLastInGroup
-                ? (features?.messageGroupSpacing ?? messageGroupDefaultSpacing)
+                ? (chatBubbleConfig?.messageGroupingConfig?.spacing ??
+                      messageGroupDefaultSpacing)
                 : 10.0,
           ),
       child: Row(

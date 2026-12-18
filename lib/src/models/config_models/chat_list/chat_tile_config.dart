@@ -25,9 +25,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../values/typedefs.dart';
 import 'last_message_status_config.dart';
 import 'last_message_time_config.dart';
+import 'status_icon_config.dart';
 import 'typing_status_config.dart';
-import 'mute_icon_config.dart';
-import 'pin_icon_config.dart';
 import 'unread_count_config.dart';
 import 'user_active_status_config.dart';
 import 'user_avatar_config.dart';
@@ -38,8 +37,8 @@ class ChatTileConfig {
   const ChatTileConfig({
     this.showLastMessageStatus = true,
     this.showUserActiveStatusIndicator = true,
-    this.muteIconConfig = const MuteIconConfig(),
-    this.pinIconConfig = const PinIconConfig(),
+    this.muteIconConfig = const StatusIconConfig(),
+    this.pinIconConfig = const StatusIconConfig(),
     this.timeConfig = const LastMessageTimeConfig(),
     this.userAvatarConfig = const UserAvatarConfig(),
     this.unreadCountConfig = const UnreadCountConfig(),
@@ -161,8 +160,8 @@ class ChatTileConfig {
   final TypingStatusConfig typingStatusConfig;
 
   /// Configuration for the mute icon in the chat list.
-  final MuteIconConfig muteIconConfig;
+  final StatusIconConfig muteIconConfig;
 
   /// Configuration for the pin icon in the chat list.
-  final PinIconConfig pinIconConfig;
+  final StatusIconConfig pinIconConfig;
 }

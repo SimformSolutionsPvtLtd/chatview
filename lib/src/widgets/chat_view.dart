@@ -33,7 +33,10 @@ import '../values/enumeration.dart';
 import 'common/chatview_state_widget.dart';
 import 'message_input/message_editor_controller.dart';
 import 'message_input/send_message_widget.dart';
+import 'message_list/chat_body_layout_delegate.dart';
 import 'message_list/chat_list_widget.dart';
+import 'message_list/messages_slot.dart';
+import 'message_list/scroll_to_bottom_button.dart';
 import 'reactions/reaction_popup.dart';
 
 class ChatView extends StatefulWidget {
@@ -191,20 +194,16 @@ class _ChatViewState extends State<ChatView> {
 
   FeatureActiveConfig get featureActiveConfig => widget.featureActiveConfig;
 
-  late GlobalKey chatTextFieldViewKey;
-
   // Created once here, not in ChatViewProvider, which is rebuilt (and
   // would reset them) every time the host rebuilds ChatView.
   final _editor = MessageEditorController();
   final ValueNotifier<bool> _showPopUp = ValueNotifier(false);
-  final ValueNotifier<double> _chatTextFieldHeight = ValueNotifier(0);
   final GlobalKey<ReactionPopupState> _reactionPopupKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
     setLocaleMessages('en', ReceiptsCustomMessages());
-    chatTextFieldViewKey = GlobalKey();
   }
 
   @override
@@ -218,12 +217,9 @@ class _ChatViewState extends State<ChatView> {
   @override
   void didUpdateWidget(covariant ChatView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // The notifiers outlive host rebuilds, so a feature switched off must
-    // clear what it left behind: its padding / its scroll lock.
+    // The notifier outlives host rebuilds, so a feature switched off must
+    // clear what it left behind: its scroll lock.
     final old = oldWidget.featureActiveConfig;
-    if (old.enableTextField && !featureActiveConfig.enableTextField) {
-      _chatTextFieldHeight.value = 0;
-    }
     if (old.enableReactionPopup && !featureActiveConfig.enableReactionPopup) {
       _showPopUp.value = false;
     }
@@ -232,15 +228,14 @@ class _ChatViewState extends State<ChatView> {
   @override
   Widget build(BuildContext context) {
     final imageUrl = chatBackgroundConfig.backgroundImage;
+    final useDefaultSendMessage = widget.sendMessageBuilder == null;
     return ChatViewProvider(
       chatController: chatController,
       featureActiveConfig: featureActiveConfig,
       profileCircleConfiguration: widget.profileCircleConfig,
-      chatTextFieldViewKey: chatTextFieldViewKey,
       editor: _editor,
       locale: PackageStrings.currentLocale,
       showPopUp: _showPopUp,
-      chatTextFieldHeight: _chatTextFieldHeight,
       reactionPopupKey: _reactionPopupKey,
       child: SuggestionsConfigIW(
         suggestionsConfig: widget.replySuggestionsConfig,
@@ -286,80 +281,116 @@ class _ChatViewState extends State<ChatView> {
                     children: [
                       if (widget.appBar != null) widget.appBar!,
                       Expanded(
-                        child: Stack(
+                        child: CustomMultiChildLayout(
+                          delegate: ChatBodyLayoutDelegate(),
                           children: [
-                            if (chatViewState.isLoading)
-                              ChatViewStateWidget(
-                                type: ChatViewStateType.chatView,
-                                config: chatViewStateConfig.loadingWidgetConfig,
-                                chatViewState: chatViewState,
-                              )
-                            else if (chatViewState.noMessages)
-                              ChatViewStateWidget(
-                                type: ChatViewStateType.chatView,
-                                config:
-                                    chatViewStateConfig.noMessageWidgetConfig,
-                                chatViewState: chatViewState,
-                                onReloadButtonTap:
-                                    chatViewStateConfig.onReloadButtonTap,
-                              )
-                            else if (chatViewState.isError)
-                              ChatViewStateWidget(
-                                type: ChatViewStateType.chatView,
-                                config: chatViewStateConfig.errorWidgetConfig,
-                                chatViewState: chatViewState,
-                                onReloadButtonTap:
-                                    chatViewStateConfig.onReloadButtonTap,
-                              )
-                            else if (chatViewState.hasMessages)
-                              GestureDetector(
-                                onTap: () => FocusManager.instance.primaryFocus
-                                    ?.unfocus(),
-                                behavior: HitTestBehavior.opaque,
-                                child: ChatListWidget(
-                                  chatController: widget.chatController,
-                                  loadMoreData: widget.loadMoreData,
-                                  isLastPage: widget.isLastPage,
-                                  loadingWidget: widget.loadingWidget,
-                                  onChatListTap: widget.onChatListTap,
-                                  assignReplyMessage: (message) =>
-                                      _editor.reply(
-                                        message,
-                                        chatController.currentUser,
-                                      ),
-                                  // Only wire assignEditMessage when the built-in
-                                  // SendMessageWidget is active. When a custom
-                                  // sendMessageBuilder is provided, the caller is
-                                  // responsible for handling edit via
-                                  // ReplyPopupConfiguration.onEditTap instead.
-                                  assignEditMessage:
-                                      widget.sendMessageBuilder == null &&
-                                          widget.onEditTap != null
-                                      ? _editor.edit
-                                      : null,
+                            LayoutId(
+                              id: ChatBodySlot.messages,
+                              child: MessagesSlot(
+                                child: switch (chatViewState) {
+                                  ChatViewState.loading => ChatViewStateWidget(
+                                    type: ChatViewStateType.chatView,
+                                    config:
+                                        chatViewStateConfig.loadingWidgetConfig,
+                                    chatViewState: chatViewState,
+                                  ),
+                                  ChatViewState.noData => ChatViewStateWidget(
+                                    type: ChatViewStateType.chatView,
+                                    config: chatViewStateConfig
+                                        .noMessageWidgetConfig,
+                                    chatViewState: chatViewState,
+                                    onReloadButtonTap:
+                                        chatViewStateConfig.onReloadButtonTap,
+                                  ),
+                                  ChatViewState.error => ChatViewStateWidget(
+                                    type: ChatViewStateType.chatView,
+                                    config:
+                                        chatViewStateConfig.errorWidgetConfig,
+                                    chatViewState: chatViewState,
+                                    onReloadButtonTap:
+                                        chatViewStateConfig.onReloadButtonTap,
+                                  ),
+                                  ChatViewState.hasMessages => GestureDetector(
+                                    onTap: () => FocusManager
+                                        .instance
+                                        .primaryFocus
+                                        ?.unfocus(),
+                                    behavior: HitTestBehavior.opaque,
+                                    child: ChatListWidget(
+                                      chatController: widget.chatController,
+                                      loadMoreData: widget.loadMoreData,
+                                      isLastPage: widget.isLastPage,
+                                      loadingWidget: widget.loadingWidget,
+                                      onChatListTap: widget.onChatListTap,
+                                      assignReplyMessage: (message) =>
+                                          _editor.reply(
+                                            message,
+                                            chatController.currentUser,
+                                          ),
+                                      // Only wire assignEditMessage when the
+                                      // built-in SendMessageWidget is active.
+                                      // With a custom sendMessageBuilder, the
+                                      // caller handles edit via
+                                      // ReplyPopupConfiguration.onEditTap.
+                                      assignEditMessage:
+                                          useDefaultSendMessage &&
+                                              widget.onEditTap != null
+                                          ? _editor.edit
+                                          : null,
+                                    ),
+                                  ),
+                                },
+                              ),
+                            ),
+                            if (featureActiveConfig.enableTextField &&
+                                useDefaultSendMessage &&
+                                featureActiveConfig.enableScrollToBottomButton)
+                              LayoutId(
+                                id: ChatBodySlot.scrollToBottomButton,
+                                child: Align(
+                                  heightFactor: 1,
+                                  alignment:
+                                      widget
+                                          .scrollToBottomButtonConfig
+                                          ?.alignment
+                                          ?.alignment ??
+                                      Alignment.bottomCenter,
+                                  child: Padding(
+                                    padding:
+                                        widget
+                                            .scrollToBottomButtonConfig
+                                            ?.padding ??
+                                        EdgeInsets.zero,
+                                    child: const ScrollToBottomButton(),
+                                  ),
                                 ),
                               ),
                             if (featureActiveConfig.enableTextField)
-                              SendMessageWidget(
-                                sendMessageBuilder: widget.sendMessageBuilder,
-                                sendMessageConfig: widget.sendMessageConfig,
-                                onSendTap:
-                                    (message, replyMessage, messageType) {
-                                      if (context
-                                              .suggestionsConfig
-                                              ?.autoDismissOnSelection ??
-                                          true) {
-                                        chatController.removeReplySuggestions();
-                                      }
-                                      _onSendTap(
-                                        message,
-                                        replyMessage,
-                                        messageType,
-                                      );
-                                    },
-                                onEditTap: widget.onEditTap,
-                                messageConfig: widget.messageConfig,
-                                replyMessageBuilder: widget.replyMessageBuilder,
+                              LayoutId(
+                                id: ChatBodySlot.messageInput,
+                                child: SendMessageWidget(
+                                  sendMessageBuilder: widget.sendMessageBuilder,
+                                  sendMessageConfig: widget.sendMessageConfig,
+                                  onSendTap:
+                                      (message, replyMessage, messageType) {
+                                        if (context
+                                                .suggestionsConfig
+                                                ?.autoDismissOnSelection ??
+                                            true) {
+                                          chatController
+                                              .removeReplySuggestions();
+                                        }
+                                        _onSendTap(
+                                          message,
+                                          replyMessage,
+                                          messageType,
+                                        );
+                                      },
+                                  onEditTap: widget.onEditTap,
+                                  messageConfig: widget.messageConfig,
+                                  replyMessageBuilder:
+                                      widget.replyMessageBuilder,
+                                ),
                               ),
                           ],
                         ),
@@ -412,7 +443,6 @@ class _ChatViewState extends State<ChatView> {
   void dispose() {
     _editor.dispose();
     _showPopUp.dispose();
-    _chatTextFieldHeight.dispose();
     super.dispose();
   }
 }

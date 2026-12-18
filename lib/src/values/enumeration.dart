@@ -250,3 +250,8 @@ extension MessageStatusExtension on MessageStatus {
 ///
 /// Internal use only: hidden from the package exports.
 enum MessageListItem { loader, footer }
+
+/// The children `ChatView` lays out with `ChatBodyLayoutDelegate`.
+///
+/// Internal use only: hidden from the package exports.
+enum ChatBodySlot { messages, scrollToBottomButton, messageInput }

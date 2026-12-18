@@ -24,7 +24,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../inherited_widgets/chat_view_inherited_widget.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/reply/replied_message_configuration.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/package_strings.dart';
@@ -50,18 +50,16 @@ class ReplyMessageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chatController = ChatViewInheritedWidget.of(context)?.chatController;
-    final currentUser = chatController?.currentUser;
-    final replyBySender = replyMessage.replyBy == currentUser?.id;
+    final chatController = ChatViewProvider.of(context).chatController;
+    final currentUser = chatController.currentUser;
+    final replyBySender = replyMessage.replyBy == currentUser.id;
     final textTheme = Theme.of(context).textTheme;
     final replyMessageContent = replyMessage.message;
-    final messagedUser = chatController?.getUserFromId(replyMessage.replyBy);
+    final messagedUser = chatController.getUserFromId(replyMessage.replyBy);
     final replyBy = replyBySender
         ? PackageStrings.currentLocale.you
-        : messagedUser?.name;
-    final title = replyBy == null
-        ? PackageStrings.currentLocale.repliedBy
-        : '${PackageStrings.currentLocale.repliedBy} $replyBy';
+        : messagedUser.name;
+    final title = '${PackageStrings.currentLocale.repliedBy} $replyBy';
     return GestureDetector(
       onTap: onTap,
       child: Container(

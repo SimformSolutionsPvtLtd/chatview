@@ -27,6 +27,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/feature_active_config.dart';
 import '../../models/config_models/chat_view/message/message_list_configuration.dart';
 import '../../values/enumeration.dart';
@@ -135,11 +136,10 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (chatViewIW != null) {
-      featureActiveConfig = chatViewIW!.featureActiveConfig;
-      chatController = chatViewIW!.chatController
-        ..registerListViewReset(() => _listKey.value = UniqueKey());
-    }
+    final provider = ChatViewProvider.of(context);
+    featureActiveConfig = provider.featureActiveConfig;
+    chatController = provider.chatController
+      ..registerListViewReset(() => _listKey.value = UniqueKey());
     _syncTimelineAdapter();
   }
 
@@ -250,13 +250,13 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                       // field. The list is reversed, so the first sliver is the
                       // bottom one. Own listener: a height change (reply bar,
                       // multi-line input) resizes only this box.
-                      if (chatViewIW case final iw?)
-                        ValueListenableBuilder<double>(
-                          valueListenable: iw.chatTextFieldHeight,
-                          builder: (_, height, _) => SliverPadding(
-                            padding: EdgeInsets.only(bottom: height),
-                          ),
+                      ValueListenableBuilder<double>(
+                        valueListenable: ChatViewProvider.of(context)
+                            .chatTextFieldHeight,
+                        builder: (_, height, _) => SliverPadding(
+                          padding: EdgeInsets.only(bottom: height),
                         ),
+                      ),
                       SliverList(
                         delegate: SliverChildBuilderDelegate(
                           childCount: effectiveItemCount,
@@ -481,7 +481,7 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
       await _onReplyTap(
         id,
         // Use the latest user updated message list.
-        chatViewIW!.chatController.initialMessageList,
+        chatController!.initialMessageList,
         // Helps stopping recursion.
         messageIndex: index,
       );

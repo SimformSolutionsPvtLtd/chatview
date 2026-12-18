@@ -24,7 +24,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
-import '../../inherited_widgets/chat_view_inherited_widget.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../values/enumeration.dart';
 import '../sending_animation/sending_message_animating_widget.dart';
 
@@ -65,11 +65,9 @@ class MessageStatusIndicator extends StatelessWidget {
         receiptScope.isAll || (receiptScope.isLastMessage && isLast);
 
     // The feature flag that switches the indicator off for the whole chat.
-    final isFeatureEnabled =
-        ChatViewInheritedWidget.of(context)
-            ?.featureActiveConfig
-            .receiptsBuilderVisibility ??
-        true;
+    final isFeatureEnabled = ChatViewProvider.of(context)
+        .featureActiveConfig
+        .receiptsBuilderVisibility;
 
     if (!isMessageEligible || !isFeatureEnabled) return const SizedBox.shrink();
 

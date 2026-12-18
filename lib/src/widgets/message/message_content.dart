@@ -23,7 +23,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
-import '../../inherited_widgets/chat_view_inherited_widget.dart';
+import '../../inherited_widgets/chat_view_provider.dart';
 import '../../models/config_models/chat_view/chat_bubble.dart';
 import '../../models/config_models/chat_view/message/message_configuration.dart';
 import '../message_types/custom/custom_message_view.dart';
@@ -89,8 +89,8 @@ class MessageContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final featureActiveConfig = ChatViewInheritedWidget.of(context)
-        ?.featureActiveConfig;
+    final featureActiveConfig = ChatViewProvider.of(context)
+        .featureActiveConfig;
     final reaction = message.reaction;
     final emojiMessageConfig = messageConfig?.emojiMessageConfig;
     final messageReactionConfig = messageConfig?.messageReactionConfig;

@@ -1,5 +1,5 @@
 import 'package:chatview/chatview.dart';
-import 'package:chatview/src/inherited_widgets/chat_view_inherited_widget.dart';
+import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,9 +35,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
 
-    final notifier = ChatViewInheritedWidget.of(
+    final notifier = ChatViewProvider.of(
       tester.element(find.byType(SizeChangedLayoutNotifier).first),
-    )!.chatTextFieldHeight;
+    ).chatTextFieldHeight;
 
     // A measurement writes the real height. Knock the value back to a marker
     // after each one, so the next measurement is a visible change.

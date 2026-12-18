@@ -3,6 +3,8 @@ import 'package:chatview/src/widgets/message/message_body.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/chat_view_provider_host.dart';
+
 Message _message({Reaction? reaction}) => Message(
   id: '1',
   message: 'hello',
@@ -11,8 +13,11 @@ Message _message({Reaction? reaction}) => Message(
   reaction: reaction,
 );
 
-Future<void> _mount(WidgetTester tester, MessageBody body) =>
-    tester.pumpWidget(MaterialApp(home: Scaffold(body: body)));
+Future<void> _mount(WidgetTester tester, MessageBody body) => tester.pumpWidget(
+  ChatViewProviderHost(
+    child: MaterialApp(home: Scaffold(body: body)),
+  ),
+);
 
 EdgeInsets _bodyPadding(WidgetTester tester) =>
     tester

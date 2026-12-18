@@ -1,5 +1,5 @@
 import 'package:chatview/chatview.dart';
-import 'package:chatview/src/inherited_widgets/chat_view_inherited_widget.dart';
+import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
 import 'package:chatview/src/widgets/message_list/scroll_to_bottom_button.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -106,7 +106,7 @@ void main() {
           .bottom;
 
   double fieldHeight(WidgetTester tester) => tester
-      .widget<ChatViewInheritedWidget>(find.byType(ChatViewInheritedWidget))
+      .widget<ChatViewProvider>(find.byType(ChatViewProvider))
       .chatTextFieldViewKey
       .currentContext!
       .size!

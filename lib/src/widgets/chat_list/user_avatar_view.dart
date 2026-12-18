@@ -19,8 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,6 +26,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_list/user_active_status_config.dart';
 import '../../models/config_models/chat_list/user_avatar_config.dart';
+import '../../utils/local_file/local_file.dart';
 
 class UserAvatarView extends StatelessWidget {
   const UserAvatarView({
@@ -73,7 +72,7 @@ class UserAvatarView extends StatelessWidget {
                 ? null
                 : imageUrl.isUrl
                 ? CachedNetworkImageProvider(imageUrl)
-                : imageUrl.toMemoryImage() ?? FileImage(File(imageUrl)),
+                : imageUrl.toMemoryImage() ?? localImage(imageUrl),
           ),
           if (showStatus)
             Positioned(

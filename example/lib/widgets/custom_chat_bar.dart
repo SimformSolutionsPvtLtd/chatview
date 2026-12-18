@@ -1,10 +1,10 @@
 import 'dart:io';
 
+import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:chatview/chatview.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:audio_waveforms/audio_waveforms.dart';
 
 import '../../values/colors.dart';
 import '../../values/icons.dart';
@@ -27,7 +27,6 @@ class CustomChatBar extends StatefulWidget {
 
 class _CustomChatBarState extends State<CustomChatBar> {
   RecorderController? controller;
-  late ReplyMessage? _replyMessage = widget.replyMessage;
   final voiceRecordingConfig = const VoiceRecordingConfiguration();
   final isRecording = ValueNotifier(false);
   final _focusNode = FocusNode();
@@ -47,16 +46,6 @@ class _CustomChatBarState extends State<CustomChatBar> {
 
   @override
   Widget build(BuildContext context) {
-    if (_replyMessage != null) {
-      _replyMessage = widget.replyMessage;
-    }
-    final repliedUser = _replyMessage?.replyTo.isNotEmpty ?? false
-        ? widget.chatController.getUserFromId(_replyMessage?.replyTo ?? '')
-        : null;
-    String replyTo =
-        _replyMessage?.replyTo == widget.chatController.currentUser.id
-            ? PackageStrings.currentLocale.you
-            : repliedUser?.name ?? '';
     return Container(
       color: AppColors.uiTwoBackground,
       child: SafeArea(
@@ -64,60 +53,6 @@ class _CustomChatBarState extends State<CustomChatBar> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (_replyMessage?.message.isNotEmpty ?? false)
-              Container(
-                padding: const EdgeInsets.fromLTRB(8, 8, 7.5, 7.5),
-                decoration: const BoxDecoration(
-                  border: Border(
-                    left: BorderSide(
-                      color: AppColors.uiTwoReplyLineColor,
-                      width: 4,
-                    ),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            replyTo,
-                            style: const TextStyle(
-                              fontStyle: FontStyle.normal,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
-                              height: 1.3571428571,
-                              letterSpacing: -0.01,
-                              color: Color(0xFFD42A66),
-                            ),
-                          ),
-                          const SizedBox(height: 1.5),
-                          Text(
-                            _replyMessage?.message ?? '',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              height: 1.33,
-                              color: Color(0xFF0A0A0A),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    SizedBox.square(
-                      dimension: 32,
-                      child: IconButton(
-                        onPressed: () => ChatView.closeReplyMessageView(
-                          context,
-                        ),
-                        padding: EdgeInsets.zero,
-                        icon: SvgPicture.asset(AppIcons.closeCircular),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(7, 5.5, 9, 5.5),
               child: ValueListenableBuilder(
@@ -282,8 +217,6 @@ class _CustomChatBarState extends State<CustomChatBar> {
                                           ),
                                           onPressed: (path, replyMessage) {
                                             if (path?.isEmpty ?? true) return;
-                                            ChatView.closeReplyMessageView(
-                                                context);
                                             widget.chatController.addMessage(
                                               Message(
                                                 id: DateTime.now()
@@ -292,12 +225,17 @@ class _CustomChatBarState extends State<CustomChatBar> {
                                                 message: path!,
                                                 createdAt: DateTime.now(),
                                                 messageType: MessageType.image,
-                                                replyMessage: _replyMessage ??
+                                                replyMessage: replyMessage ??
                                                     const ReplyMessage(),
                                                 sentBy: widget.chatController
                                                     .currentUser.id,
                                               ),
                                             );
+                                            if (context.mounted) {
+                                              ChatView.closeReplyMessageView(
+                                                context,
+                                              );
+                                            }
                                           },
                                         ),
                                       ),
@@ -358,17 +296,18 @@ class _CustomChatBarState extends State<CustomChatBar> {
   void _sendMessage() {
     final text = _textController.text.trim();
     if (text.isNotEmpty) {
-      ChatView.closeReplyMessageView(context);
       widget.chatController.addMessage(
         Message(
           id: DateTime.now().millisecondsSinceEpoch.toString(),
           message: text,
           createdAt: DateTime.now(),
-          replyMessage: _replyMessage ?? const ReplyMessage(),
+          replyMessage: widget.replyMessage,
           messageType: MessageType.text,
           sentBy: widget.chatController.currentUser.id,
         ),
       );
+      // Close the reply preview only after the reply was sent with the message.
+      ChatView.closeReplyMessageView(context);
       _textController.clear();
       _hasTextNotifier.value = false;
     }
@@ -384,17 +323,17 @@ class _CustomChatBarState extends State<CustomChatBar> {
       final path = await controller?.stop();
       isRecording.value = false;
       if (path?.isEmpty ?? true) return;
-      if (mounted) ChatView.closeReplyMessageView(context);
       widget.chatController.addMessage(
         Message(
           id: DateTime.now().millisecondsSinceEpoch.toString(),
           message: path!,
           createdAt: DateTime.now(),
           messageType: MessageType.voice,
-          replyMessage: _replyMessage ?? const ReplyMessage(),
+          replyMessage: widget.replyMessage,
           sentBy: widget.chatController.currentUser.id,
         ),
       );
+      if (mounted) ChatView.closeReplyMessageView(context);
     }
   }
 }

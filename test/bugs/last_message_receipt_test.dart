@@ -36,12 +36,10 @@ void main() {
               body: ChatView(
                 chatController: controller,
                 chatViewState: ChatViewState.hasMessages,
-                features: const ChatViewFeatures(
-                  enableTextField: false,
-                ),
-                chatBackgroundConfig: ChatBackgroundConfig(
-                  groupedListOrder: order,
-                  sortEnable: sortEnable,
+                features: const ChatViewFeatures(enableTextField: false),
+                messageListConfig: MessageListConfig(
+                  order: order,
+                  enableSorting: sortEnable,
                   messageSorter: (a, b) => a.createdAt.compareTo(b.createdAt),
                 ),
               ),

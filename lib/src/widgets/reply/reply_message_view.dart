@@ -44,13 +44,12 @@ class ReplyMessageView extends StatelessWidget {
             ? ''
             : chatController.getUserFromId(state.replyTo).name;
         final replyTitle = '${PackageStrings.currentLocale.replyTo} $replyTo';
+        final replyPreviewConfig = messageInputConfig?.replyPreviewConfig;
 
         return builder?.call(context, state) ??
             Container(
               decoration: BoxDecoration(
-                color:
-                    messageInputConfig?.textFieldBackgroundColor ??
-                    Colors.white,
+                color: messageInputConfig?.backgroundColor ?? Colors.white,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(14),
                 ),
@@ -67,7 +66,7 @@ class ReplyMessageView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
                 decoration: BoxDecoration(
                   color:
-                      messageInputConfig?.replyDialogColor ??
+                      replyPreviewConfig?.backgroundColor ??
                       Colors.grey.shade200,
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                 ),
@@ -85,7 +84,7 @@ class ReplyMessageView extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color:
-                                  messageInputConfig?.replyTitleColor ??
+                                  replyPreviewConfig?.titleColor ??
                                   Colors.deepPurple,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 0.25,
@@ -98,7 +97,7 @@ class ReplyMessageView extends StatelessWidget {
                           icon: Icon(
                             Icons.close,
                             color:
-                                messageInputConfig?.closeIconColor ??
+                                replyPreviewConfig?.closeIconColor ??
                                 Colors.black,
                             size: 16,
                           ),
@@ -111,7 +110,7 @@ class ReplyMessageView extends StatelessWidget {
                       message: state,
                       customMessageReplyViewBuilder:
                           messageConfig?.customMessageReplyViewBuilder,
-                      messageInputConfig: messageInputConfig,
+                      replyPreviewConfig: replyPreviewConfig,
                     ),
                   ],
                 ),

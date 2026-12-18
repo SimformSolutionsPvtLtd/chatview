@@ -78,8 +78,9 @@ class TextFieldConfig {
 
   /// Used to give text style of actual text in text field.
   ///
-  /// Default text colour is white on a dark `textFieldBackgroundColor` and
-  /// black on a light one (the default fill is white).
+  /// Default text colour is white on a dark
+  /// `MessageInputConfig.backgroundColor` and black on a light one (the
+  /// default fill is white).
   final TextStyle? textStyle;
 
   /// Used to give border radius in text field.

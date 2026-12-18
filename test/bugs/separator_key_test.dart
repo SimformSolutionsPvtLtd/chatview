@@ -48,12 +48,10 @@ void main() {
             body: ChatView(
               chatController: controller,
               chatViewState: ChatViewState.hasMessages,
-              features: const ChatViewFeatures(
-                enableTextField: false,
-              ),
-              chatBackgroundConfig: ChatBackgroundConfig(
-                groupedListOrder: order,
-                sortEnable: true,
+              features: const ChatViewFeatures(enableTextField: false),
+              messageListConfig: MessageListConfig(
+                order: order,
+                enableSorting: true,
               ),
             ),
           ),

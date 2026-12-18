@@ -20,119 +20,61 @@
  * SOFTWARE.
  */
 
-import 'package:material_ui/material_ui.dart'
-    show ButtonStyle, Color, EdgeInsets, Widget;
+import 'package:flutter/widgets.dart';
 
-import '../../../../values/typedefs.dart';
-import 'cancel_record_config.dart';
 import 'image_picker_config.dart';
 import 'image_picker_icons_config.dart';
+import 'reply_preview_config.dart';
+import 'selected_images_config.dart';
+import 'send_button_config.dart';
 import 'text_field_config.dart';
 import 'voice_recording_config.dart';
 
+/// The message input at the bottom of the `ChatView`: the text field, its
+/// buttons and the previews above it.
 class MessageInputConfig {
   const MessageInputConfig({
-    this.voiceRecordingConfig = const VoiceRecordingConfig(),
-    this.shouldSendImageWithText = false,
-    this.allowRecordingVoice = true,
+    this.backgroundColor,
     this.textFieldConfig,
-    this.textFieldBackgroundColor,
-    this.imagePickerIconsConfig,
+    this.sendButtonConfig,
+    this.replyPreviewConfig,
+    this.selectedImagesConfig,
     this.imagePickerConfig,
-    this.defaultSendButtonColor,
-    this.sendButtonIcon,
-    this.replyDialogColor,
-    this.replyTitleColor,
-    this.replyMessageColor,
-    this.closeIconColor,
-    this.micIconColor,
-    this.cancelRecordConfig,
-    this.removeImageIcon,
-    this.removeImageIconColor,
-    this.removeImageIconSize,
-    this.selectedImageMargin,
-    this.selectedImageViewHeight,
-    this.imageBorderRadius,
-    this.selectedImageViewBuilder,
-    this.sendButtonStyle,
-    this.editLabel,
+    this.imagePickerIconsConfig,
+    this.voiceRecordingConfig = const VoiceRecordingConfig(),
+    this.allowRecordingVoice = true,
+    this.shouldSendImageWithText = false,
   });
 
-  /// Used to give background color to text field.
-  final Color? textFieldBackgroundColor;
+  /// Background of the text field and of the reply and edit previews above
+  /// it.
+  final Color? backgroundColor;
 
-  /// Used to give color to send button.
-  final Color? defaultSendButtonColor;
-
-  /// Provides ability to give custom send button.
-  final Widget? sendButtonIcon;
-
-  /// Used to give reply dialog color.
-  final Color? replyDialogColor;
-
-  /// Used to give color to title of reply pop-up.
-  final Color? replyTitleColor;
-
-  /// Used to give color to reply message.
-  final Color? replyMessageColor;
-
-  /// Used to give color to close icon in reply pop-up.
-  final Color? closeIconColor;
-
-  /// Provides configuration of image picker functionality.
-  final ImagePickerIconsConfig? imagePickerIconsConfig;
-
-  /// Provides configuration of image picker plugin.
-  final ImagePickerConfig? imagePickerConfig;
-
-  /// Provides configuration of text field.
+  /// The text field.
   final TextFieldConfig? textFieldConfig;
 
-  /// Enable/disable voice recording. Enabled by default.
-  final bool allowRecordingVoice;
+  /// The send button.
+  final SendButtonConfig? sendButtonConfig;
 
-  /// Color of mic icon when replying to some voice message.
-  final Color? micIconColor;
+  /// The reply and edit previews above the text field.
+  final ReplyPreviewConfig? replyPreviewConfig;
 
-  /// Styling configuration for recorder widget.
+  /// The images picked before sending.
+  final SelectedImagesConfig? selectedImagesConfig;
+
+  /// Options passed to the image picker plugin.
+  final ImagePickerConfig? imagePickerConfig;
+
+  /// The camera and gallery buttons.
+  final ImagePickerIconsConfig? imagePickerIconsConfig;
+
+  /// The voice recorder, its quality and its cancel button.
   final VoiceRecordingConfig voiceRecordingConfig;
 
-  /// Configuration for cancel voice recording
-  final CancelRecordConfig? cancelRecordConfig;
+  /// Whether the user can record voice messages.
+  final bool allowRecordingVoice;
 
-  /// If true, then image will be sent with text message.
+  /// Whether a picked image waits to be sent with the text instead of being
+  /// sent at once.
   final bool shouldSendImageWithText;
-
-  /// Icon to remove image from text field.
-  final Widget? removeImageIcon;
-
-  /// Color of remove image icon.
-  final Color? removeImageIconColor;
-
-  /// Size of remove image icon.
-  final double? removeImageIconSize;
-
-  /// Margin around selected image in text field.
-  final EdgeInsets? selectedImageMargin;
-
-  /// Height of selected image view in text field.
-  final double? selectedImageViewHeight;
-
-  /// Border radius of selected image in text field.
-  final double? imageBorderRadius;
-
-  /// Provides ability to build custom view for selected images in text field.
-  final SelectedImageViewBuilder? selectedImageViewBuilder;
-
-  /// Used to give style to send button.
-  final ButtonStyle? sendButtonStyle;
-
-  /// Custom label displayed in the "editing message" indicator bar shown
-  /// above the text field when the user is editing an existing message.
-  ///
-  /// Example: `"Editing message"` or a localized equivalent.
-  ///
-  /// If not provided, falls back to the locale-resolved value of
-  /// `PackageStrings.currentLocale.editing`.
-  final String? editLabel;
 }

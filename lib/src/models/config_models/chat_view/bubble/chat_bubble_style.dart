@@ -58,7 +58,7 @@ class ChatBubbleStyle {
   /// - In-bubble timestamps when `ChatViewFeatures.showTimeInChatBubble` is `true`.
   /// - The swipe-to-reveal timestamp when `ChatViewFeatures.enableSwipeToSeeTime`
   ///   is `true`. When set, this takes priority over
-  ///   `ChatBackgroundConfig.messageTimeTextStyle` for individual bubbles.
+  ///   `MessageTimeConfig.textStyle` for individual bubbles.
   final TextStyle? messageTimeTextStyle;
 
   /// Used for giving padding of chat bubble.

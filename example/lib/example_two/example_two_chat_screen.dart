@@ -181,6 +181,8 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
         chatBackgroundConfig: ChatBackgroundConfig(
           backgroundColor: AppColors.uiTwoBackground,
           backgroundImage: AppImages.uiTwoChatBackground,
+        ),
+        messageListConfig: MessageListConfig(
           groupSeparatorBuilder: (separator) => _customSeparator(separator),
         ),
         chatBubbleConfig: ChatBubbleConfig(

@@ -221,8 +221,8 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
                         ),
                       },
                     ),
-                    pinIconConfig: PinIconConfig(
-                      widget: SvgPicture.asset(AppIcons.pinned),
+                    pinIconConfig: StatusIconConfig(
+                      icon: SvgPicture.asset(AppIcons.pinned),
                     ),
                     typingStatusConfig: const TypingStatusConfig(
                       textStyle: TextStyle(

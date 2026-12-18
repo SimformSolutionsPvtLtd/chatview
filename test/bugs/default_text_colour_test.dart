@@ -23,7 +23,7 @@ void main() {
             chatViewState: ChatViewState.noData,
             features: const ChatViewFeatures(),
             messageInputConfig: MessageInputConfig(
-              textFieldBackgroundColor: fill,
+              backgroundColor: fill,
               textFieldConfig: TextFieldConfig(textStyle: textStyle),
             ),
           ),

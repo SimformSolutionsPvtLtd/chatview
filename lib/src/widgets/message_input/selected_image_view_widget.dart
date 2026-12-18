@@ -15,15 +15,12 @@ class SelectedImageViewWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final mqSize = MediaQuery.sizeOf(context);
     final editor = ChatViewProvider.of(context).editor;
+    final config = messageInputConfig?.selectedImagesConfig;
     return ValueListenableBuilder<List<String>>(
       valueListenable: editor.selectedImages,
       builder: (context, images, child) {
-        if (messageInputConfig?.selectedImageViewBuilder != null) {
-          return messageInputConfig?.selectedImageViewBuilder?.call(
-                images,
-                editor.removeImage,
-              ) ??
-              const SizedBox.shrink();
+        if (config?.builder case final builder?) {
+          return builder(images, editor.removeImage);
         } else if (images.isEmpty) {
           return const SizedBox.shrink();
         }
@@ -41,20 +38,16 @@ class SelectedImageViewWidget extends StatelessWidget {
               children: List.generate(images.length, (index) {
                 final imagePath = images[index];
                 return SizedBox(
-                  height:
-                      messageInputConfig?.selectedImageViewHeight ??
-                      mqSize.height / 6,
+                  height: config?.height ?? mqSize.height / 6,
                   child: Container(
                     margin:
-                        messageInputConfig?.selectedImageMargin ??
+                        config?.margin ??
                         const EdgeInsets.symmetric(horizontal: 10),
                     child: Stack(
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.all(
-                            Radius.circular(
-                              messageInputConfig?.imageBorderRadius ?? 12,
-                            ),
+                            Radius.circular(config?.borderRadius ?? 12),
                           ),
                           child: Image(
                             image: localImage(imagePath),
@@ -65,16 +58,13 @@ class SelectedImageViewWidget extends StatelessWidget {
                           right: -10,
                           top: -10,
                           child: IconButton(
-                            iconSize:
-                                messageInputConfig?.removeImageIconSize ?? 18,
+                            iconSize: config?.removeIconSize ?? 18,
                             icon:
-                                messageInputConfig?.removeImageIcon ??
+                                config?.removeIcon ??
                                 Icon(
                                   Icons.cancel,
                                   color:
-                                      messageInputConfig
-                                          ?.removeImageIconColor ??
-                                      Colors.white,
+                                      config?.removeIconColor ?? Colors.white,
                                   weight: 1,
                                 ),
                             onPressed: () => editor.removeImage(imagePath),

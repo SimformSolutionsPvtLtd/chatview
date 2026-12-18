@@ -58,7 +58,7 @@ void main() {
             ),
             chatViewState: ChatViewState.noData,
             // TextField needs MaterialLocalizations, which have no es here.
-            featureActiveConfig: const FeatureActiveConfig(
+            features: const ChatViewFeatures(
               enableTextField: false,
             ),
           ),

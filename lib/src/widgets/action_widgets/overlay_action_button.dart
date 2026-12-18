@@ -4,7 +4,7 @@ import 'package:chatview_utils/chatview_utils.dart' show ReplyMessage;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../chatview.dart' show ChatView;
-import '../../models/config_models/chat_view/message_input/overlay_action_widget.dart';
+import '../../models/config_models/chat_view/message_input/plus_menu_action.dart';
 import 'plus_menu.dart';
 import 'text_field_action_button.dart';
 
@@ -22,7 +22,7 @@ class OverlayActionButton extends TextFieldActionButton {
   });
 
   /// List of actions to display in the overlay.
-  final List<OverlayActionWidget> actions;
+  final List<PlusMenuAction> actions;
 
   /// Whether the overlay should be anchored to the leading edge (left)
   /// or trailing edge (right).
@@ -45,7 +45,7 @@ class _OverlayActionButtonState
   double _overlayLeft = 0;
   double _overlayBottom = 0;
   double _overlayWidth = 0;
-  List<OverlayActionWidget> _options = const [];
+  List<PlusMenuAction> _options = const [];
   ReplyMessage? _replyMessage;
 
   /// True while the overlay slides out, so a second dismiss is ignored.
@@ -133,7 +133,7 @@ class _OverlayActionButtonState
   /// - Overlay is always anchored above the plus icon and never overflows
   /// screen
   void _showOverlay(
-    List<OverlayActionWidget> plusOptions, {
+    List<PlusMenuAction> plusOptions, {
     GlobalKey? plusIconKey,
     bool isLeading = false,
     ReplyMessage? replyMessage,
@@ -194,7 +194,7 @@ class _OverlayActionButtonState
   /// Calculates the size and position of the overlay based on
   /// the options and screen dimensions.
   (double, double) _getOverlaySize({
-    required List<OverlayActionWidget> plusOptions,
+    required List<PlusMenuAction> plusOptions,
     required double iconLeft,
     required double iconRight,
     required double horizontalPadding,

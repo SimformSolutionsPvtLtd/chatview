@@ -5,7 +5,7 @@ import 'package:chatview/src/widgets/sending_animation/sending_label_text.dart';
 import 'package:chatview/src/widgets/sending_animation/sending_text_label.dart';
 import 'package:chatview/src/widgets/sending_animation/slide_out_indicator.dart';
 import 'package:chatview/src/widgets/type_indicator/type_indicator_widget.dart';
-import 'package:chatview/src/models/config_models/chat_view/type_indicator/type_indicator_configuration.dart';
+import 'package:chatview/src/models/config_models/chat_view/typing_indicator/typing_indicator_config.dart';
 import 'package:chatview/src/widgets/type_indicator/typing_dots_bubble.dart';
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:chatview/chatview.dart' show LastMessageStatusConfig;
@@ -83,7 +83,7 @@ void main() {
       ChatViewProviderHost(
         child: TypingIndicator(
           showIndicator: show,
-          typeIndicatorConfig: const TypeIndicatorConfiguration(
+          typingIndicatorConfig: const TypingIndicatorConfig(
             customIndicator: SizedBox(key: custom, width: 20, height: 20),
           ),
         ),
@@ -172,7 +172,7 @@ void main() {
       ChatViewProviderHost(
         child: TypingIndicator(
           showIndicator: show,
-          typeIndicatorConfig: TypeIndicatorConfiguration(
+          typingIndicatorConfig: TypingIndicatorConfig(
             customIndicator: custom,
           ),
         ),

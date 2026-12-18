@@ -4,7 +4,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../chatview.dart' show ChatView;
 import '../../extensions/extensions.dart';
-import '../../models/config_models/chat_view/message_input/image_picker_configuration.dart';
+import '../../models/config_models/chat_view/message_input/image_picker_config.dart';
 import '../../utils/helper.dart';
 import '../../values/typedefs.dart';
 import 'text_field_action_button.dart';
@@ -14,7 +14,7 @@ class GalleryActionButton extends TextFieldActionButton {
   GalleryActionButton({
     required super.icon,
     required CameraActionCallback? onPressed,
-    this.imagePickerConfiguration,
+    this.imagePickerConfig,
     super.key,
     super.color,
     super.style,
@@ -27,7 +27,7 @@ class GalleryActionButton extends TextFieldActionButton {
                  primaryFocus?.unfocus();
                  final path = await onMediaActionButtonPressed(
                    ImageSource.gallery,
-                   config: imagePickerConfiguration,
+                   config: imagePickerConfig,
                  );
                  // To maintain the iOS native behavior of text field,
                  // When the user taps on the gallery icon, and the text field
@@ -48,7 +48,7 @@ class GalleryActionButton extends TextFieldActionButton {
                },
        );
 
-  final ImagePickerConfiguration? imagePickerConfiguration;
+  final ImagePickerConfig? imagePickerConfig;
 
   @override
   State<GalleryActionButton> createState() => _GalleryActionButtonState();

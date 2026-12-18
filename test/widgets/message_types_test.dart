@@ -24,7 +24,7 @@ Message _message(String id, String text, MessageType type) => Message(
 Future<void> _mount(
   WidgetTester tester,
   List<Message> messages, {
-  MessageConfiguration? messageConfig,
+  MessageConfig? messageConfig,
 }) async {
   tester.view
     ..physicalSize = const Size(720, 4000)
@@ -43,7 +43,7 @@ Future<void> _mount(
           chatController: controller,
           chatViewState: ChatViewState.hasMessages,
           messageConfig: messageConfig,
-          featureActiveConfig: const FeatureActiveConfig(
+          features: const ChatViewFeatures(
             enableTextField: false,
           ),
         ),
@@ -78,7 +78,7 @@ void main() {
         _message('4', 'voice.wav', MessageType.voice),
         _message('5', 'abc', MessageType.custom),
       ],
-      messageConfig: MessageConfiguration(
+      messageConfig: MessageConfig(
         customMessageBuilder: (message) => Text('custom ${message.message}'),
       ),
     );
@@ -106,8 +106,8 @@ void main() {
     await _mount(
       tester,
       [_message('1', '😀😀', MessageType.text)],
-      messageConfig: const MessageConfiguration(
-        emojiMessageConfig: EmojiMessageConfiguration(
+      messageConfig: const MessageConfig(
+        emojiMessageConfig: EmojiMessageConfig(
           maxOutSideBubbleEmojis: 1,
         ),
       ),

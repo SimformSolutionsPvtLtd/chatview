@@ -31,7 +31,7 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.hasMessages,
-            featureActiveConfig: const FeatureActiveConfig(),
+            features: const ChatViewFeatures(),
             sendMessageBuilder: sendMessageBuilder,
           ),
         ),

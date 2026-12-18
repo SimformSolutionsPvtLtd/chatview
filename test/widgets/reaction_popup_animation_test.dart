@@ -16,8 +16,8 @@ void main() {
       const ChatViewProviderHost(
         child: MaterialApp(
           home: ConfigurationsInheritedWidget(
-            chatBackgroundConfig: ChatBackgroundConfiguration(),
-            reactionPopupConfig: ReactionPopupConfiguration(
+            chatBackgroundConfig: ChatBackgroundConfig(),
+            reactionPopupConfig: ReactionPopupConfig(
               animationDuration: Duration(seconds: 1),
             ),
             child: Stack(

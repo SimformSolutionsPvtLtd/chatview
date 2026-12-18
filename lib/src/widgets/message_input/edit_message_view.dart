@@ -24,7 +24,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/message_input/send_message_configuration.dart';
+import '../../models/config_models/chat_view/message_input/message_input_config.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/package_strings.dart';
 
@@ -32,10 +32,10 @@ import '../../utils/package_strings.dart';
 ///
 /// Displays an "Editing" header and a close button to cancel the edit.
 class EditMessageView extends StatelessWidget {
-  const EditMessageView({required this.sendMessageConfig, super.key});
+  const EditMessageView({required this.messageInputConfig, super.key});
 
   /// Configuration for the send-message text field area.
-  final SendMessageConfiguration? sendMessageConfig;
+  final MessageInputConfig? messageInputConfig;
 
   @override
   Widget build(BuildContext context) {
@@ -46,16 +46,16 @@ class EditMessageView extends StatelessWidget {
         if (state == null) return const SizedBox.shrink();
 
         final editLabel =
-            (sendMessageConfig?.editLabel?.trim().isNotEmpty ?? false)
-            ? sendMessageConfig!.editLabel!.trim()
+            (messageInputConfig?.editLabel?.trim().isNotEmpty ?? false)
+            ? messageInputConfig!.editLabel!.trim()
             : PackageStrings.currentLocale.editing;
         final titleColor =
-            sendMessageConfig?.replyTitleColor ??
+            messageInputConfig?.replyTitleColor ??
             Theme.of(context).colorScheme.primary;
 
         return Container(
           decoration: BoxDecoration(
-            color: sendMessageConfig?.textFieldBackgroundColor ?? Colors.white,
+            color: messageInputConfig?.textFieldBackgroundColor ?? Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
           ),
           padding: const EdgeInsets.only(
@@ -82,7 +82,7 @@ class EditMessageView extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 icon: Icon(
                   Icons.close,
-                  color: sendMessageConfig?.closeIconColor ?? Colors.black54,
+                  color: messageInputConfig?.closeIconColor ?? Colors.black54,
                   size: 18,
                 ),
                 onPressed: editor.closeEdit,

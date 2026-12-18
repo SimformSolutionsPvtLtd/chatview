@@ -176,7 +176,7 @@ class _ExampleTwoListScreenState extends State<ExampleTwoListScreen> {
                           ),
                         ),
                   ),
-                  tileConfig: ListTileConfig(
+                  tileConfig: ChatTileConfig(
                     lastMessageIconColor: _theme.iconColor,
                     onTap: (value) => Navigator.push(
                       context,

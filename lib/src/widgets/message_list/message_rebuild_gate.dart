@@ -82,7 +82,7 @@ class MessageSignature {
     required this.slideAnimation,
     required this.isFirstInGroup,
     required this.isLastInGroup,
-    required this.enableScrollToRepliedMsg,
+    required this.enableScrollToRepliedMessage,
     required this.isLastMessage,
     this.sender,
   }) : reactions = List.of(message.reaction.reactions),
@@ -94,7 +94,7 @@ class MessageSignature {
   final Object? slideAnimation;
   final bool isFirstInGroup;
   final bool isLastInGroup;
-  final bool enableScrollToRepliedMsg;
+  final bool enableScrollToRepliedMessage;
 
   /// Whether this is the controller's last message. The receipt tick and the
   /// "Seen" label show only on it, so a bubble that stops being last must
@@ -114,7 +114,7 @@ class MessageSignature {
       identical(other.sender, sender) &&
       other.isFirstInGroup == isFirstInGroup &&
       other.isLastInGroup == isLastInGroup &&
-      other.enableScrollToRepliedMsg == enableScrollToRepliedMsg &&
+      other.enableScrollToRepliedMessage == enableScrollToRepliedMessage &&
       other.isLastMessage == isLastMessage &&
       other.voiceMessageDuration == voiceMessageDuration &&
       other.status == status &&

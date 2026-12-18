@@ -72,7 +72,7 @@ class _SwipeToReplyState extends State<SwipeToReply>
 
   @override
   Widget build(BuildContext context) {
-    return !ChatViewProvider.of(context).featureActiveConfig.enableSwipeToReply
+    return !ChatViewProvider.of(context).features.enableSwipeToReply
         ? widget.child
         : GestureDetector(
             onHorizontalDragStart: (details) {

@@ -21,13 +21,13 @@
  */
 import 'package:material_ui/material_ui.dart';
 
-import '../../models/config_models/chat_view/message/image_message_configuration.dart';
+import '../../models/config_models/chat_view/message/share_icon_config.dart';
 
 class ShareIcon extends StatelessWidget {
   const ShareIcon({required this.imageUrl, super.key, this.shareIconConfig});
 
   /// Provides configuration of share icon which is showed in image preview.
-  final ShareIconConfiguration? shareIconConfig;
+  final ShareIconConfig? shareIconConfig;
 
   /// Provides image url of image message.
   final String imageUrl;
@@ -44,13 +44,12 @@ class ShareIcon extends StatelessWidget {
             padding: shareIconConfig?.padding ?? const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color:
-                  shareIconConfig?.defaultIconBackgroundColor ??
-                  Colors.grey.shade300,
+                  shareIconConfig?.iconBackgroundColor ?? Colors.grey.shade300,
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.send,
-              color: shareIconConfig?.defaultIconColor ?? Colors.black,
+              color: shareIconConfig?.iconColor ?? Colors.black,
               size: 16,
             ),
           ),

@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../models/config_models/chat_view/chat_bubble.dart';
-import '../../models/config_models/chat_view/type_indicator/type_indicator_configuration.dart';
+import '../../models/config_models/chat_view/bubble/chat_bubble_style.dart';
+import '../../models/config_models/chat_view/typing_indicator/typing_indicator_config.dart';
 import '../../utils/constants/constants.dart';
 import 'animated_dot_builder.dart';
 
 class TypingDotsBubble extends StatelessWidget {
   const TypingDotsBubble({
-    required this.typeIndicatorConfig,
+    required this.typingIndicatorConfig,
     required this.jumpAnimations,
     required this.dotIntervals,
     required this.repeatAnimationController,
@@ -16,12 +16,12 @@ class TypingDotsBubble extends StatelessWidget {
     super.key,
   });
 
-  final ChatBubble? chatBubbleConfig;
+  final ChatBubbleStyle? chatBubbleConfig;
   final List<Interval> dotIntervals;
   final List<Animation<double>> jumpAnimations;
   final AnimationController repeatAnimationController;
   final Listenable dotsListenable;
-  final TypeIndicatorConfiguration typeIndicatorConfig;
+  final TypingIndicatorConfig typingIndicatorConfig;
 
   @override
   Widget build(BuildContext context) {
@@ -48,21 +48,21 @@ class TypingDotsBubble extends StatelessWidget {
             AnimatedDotBuilder(
               dotInterval: dotIntervals[0],
               jumpAnimation: jumpAnimations[2],
-              typeIndicatorConfig: typeIndicatorConfig,
+              typingIndicatorConfig: typingIndicatorConfig,
               repeatAnimationController: repeatAnimationController,
               listenable: dotsListenable,
             ),
             AnimatedDotBuilder(
               dotInterval: dotIntervals[1],
               jumpAnimation: jumpAnimations[1],
-              typeIndicatorConfig: typeIndicatorConfig,
+              typingIndicatorConfig: typingIndicatorConfig,
               repeatAnimationController: repeatAnimationController,
               listenable: dotsListenable,
             ),
             AnimatedDotBuilder(
               dotInterval: dotIntervals[2],
               jumpAnimation: jumpAnimations[0],
-              typeIndicatorConfig: typeIndicatorConfig,
+              typingIndicatorConfig: typingIndicatorConfig,
               repeatAnimationController: repeatAnimationController,
               listenable: dotsListenable,
             ),

@@ -27,7 +27,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/reactions/reaction_popup_configuration.dart';
+import '../../models/config_models/chat_view/reactions/reaction_popup_config.dart';
 import 'emoji_row.dart';
 import 'reaction_popup_background.dart';
 
@@ -65,7 +65,7 @@ class ReactionPopupState extends State<ReactionPopup>
     reverseCurve: Curves.easeInOutSine,
   );
 
-  ReactionPopupConfiguration? get reactionPopupConfig =>
+  ReactionPopupConfig? get reactionPopupConfig =>
       chatListConfig.reactionPopupConfig;
 
   bool get showPopUp => widget.showPopUp;

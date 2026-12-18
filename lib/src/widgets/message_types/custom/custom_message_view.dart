@@ -23,7 +23,7 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../../models/config_models/chat_view/reactions/message_reaction_configuration.dart';
+import '../../../models/config_models/chat_view/reactions/message_reaction_config.dart';
 import '../../reactions/reaction_widget.dart';
 
 class CustomMessageView extends StatelessWidget {
@@ -39,7 +39,7 @@ class CustomMessageView extends StatelessWidget {
   final Reaction reaction;
 
   /// Provides configuration of reaction appearance in chat bubble.
-  final MessageReactionConfiguration? messageReactionConfig;
+  final MessageReactionConfig? messageReactionConfig;
 
   /// Represents current message is sent by current user.
   final bool isMessageBySender;

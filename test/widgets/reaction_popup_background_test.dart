@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The pop-up is given a tight width; both styles must still follow
-/// `ReactionPopupConfiguration.maxWidth`.
+/// `ReactionPopupConfig.maxWidth`.
 void main() {
   for (final glass in [false, true]) {
     testWidgets('${glass ? 'glass' : 'plain'} pop-up follows maxWidth', (
@@ -17,11 +17,11 @@ void main() {
             child: SizedBox(
               width: 450,
               child: ReactionPopupBackground(
-                config: ReactionPopupConfiguration(
+                config: ReactionPopupConfig(
                   maxWidth: 200,
                   margin: EdgeInsets.zero,
                   padding: EdgeInsets.zero,
-                  showGlassMorphismEffect: glass,
+                  showGlassmorphismEffect: glass,
                 ),
                 child: const SizedBox(key: row, width: 500, height: 40),
               ),

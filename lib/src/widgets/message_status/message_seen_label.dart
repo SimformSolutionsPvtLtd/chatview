@@ -24,7 +24,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/chat_bubble.dart';
+import '../../models/config_models/chat_view/bubble/chat_bubble_style.dart';
 import '../../utils/constants/constants.dart';
 import 'message_last_seen_ago.dart';
 import 'seen_label_transition.dart';
@@ -37,7 +37,7 @@ class MessageSeenLabel extends StatelessWidget {
   const MessageSeenLabel({
     required this.message,
     this.controller,
-    this.outgoingChatBubbleConfig,
+    this.outgoingBubbleStyle,
     super.key,
   });
 
@@ -47,7 +47,7 @@ class MessageSeenLabel extends StatelessWidget {
   final ChatController? controller;
 
   /// Can replace the label with its own `lastSeenAgoBuilder`.
-  final ChatBubble? outgoingChatBubbleConfig;
+  final ChatBubbleStyle? outgoingBubbleStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -57,9 +57,7 @@ class MessageSeenLabel extends StatelessWidget {
         final showSeen =
             controller?.initialMessageList.lastOrNull?.id == message.id &&
             status.isRead &&
-            ChatViewProvider.of(context)
-                .featureActiveConfig
-                .lastSeenAgoBuilderVisibility;
+            ChatViewProvider.of(context).features.lastSeenAgoBuilderVisibility;
         return AnimatedSwitcher(
           duration: seenAppearanceAnimationDuration,
           switchInCurve: seenAppearanceAnimationCurve,
@@ -75,9 +73,7 @@ class MessageSeenLabel extends StatelessWidget {
                   widthFactor: 1,
                   alignment: Alignment.centerRight,
                   child:
-                      outgoingChatBubbleConfig
-                          ?.receiptsWidgetConfig
-                          ?.lastSeenAgoBuilder
+                      outgoingBubbleStyle?.receiptsConfig?.lastSeenAgoBuilder
                           ?.call(
                             message,
                             message.createdAt.applicationDateFormatter,

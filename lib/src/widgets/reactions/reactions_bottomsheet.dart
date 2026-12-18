@@ -38,7 +38,7 @@ class ReactionsBottomSheet {
     required ChatController chatController,
 
     /// Provides configuration of reaction bottom sheet appearance.
-    required ReactionsBottomSheetConfiguration? reactionsBottomSheetConfig,
+    required ReactionsBottomSheetConfig? reactionsBottomSheetConfig,
   }) {
     return showModalBottomSheet<void>(
       context: context,

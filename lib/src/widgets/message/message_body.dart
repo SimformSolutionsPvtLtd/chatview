@@ -22,8 +22,8 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
-import '../../models/config_models/chat_view/chat_bubble.dart';
-import '../../models/config_models/chat_view/message/message_configuration.dart';
+import '../../models/config_models/chat_view/bubble/chat_bubble_style.dart';
+import '../../models/config_models/chat_view/message/message_config.dart';
 import '../message_status/message_seen_label.dart';
 import 'message_content.dart';
 
@@ -40,8 +40,8 @@ class MessageBody extends StatelessWidget {
     required this.isLastInGroup,
     this.messageConfig,
     this.chatBubbleMaxWidth,
-    this.inComingChatBubbleConfig,
-    this.outgoingChatBubbleConfig,
+    this.incomingBubbleStyle,
+    this.outgoingBubbleStyle,
     this.onMaxDuration,
     this.controller,
     this.statusBelowBubble,
@@ -58,16 +58,16 @@ class MessageBody extends StatelessWidget {
   final bool isOutsideBubbleEmoji;
 
   /// Allow user to giving customisation different types messages.
-  final MessageConfiguration? messageConfig;
+  final MessageConfig? messageConfig;
 
   /// Allow users to give max width of chat bubble.
   final double? chatBubbleMaxWidth;
 
   /// Provides configuration of chat bubble appearance from other user of chat.
-  final ChatBubble? inComingChatBubbleConfig;
+  final ChatBubbleStyle? incomingBubbleStyle;
 
   /// Provides configuration of chat bubble appearance from current user of chat.
-  final ChatBubble? outgoingChatBubbleConfig;
+  final ChatBubbleStyle? outgoingBubbleStyle;
 
   /// Allow users to pass colour of chat bubble when user taps on replied message.
   final Color highlightColor;
@@ -104,8 +104,8 @@ class MessageBody extends StatelessWidget {
             isMessageBySender: isMessageBySender,
             isOutsideBubbleEmoji: isOutsideBubbleEmoji,
             chatBubbleMaxWidth: chatBubbleMaxWidth,
-            inComingChatBubbleConfig: inComingChatBubbleConfig,
-            outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+            incomingBubbleStyle: incomingBubbleStyle,
+            outgoingBubbleStyle: outgoingBubbleStyle,
             highlightColor: highlightColor,
             highlightScale: highlightScale,
             isFirstInGroup: isFirstInGroup,
@@ -118,7 +118,7 @@ class MessageBody extends StatelessWidget {
             MessageSeenLabel(
               message: message,
               controller: controller,
-              outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+              outgoingBubbleStyle: outgoingBubbleStyle,
             ),
         ],
       ),

@@ -23,8 +23,8 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
-import '../models/config_models/chat_view/feature_active_config.dart';
-import '../models/config_models/chat_view/profile_circle_configuration.dart';
+import '../models/config_models/chat_view/chat_view_features.dart';
+import '../models/config_models/chat_view/bubble/message_avatar_config.dart';
 import '../utils/chat_view_locale.dart';
 import '../widgets/message_input/message_editor_controller.dart';
 import '../widgets/reactions/reaction_popup.dart';
@@ -37,18 +37,18 @@ import '../widgets/reactions/reaction_popup.dart';
 class ChatViewProvider extends InheritedWidget {
   const ChatViewProvider({
     required super.child,
-    required this.featureActiveConfig,
+    required this.features,
     required this.chatController,
     required this.editor,
     required this.locale,
     required this.showPopUp,
     required this.reactionPopupKey,
     super.key,
-    this.profileCircleConfiguration,
+    this.avatarConfig,
   });
 
-  final FeatureActiveConfig featureActiveConfig;
-  final ProfileCircleConfiguration? profileCircleConfiguration;
+  final ChatViewFeatures features;
+  final MessageAvatarConfig? avatarConfig;
   final ChatController chatController;
 
   /// The reply, edit, selected images, text and focus of the message input.
@@ -75,10 +75,10 @@ class ChatViewProvider extends InheritedWidget {
 
   @override
   bool updateShouldNotify(covariant ChatViewProvider oldWidget) =>
-      oldWidget.featureActiveConfig != featureActiveConfig ||
+      oldWidget.features != features ||
       // Widgets cache the controller in `didChangeDependencies`, so a
       // controller swapped in place must wake them.
       !identical(oldWidget.chatController, chatController) ||
-      oldWidget.profileCircleConfiguration != profileCircleConfiguration ||
+      oldWidget.avatarConfig != avatarConfig ||
       !identical(oldWidget.locale, locale);
 }

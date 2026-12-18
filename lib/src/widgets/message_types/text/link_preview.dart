@@ -31,7 +31,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../extensions/extensions.dart';
-import '../../../models/config_models/chat_view/message/link_preview_configuration.dart';
+import '../../../models/config_models/chat_view/message/link_preview_config.dart';
 import '../../../utils/constants/constants.dart';
 import 'link_preview_text.dart';
 
@@ -52,7 +52,7 @@ class LinkPreview extends StatelessWidget {
 
   /// Provides configuration of chat bubble appearance when link/URL is passed
   /// in message.
-  final LinkPreviewConfiguration? linkPreviewConfig;
+  final LinkPreviewConfig? linkPreviewConfig;
 
   /// Provides normal text style for message text.
   final TextStyle? normalTextStyle;

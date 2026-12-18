@@ -172,20 +172,20 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
             const SizedBox(width: 12),
           ],
         ),
-        typeIndicatorConfig: TypeIndicatorConfiguration(
+        typingIndicatorConfig: TypingIndicatorConfig(
           customIndicator: _customTypingIndicator(),
         ),
-        profileCircleConfig: const ProfileCircleConfiguration(
+        avatarConfig: const MessageAvatarConfig(
           padding: EdgeInsets.only(right: 4),
         ),
-        chatBackgroundConfig: ChatBackgroundConfiguration(
+        chatBackgroundConfig: ChatBackgroundConfig(
           backgroundColor: AppColors.uiTwoBackground,
           backgroundImage: AppImages.uiTwoChatBackground,
           groupSeparatorBuilder: (separator) => _customSeparator(separator),
         ),
-        chatBubbleConfig: ChatBubbleConfiguration(
-          outgoingChatBubbleConfig: const ChatBubble(
-            linkPreviewConfig: LinkPreviewConfiguration(
+        chatBubbleConfig: ChatBubbleConfig(
+          outgoingBubbleStyle: const ChatBubbleStyle(
+            linkPreviewConfig: LinkPreviewConfig(
               linkStyle: TextStyle(color: Colors.black87, fontSize: 16),
             ),
             border: AppBorders.exampleTwoMessageBorder,
@@ -198,12 +198,12 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
             ),
             textStyle: TextStyle(color: Colors.black87, fontSize: 16),
             padding: EdgeInsets.all(5.5),
-            receiptsWidgetConfig: ReceiptsWidgetConfig(
+            receiptsConfig: ReceiptsConfig(
               showReceiptsIn: ShowReceiptsIn.lastMessage,
             ),
           ),
-          inComingChatBubbleConfig: ChatBubble(
-            linkPreviewConfig: const LinkPreviewConfiguration(
+          incomingBubbleStyle: ChatBubbleStyle(
+            linkPreviewConfig: const LinkPreviewConfig(
               linkStyle: TextStyle(color: Colors.black87, fontSize: 16),
             ),
             border: AppBorders.exampleTwoMessageBorder,
@@ -222,8 +222,8 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
             },
           ),
         ),
-        messageConfig: MessageConfiguration(
-          voiceMessageConfig: VoiceMessageConfiguration(
+        messageConfig: MessageConfig(
+          voiceMessageConfig: VoiceMessageConfig(
             margin: EdgeInsets.zero,
             padding: EdgeInsets.zero,
             playIcon: (_) => const Icon(
@@ -236,7 +236,7 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
               size: 38,
               color: Color(0xff767779),
             ),
-            inComingPlayerWaveStyle: const PlayerWaveStyle(
+            incomingPlayerWaveStyle: const PlayerWaveStyle(
               liveWaveColor: Color(0xff000000),
               fixedWaveColor: Color(0x33000000),
               backgroundColor: Colors.transparent,
@@ -253,10 +253,10 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
               spacing: 4,
             ),
           ),
-          messageReactionConfig: MessageReactionConfiguration(
+          messageReactionConfig: MessageReactionConfig(
             backgroundColor: Colors.white,
             borderColor: Colors.grey.shade300,
-            reactionsBottomSheetConfig: const ReactionsBottomSheetConfiguration(
+            reactionsBottomSheetConfig: const ReactionsBottomSheetConfig(
               backgroundColor: Colors.white,
             ),
           ),
@@ -271,7 +271,7 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
         ),
 
         // Reply message configuration
-        repliedMessageConfig: RepliedMessageConfiguration(
+        repliedMessageConfig: RepliedMessageConfig(
           margin: const EdgeInsets.symmetric(horizontal: 12),
           backgroundColor: Colors.grey.shade100,
           verticalBarColor: const Color(0xFF128C7E),
@@ -283,7 +283,7 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
         ),
 
         // Swipe to reply configuration
-        swipeToReplyConfig: const SwipeToReplyConfiguration(
+        swipeToReplyConfig: const SwipeToReplyConfig(
           onLeftSwipe: null,
           onRightSwipe: null,
         ),
@@ -294,13 +294,13 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
             const SnackBar(content: Text('Attach button pressed')),
           ),
         ),
-        featureActiveConfig: const FeatureActiveConfig(
+        features: const ChatViewFeatures(
           lastSeenAgoBuilderVisibility: false,
           enableOtherUserProfileAvatar: false,
           enableOtherUserName: false,
           enablePagination: true,
         ),
-        reactionPopupConfig: const ReactionPopupConfiguration(
+        reactionPopupConfig: const ReactionPopupConfig(
           backgroundColor: Colors.white,
           shadow: BoxShadow(
             blurRadius: 8,

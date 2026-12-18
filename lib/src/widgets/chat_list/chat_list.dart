@@ -27,8 +27,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import '../../models/config_models/chat_list/chat_menu_config.dart';
-import '../../models/config_models/chat_list/list_state_config.dart';
-import '../../models/config_models/chat_list/list_tile_config.dart';
+import '../../models/config_models/chat_list/chat_list_state_config.dart';
+import '../../models/config_models/chat_list/chat_tile_config.dart';
 import '../../models/config_models/chat_list/load_more_config.dart';
 import '../../models/config_models/chat_list/search_config.dart';
 import '../../utils/package_strings.dart';
@@ -51,8 +51,8 @@ class ChatList extends StatefulWidget {
     this.enablePagination = false,
     this.backgroundColor = Colors.white,
     this.loadMoreConfig = const LoadMoreConfig(),
-    this.tileConfig = const ListTileConfig(),
-    this.stateConfig = const ListStateConfig(),
+    this.tileConfig = const ChatTileConfig(),
+    this.stateConfig = const ChatListStateConfig(),
     this.separatorBuilder,
     this.searchConfig,
     this.chatBuilder,
@@ -110,7 +110,7 @@ class ChatList extends StatefulWidget {
   final SearchConfig? searchConfig;
 
   /// Configuration for the chat tile widget in the chat list.
-  final ListTileConfig tileConfig;
+  final ChatTileConfig tileConfig;
 
   /// Extra space at the last element of the chat list.
   ///
@@ -136,7 +136,7 @@ class ChatList extends StatefulWidget {
   /// a no search data state.
   /// - if the stream is loading, it will show a loading state.
   /// - If there is an error in stream, it will show an error state.
-  final ListStateConfig stateConfig;
+  final ChatListStateConfig stateConfig;
 
   @override
   State<ChatList> createState() => _ChatListState();

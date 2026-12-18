@@ -25,7 +25,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/reply/replied_message_configuration.dart';
+import '../../models/config_models/chat_view/reply/replied_message_config.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/package_strings.dart';
 import 'reply_bar.dart';
@@ -43,7 +43,7 @@ class ReplyMessageWidget extends StatelessWidget {
 
   /// Provides configurations related to replied message such as text style
   /// padding, margin etc. Also, this widget is located upon chat bubble.
-  final RepliedMessageConfiguration? config;
+  final RepliedMessageConfig? config;
 
   /// Provides call back when user taps on replied message.
   final VoidCallback? onTap;

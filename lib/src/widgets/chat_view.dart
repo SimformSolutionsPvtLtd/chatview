@@ -176,6 +176,34 @@ class ChatView extends StatefulWidget {
     return state?._sendMessageKey.currentState?.replyMessage;
   }
 
+  /// Adds [imagePath] to the image preview above the text field, to be sent
+  /// with the next text message, when
+  /// [SendMessageConfiguration.shouldSendImageWithText] is true. Otherwise the
+  /// image is sent right away through [onSendTap], with the current reply.
+  ///
+  /// Does nothing with a custom text field ([sendMessageBuilder]), which has
+  /// no preview and sends its own messages.
+  ///
+  /// Call it from your own action buttons, such as a [GalleryActionButton] or
+  /// [CameraActionButton] in [TextFieldConfiguration.trailingActions]. The
+  /// built-in camera and gallery buttons already do this.
+  ///
+  /// [context] must be below [ChatView], such as the context passed to
+  /// `leadingActions` or `trailingActions`. An empty [imagePath] is ignored.
+  static void handleImageSelection(BuildContext context, String imagePath) {
+    // The chat can close while the image picker is open.
+    if (!context.mounted) return;
+
+    final state = context.findAncestorStateOfType<_ChatViewState>();
+
+    assert(
+      state != null,
+      'ChatViewState not found. Make sure to use correct context that contains the ChatViewState',
+    );
+
+    state?._sendMessageKey.currentState?.handleImageSelection(imagePath);
+  }
+
   @override
   State<ChatView> createState() => _ChatViewState();
 }

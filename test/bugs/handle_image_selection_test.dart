@@ -25,10 +25,10 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.noData,
-            featureActiveConfig: const FeatureActiveConfig(),
+            features: const ChatViewFeatures(),
             onSendTap: (message, _, type) => sent.add((message, type)),
             sendMessageBuilder: sendMessageBuilder,
-            sendMessageConfig: SendMessageConfiguration(
+            messageInputConfig: MessageInputConfig(
               shouldSendImageWithText: shouldSendImageWithText,
               // Shows the paths, so no image file has to exist.
               selectedImageViewBuilder: (images, _) => Column(

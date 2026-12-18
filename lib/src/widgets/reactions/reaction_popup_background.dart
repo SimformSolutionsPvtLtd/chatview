@@ -21,7 +21,7 @@
  */
 import 'package:material_ui/material_ui.dart';
 
-import '../../models/config_models/chat_view/reactions/reaction_popup_configuration.dart';
+import '../../models/config_models/chat_view/reactions/reaction_popup_config.dart';
 import 'glassmorphism_reaction_popup.dart';
 
 /// Background of the reaction pop-up. Draws the glass effect or a plain
@@ -30,14 +30,14 @@ class ReactionPopupBackground extends StatelessWidget {
   const ReactionPopupBackground({required this.child, this.config, super.key});
 
   /// Provides configuration for reaction pop-up appearance.
-  final ReactionPopupConfiguration? config;
+  final ReactionPopupConfig? config;
 
   /// Content shown on the background.
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    if (config?.showGlassMorphismEffect ?? false) {
+    if (config?.showGlassmorphismEffect ?? false) {
       return GlassMorphismReactionPopup(
         reactionPopupConfig: config,
         child: child,

@@ -38,7 +38,7 @@ class ReactionsBottomSheet {
     required ChatController chatController,
 
     /// Provides configuration of reaction bottom sheet appearance.
-    required ReactionsBottomSheetConfiguration? reactionsBottomSheetConfig,
+    required ReactionsBottomSheetConfig? reactionsBottomSheetConfig,
   }) {
     return showModalBottomSheet<void>(
       context: context,
@@ -88,8 +88,7 @@ class ReactionsBottomSheet {
                     children: [
                       ProfileImageWidget(
                         circleRadius:
-                            reactionsBottomSheetConfig?.profileCircleRadius ??
-                            16,
+                            reactionsBottomSheetConfig?.avatarRadius ?? 16,
                         imageUrl: reactedUser.profilePhoto,
                         imageType: reactedUser.imageType,
                         defaultAvatarImage: reactedUser.defaultAvatarImage,

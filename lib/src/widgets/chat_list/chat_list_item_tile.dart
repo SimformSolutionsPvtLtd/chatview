@@ -23,7 +23,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
-import '../../models/config_models/chat_list/list_tile_config.dart';
+import '../../models/config_models/chat_list/chat_tile_config.dart';
 import '../../utils/helper.dart';
 import 'icon_scale_animation.dart';
 import 'last_message_view.dart';
@@ -37,7 +37,7 @@ class ChatListItemTile extends StatelessWidget {
   final ChatListItem chat;
 
   /// Provides configuration for the user widget in chat list.
-  final ListTileConfig config;
+  final ChatTileConfig config;
 
   @override
   Widget build(BuildContext context) {

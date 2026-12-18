@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../models/config_models/chat_view/message/text_selection_config.dart';
+import '../../../models/config_models/chat_view/bubble/text_selection_config.dart';
 
 /// A convenience wrapper around [SelectionArea] that lets you locally
 /// customize selection highlight, handle, and colors

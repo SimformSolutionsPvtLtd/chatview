@@ -33,9 +33,9 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.hasMessages,
-            featureActiveConfig: const FeatureActiveConfig(),
-            sendMessageConfig: SendMessageConfiguration(
-              textFieldConfig: TextFieldConfiguration(
+            features: const ChatViewFeatures(),
+            messageInputConfig: MessageInputConfig(
+              textFieldConfig: TextFieldConfig(
                 hideLeadingActionsOnType: false,
                 // A real button, 48px like the send button, so it fills the
                 // single-line field and is pinned, not centered, when it grows.

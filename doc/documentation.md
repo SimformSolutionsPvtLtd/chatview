@@ -179,7 +179,7 @@ ChatList(
       ),
     ),
   ),
-  tileConfig: ListTileConfig(
+  tileConfig: ChatTileConfig(
     onTap: (chat) {
       // Handle chat tile tap
     },
@@ -370,7 +370,7 @@ ChatList(
 ```dart
 ChatList(
   // ...
-  tileConfig: ListTileConfig(
+  tileConfig: ChatTileConfig(
     // ...
     onTap: (chat) {
       // Handle chat tile tap
@@ -396,7 +396,7 @@ ChatList(
 ```dart
 ChatList(
   // ...
-  tileConfig: ListTileConfig(
+  tileConfig: ChatTileConfig(
     // ...
     typingStatusConfig: TypingStatusConfig(
       // ...
@@ -416,7 +416,7 @@ ChatList(
 ```dart
 ChatList(
   // ...
-  tileConfig: ListTileConfig(
+  tileConfig: ChatTileConfig(
     // ...
     timeConfig: LastMessageTimeConfig(
       // Specify to format dates older than yesterday
@@ -435,7 +435,7 @@ ChatList(
 ```dart
 ChatList(
   // ...
-  tileConfig: ListTileConfig(
+  tileConfig: ChatTileConfig(
     // ...
     lastMessageStatusConfig: LastMessageStatusConfig(
       showStatusFor: (message) => message.sentBy == '2',
@@ -464,7 +464,7 @@ ChatList(
 ```dart
 ChatList(
   // ...
-  tileConfig: ListTileConfig(
+  tileConfig: ChatTileConfig(
     // ...
     unreadCountConfig: const UnreadCountConfig(
       backgroundColor: Colors.green,
@@ -481,7 +481,7 @@ ChatList(
 ```dart
 ChatList(
   // ...
-  tileConfig: ListTileConfig(
+  tileConfig: ChatTileConfig(
     // ...
     userActiveStatusConfig: UserActiveStatusConfig(
       shape: BoxShape.rectangle,
@@ -503,7 +503,7 @@ ChatList(
 ```dart
 ChatList(
   // ...
-  tileConfig: ListTileConfig(
+  tileConfig: ChatTileConfig(
     // ...
     userAvatarConfig: UserAvatarConfig(
       backgroundColor: Colors.blue,
@@ -523,13 +523,13 @@ ChatList(
 ```dart
 ChatList(
   // ...
-  stateConfig: const ListStateConfig(
-    noChatsWidgetConfig: ChatViewStateWidgetConfiguration(
+  stateConfig: const ChatListStateConfig(
+    noChatsWidgetConfig: StateWidgetConfig(
       title: 'No Chats',
       subTitle: 'Start a new chat now!',
       showDefaultReloadButton: false,
     ),
-    noSearchChatsWidgetConfig: ChatViewStateWidgetConfiguration(
+    noSearchChatsWidgetConfig: StateWidgetConfig(
       title: 'No Chats Found',
       subTitle: 'Try searching with different keywords.',
       showDefaultReloadButton: false,
@@ -659,7 +659,7 @@ ChatView(
 ```dart
 ChatView(
   // ...
-  reactionPopupConfig: ReactionPopupConfiguration(
+  reactionPopupConfig: ReactionPopupConfig(
     backgroundColor: Colors.white,
     userReactionCallback: (message, emoji) {
       // Your code here
@@ -679,15 +679,15 @@ ChatView(
 ```dart
 ChatView(
   // ...
-  repliedMessageConfig: RepliedMessageConfiguration(
+  repliedMessageConfig: RepliedMessageConfig(
     loadOldReplyMessage: (messageId) async {
       // Load older messages that contain the replied message
       await _loadMessagesAround(messageId);
     },
     backgroundColor: Colors.blue,
     verticalBarColor: Colors.black,
-    repliedMsgAutoScrollConfig: RepliedMsgAutoScrollConfig(
-      enableHighlightRepliedMsg: true,
+    repliedMessageScrollConfig: RepliedMessageScrollConfig(
+      enableHighlightRepliedMessage: true,
       highlightColor: Colors.grey,
       highlightScale: 1.1,
     ),
@@ -711,7 +711,7 @@ with ids from 15 to 35.
 #### Example:
 
 ```dart
-repliedMessageConfig: RepliedMessageConfiguration(
+repliedMessageConfig: RepliedMessageConfig(
   loadOldReplyMessage: (messageId) async {
     try {
       // 1. Fetch historical messages containing the target message
@@ -738,11 +738,11 @@ repliedMessageConfig: RepliedMessageConfiguration(
 ```dart
 ChatView(
   // ...
-  chatBubbleConfig: ChatBubbleConfiguration(
+  chatBubbleConfig: ChatBubbleConfig(
     onDoubleTap: () {
       // Your code here
     },
-    outgoingChatBubbleConfig: ChatBubble(
+    outgoingBubbleStyle: ChatBubbleStyle(
       color: Colors.blue,
       borderRadius: const BorderRadius.only(
         topRight: Radius.circular(12),
@@ -757,7 +757,7 @@ ChatView(
         fontSize: 11,
         fontWeight: FontWeight.w500,
       ),
-      receiptsWidgetConfig: ReceiptsWidgetConfig(
+      receiptsConfig: ReceiptsConfig(
         // Animation style for the pending → sent transition:
         // SendingMessageAnimationType.slideOut (default), .textLabel or
         // .clockToTick (WhatsApp-style, inline inside text bubbles).
@@ -767,25 +767,25 @@ ChatView(
         sendingIndicatorColor: Colors.white70,
       ),
     ),
-    inComingChatBubbleConfig: // Similar to outgoingChatBubbleConfig
+    incomingBubbleStyle: // Similar to outgoingBubbleStyle
   ),
   // ...
 )
 ```
 
 Timestamps rendered in bubbles use 12-hour format with AM/PM (for example, `04:32 PM`).
-You can control timestamp typography per bubble side using `ChatBubble.messageTimeTextStyle`.
+You can control timestamp typography per bubble side using `ChatBubbleStyle.messageTimeTextStyle`.
 
-`ChatBubble.messageTimeTextStyle` applies to **both** timestamp display modes:
-- **In-bubble** (`FeatureActiveConfig.showTimeInChatBubble: true`) — text style inside the bubble.
-- **Swipe-to-reveal** (`FeatureActiveConfig.enableSwipeToSeeTime: true`) — per-bubble style for the swipe-out timestamp. When set, this takes priority over the global `MessageListConfiguration.messageTimeTextStyle` fallback.
+`ChatBubbleStyle.messageTimeTextStyle` applies to **both** timestamp display modes:
+- **In-bubble** (`ChatViewFeatures.showTimeInChatBubble: true`) — text style inside the bubble.
+- **Swipe-to-reveal** (`ChatViewFeatures.enableSwipeToSeeTime: true`) — per-bubble style for the swipe-out timestamp. When set, this takes priority over the global `MessageListConfiguration.messageTimeTextStyle` fallback.
 
 ## Swipe to Reply Configuration
 
 ```dart
 ChatView(
   // ...
-  swipeToReplyConfig: SwipeToReplyConfiguration(
+  swipeToReplyConfig: SwipeToReplyConfig(
     onLeftSwipe: (message, sentBy) {
       // Your code here
     },
@@ -802,8 +802,8 @@ ChatView(
 ```dart
 ChatView(
   // ...
-  sendMessageConfig: SendMessageConfiguration(
-    voiceRecordingConfiguration: VoiceRecordingConfiguration(
+  messageInputConfig: MessageInputConfig(
+    voiceRecordingConfig: VoiceRecordingConfig(
       iosEncoder: IosEncoder.kAudioFormatMPEG4AAC,
       androidOutputFormat: AndroidOutputFormat.mpeg4,
       androidEncoder: AndroidEncoder.aac,
@@ -815,7 +815,7 @@ ChatView(
         extendWaveform: true,
       ),
     ),
-    cancelRecordConfiguration: CancelRecordConfiguration(
+    cancelRecordConfig: CancelRecordConfig(
       icon: const Icon(
         Icons.cancel_outlined,
       ),
@@ -824,7 +824,7 @@ ChatView(
       },
       iconColor: Colors.black,
     ),
-    voiceMessageConfig: VoiceMessageConfiguration(
+    voiceMessageConfig: VoiceMessageConfig(
       // Determines whether single or multi player mode is enabled for audio playback.
       // Note: Defaults to multi-player mode.
       //
@@ -883,7 +883,7 @@ ChatView(
 ```dart
 ChatView(
   // ...
-  featureActiveConfig: FeatureActiveConfig(
+  features: ChatViewFeatures(
     enableSwipeToReply: true,         // Enable swipe to reply (default: true)
     enableSwipeToSeeTime: false,      // Enable swipe to see message time (default: true)
     enablePagination: true,           // Enable pagination (default: false)
@@ -999,7 +999,7 @@ Widget build(BuildContext context) {
     body: ChatView(
       chatController: _chatController,
       // Enable pagination
-      featureActiveConfig: FeatureActiveConfig(
+      features: ChatViewFeatures(
         enablePagination: true,
       ),
 
@@ -1059,8 +1059,8 @@ Widget build(BuildContext context) {
 ```dart
 ChatView(
   // ...
-  chatBubbleConfig: ChatBubbleConfiguration(
-    linkPreviewConfig: LinkPreviewConfiguration(
+  chatBubbleConfig: ChatBubbleConfig(
+    linkPreviewConfig: LinkPreviewConfig(
       linkStyle: const TextStyle(
         color: Colors.white,
         decoration: TextDecoration.underline,
@@ -1086,7 +1086,7 @@ ChatView(
 ```dart
 ChatView(
   // ...
-  typeIndicatorConfig: TypeIndicatorConfiguration(
+  typingIndicatorConfig: TypingIndicatorConfig(
     flashingCircleBrightColor: Colors.grey,
     flashingCircleDarkColor: Colors.black,
     // For custom indicator
@@ -1114,7 +1114,7 @@ _chatController.setTypingIndicator = false; // Hide indicator
 ```dart
 ChatView(
   // ...
-  messageConfig: MessageConfiguration(
+  messageConfig: MessageConfig(
     // by default, true
     showReactionsOnCustomMessages: false,
     customMessageBuilder: (ReplyMessage state) {
@@ -1306,10 +1306,10 @@ PackageStrings.setLocale('es');
 ```
 
 ## Send Image With Message
-You can send images along with your messages by enabling the `shouldSendImageWithText` flag in `sendMessageConfig` all the other things will be handled by the package itself. Here's how to do it:
+You can send images along with your messages by enabling the `shouldSendImageWithText` flag in `messageInputConfig` all the other things will be handled by the package itself. Here's how to do it:
 
 ```dart
-sendMessageConfig: SendMessageConfiguration(
+messageInputConfig: MessageInputConfig(
   shouldSendImageWithText: true, // Enable sending images with text
 ),
 ```
@@ -1323,9 +1323,9 @@ right away through `onSendTap`. It does nothing with a custom text field
 (`sendMessageBuilder`), which sends its own messages.
 
 ```dart
-sendMessageConfig: SendMessageConfiguration(
+messageInputConfig: MessageInputConfig(
   shouldSendImageWithText: true,
-  textFieldConfig: TextFieldConfiguration(
+  textFieldConfig: TextFieldConfig(
     trailingActions: (context, controller) => [
       GalleryActionButton(
         icon: const Icon(Icons.photo_rounded),
@@ -1340,10 +1340,10 @@ sendMessageConfig: SendMessageConfiguration(
 ),
 ```
 
-You can also customize the view by using the `selectedImageViewBuilder` field of the `sendMessageConfig`:
+You can also customize the view by using the `selectedImageViewBuilder` field of the `messageInputConfig`:
 
 ```dart
-sendMessageConfig: SendMessageConfiguration(
+messageInputConfig: MessageInputConfig(
   shouldSendImageWithText: true,
   selectedImageViewBuilder: (images, onImageRemove) {
     if (images.isNotEmpty) {
@@ -1388,6 +1388,8 @@ real-time messaging with supporting media uploads.
 
 ## Migration Guide for ChatView 4.0.0
 This guide will help you migrate your app from ChatView 3.x to version 4.0.0.
+
+ChatView 4.0.0 renames the configuration classes and moves them into feature folders, one class per file. The old names are removed, not deprecated, so update them as listed here.
 
 ### Minimum Flutter and Dart versions
 
@@ -1467,7 +1469,70 @@ MaterialApp(
 
 `EditMessageView` is no longer exported. The built-in message input still shows the *Editing*
 header when a message is edited. With a custom `sendMessageBuilder`, show your own header from
-`ReplyPopupConfiguration.onEditTap`.
+`MessageActionsPopupConfig.onEditTap`.
+
+### Renamed classes
+
+| 3.x | 4.0.0 |
+|---|---|
+| `FeatureActiveConfig` | `ChatViewFeatures` |
+| `ChatViewStateConfiguration` | `ChatViewStateConfig` |
+| `ChatViewStateWidgetConfiguration` | `StateWidgetConfig` |
+| `ChatBackgroundConfiguration` | `ChatBackgroundConfig` |
+| `DefaultGroupSeparatorConfiguration` | `GroupSeparatorConfig` |
+| `ChatBubbleConfiguration` | `ChatBubbleConfig` |
+| `ChatBubble` | `ChatBubbleStyle` |
+| `ProfileCircleConfiguration` | `MessageAvatarConfig` |
+| `ReceiptsWidgetConfig` | `ReceiptsConfig` |
+| `MessageConfiguration` | `MessageConfig` |
+| `EmojiMessageConfiguration` | `EmojiMessageConfig` |
+| `ImageMessageConfiguration` | `ImageMessageConfig` |
+| `ShareIconConfiguration` | `ShareIconConfig` |
+| `LinkPreviewConfiguration` | `LinkPreviewConfig` |
+| `VoiceMessageConfiguration` | `VoiceMessageConfig` |
+| `MessageReactionConfiguration` | `MessageReactionConfig` |
+| `ReactionsBottomSheetConfiguration` | `ReactionsBottomSheetConfig` |
+| `ReactionPopupConfiguration` | `ReactionPopupConfig` |
+| `EmojiConfiguration` | `ReactionEmojiConfig` |
+| `GlassMorphismConfiguration` | `GlassmorphismConfig` |
+| `RepliedMessageConfiguration` | `RepliedMessageConfig` |
+| `RepliedMsgAutoScrollConfig` | `RepliedMessageScrollConfig` |
+| `SwipeToReplyConfiguration` | `SwipeToReplyConfig` |
+| `ReplyPopupConfiguration` | `MessageActionsPopupConfig` |
+| `SendMessageConfiguration` | `MessageInputConfig` |
+| `TextFieldConfiguration` | `TextFieldConfig` |
+| `VoiceRecordingConfiguration` | `VoiceRecordingConfig` |
+| `CancelRecordConfiguration` | `CancelRecordConfig` |
+| `ImagePickerConfiguration` | `ImagePickerConfig` |
+| `ImagePickerIconsConfiguration` | `ImagePickerIconsConfig` |
+| `OverlayActionWidget` | `PlusMenuAction` |
+| `TypeIndicatorConfiguration` | `TypingIndicatorConfig` |
+| `ListStateConfig` | `ChatListStateConfig` |
+| `ListTileConfig` | `ChatTileConfig` |
+
+### Renamed parameters
+
+| 3.x | 4.0.0 |
+|---|---|
+| `ChatView.featureActiveConfig` | `ChatView.features` |
+| `ChatView.sendMessageConfig` | `ChatView.messageInputConfig` |
+| `ChatView.profileCircleConfig` | `ChatView.avatarConfig` |
+| `ChatView.typeIndicatorConfig` | `ChatView.typingIndicatorConfig` |
+| `ChatView.replyPopupConfig` | `ChatView.messageActionsPopupConfig` |
+| `inComingChatBubbleConfig`, `outgoingChatBubbleConfig` | `incomingBubbleStyle`, `outgoingBubbleStyle` |
+| `inComingPlayerWaveStyle` | `incomingPlayerWaveStyle` |
+| `repliedMsgAutoScrollConfig` | `repliedMessageScrollConfig` |
+| `enableScrollToRepliedMsg`, `enableHighlightRepliedMsg` | `enableScrollToRepliedMessage`, `enableHighlightRepliedMessage` |
+| `receiptsWidgetConfig` | `receiptsConfig` |
+| `glassMorphismConfig`, `showGlassMorphismEffect` | `glassmorphismConfig`, `showGlassmorphismEffect` |
+| `voiceRecordingConfiguration` | `voiceRecordingConfig` |
+| `imagePickerConfiguration` | `imagePickerConfig` |
+| `cancelRecordConfiguration` | `cancelRecordConfig` |
+| `ShareIconConfig.defaultIconColor`, `ShareIconConfig.defaultIconBackgroundColor` | `iconColor`, `iconBackgroundColor` |
+| `ScrollToBottomButtonConfig.insidePadding` | `iconPadding` |
+| `MessageReactionConfig.profileCircleRadius`, `MessageReactionConfig.profileCirclePadding` | `avatarRadius`, `avatarPadding` |
+| `ReactionsBottomSheetConfig.profileCircleRadius` | `avatarRadius` |
+| `DefaultGroupSeparatorConfiguration.chatSeparatorDatePattern` | `GroupSeparatorConfig.datePattern` |
 
 ### ChatView.getReplyMessage
 

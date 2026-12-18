@@ -2,14 +2,14 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
-import '../../models/config_models/chat_view/type_indicator/type_indicator_configuration.dart';
+import '../../models/config_models/chat_view/typing_indicator/typing_indicator_config.dart';
 
 class AnimatedDotBuilder extends StatelessWidget {
   const AnimatedDotBuilder({
     required this.jumpAnimation,
     required this.dotInterval,
     required this.repeatAnimationController,
-    required this.typeIndicatorConfig,
+    required this.typingIndicatorConfig,
     required this.listenable,
     super.key,
   });
@@ -17,7 +17,7 @@ class AnimatedDotBuilder extends StatelessWidget {
   final Animation<double> jumpAnimation;
   final Interval dotInterval;
   final AnimationController repeatAnimationController;
-  final TypeIndicatorConfiguration typeIndicatorConfig;
+  final TypingIndicatorConfig typingIndicatorConfig;
 
   /// Ticks when either the jump or the color changes.
   final Listenable listenable;
@@ -26,7 +26,7 @@ class AnimatedDotBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: listenable,
-      child: SizedBox.square(dimension: typeIndicatorConfig.indicatorSize),
+      child: SizedBox.square(dimension: typingIndicatorConfig.indicatorSize),
       builder: (context, child) {
         final circleFlashPercent = dotInterval.transform(
           repeatAnimationController.value,
@@ -36,13 +36,13 @@ class AnimatedDotBuilder extends StatelessWidget {
           offset: Offset(0, jumpAnimation.value),
           child: Container(
             margin: EdgeInsets.symmetric(
-              horizontal: typeIndicatorConfig.indicatorSpacing,
+              horizontal: typingIndicatorConfig.indicatorSpacing,
             ),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Color.lerp(
-                typeIndicatorConfig.flashingCircleDarkColor,
-                typeIndicatorConfig.flashingCircleBrightColor,
+                typingIndicatorConfig.flashingCircleDarkColor,
+                typingIndicatorConfig.flashingCircleBrightColor,
                 circleColorPercent,
               ),
             ),

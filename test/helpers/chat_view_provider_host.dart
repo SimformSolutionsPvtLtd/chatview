@@ -42,7 +42,7 @@ class _ChatViewProviderHostState extends State<ChatViewProviderHost> {
   @override
   Widget build(BuildContext context) => ChatViewProvider(
     chatController: _chatController,
-    featureActiveConfig: const FeatureActiveConfig(),
+    features: const ChatViewFeatures(),
     editor: _editor,
     locale: ChatViewLocale.en,
     showPopUp: _showPopUp,

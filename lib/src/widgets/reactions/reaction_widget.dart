@@ -24,7 +24,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/reactions/message_reaction_configuration.dart';
+import '../../models/config_models/chat_view/reactions/message_reaction_config.dart';
 import '../../utils/measure_size.dart';
 import 'reactions_bottomsheet.dart';
 
@@ -40,7 +40,7 @@ class ReactionWidget extends StatefulWidget {
   final Reaction reaction;
 
   /// Provides configuration of reaction appearance in chat bubble.
-  final MessageReactionConfiguration? config;
+  final MessageReactionConfig? config;
 
   /// Represents current message is sent by current user.
   final bool isMessageBySender;
@@ -53,7 +53,7 @@ class _ReactionWidgetState extends State<ReactionWidget> {
   static const TextStyle _reactionTextStyle = TextStyle(fontSize: 13);
   bool needToExtend = false;
 
-  MessageReactionConfiguration? get config => widget.config;
+  MessageReactionConfig? get config => widget.config;
 
   ChatController? chatController;
 
@@ -127,8 +127,8 @@ class _ReactionWidgetState extends State<ReactionWidget> {
                           .getUserProfilePicture(
                             getChatUser: (userId) =>
                                 chatController?.getUserFromId(userId),
-                            profileCirclePadding: config?.profileCirclePadding,
-                            profileCircleRadius: config?.profileCircleRadius,
+                            profileCirclePadding: config?.avatarPadding,
+                            profileCircleRadius: config?.avatarRadius,
                           ),
                     ),
                   if (reactedUserIdsLength > 3 && !(reactionsSetLength > 1))

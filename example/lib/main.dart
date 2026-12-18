@@ -159,7 +159,7 @@ class _ExampleOneListScreenState extends State<ExampleOneListScreen> {
               ),
             ),
           ),
-          tileConfig: ListTileConfig(
+          tileConfig: ChatTileConfig(
             showUserActiveStatusIndicator: false,
             trailingBuilder: (chat) => _customTrailingWidget(chat),
             userNameBuilder: (chat) => _customUserNameWidget(chat),
@@ -499,7 +499,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               direction: direction,
             );
           },
-          featureActiveConfig: const FeatureActiveConfig(
+          features: const ChatViewFeatures(
             lastSeenAgoBuilderVisibility: true,
             receiptsBuilderVisibility: true,
             enableOtherUserName: false,
@@ -510,7 +510,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
           ),
           scrollToBottomButtonConfig: const ScrollToBottomButtonConfig(
             padding: EdgeInsets.only(bottom: 8, right: 12),
-            insidePadding: EdgeInsets.all(10),
+            iconPadding: EdgeInsets.all(10),
             alignment: ScrollButtonAlignment.right,
             icon: Icon(Icons.arrow_downward_rounded),
             border: Border.fromBorderSide(BorderSide.none),
@@ -523,7 +523,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
             ],
           ),
           chatViewState: ChatViewState.hasMessages,
-          typeIndicatorConfig: TypeIndicatorConfiguration(
+          typingIndicatorConfig: TypingIndicatorConfig(
             customIndicator: _customTypingIndicator(),
           ),
           appBar: ChatViewAppBar(
@@ -607,12 +607,12 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               const SizedBox(width: 12),
             ],
           ),
-          chatBackgroundConfig: ChatBackgroundConfiguration(
+          chatBackgroundConfig: ChatBackgroundConfig(
             backgroundColor: _theme.backgroundColor,
             groupSeparatorBuilder: (separator) =>
                 _customSeparatorWidget(separator),
           ),
-          sendMessageConfig: SendMessageConfiguration(
+          messageInputConfig: MessageInputConfig(
             // Picked images wait in a preview above the text field and are
             // sent with the next text message.
             shouldSendImageWithText: true,
@@ -622,7 +622,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
             replyDialogColor: _theme.backgroundColor,
             defaultSendButtonColor: Colors.white,
             textFieldBackgroundColor: _theme.textField,
-            voiceRecordingConfiguration: VoiceRecordingConfiguration(
+            voiceRecordingConfig: VoiceRecordingConfig(
               recorderIconColor: _theme.iconColor,
               waveStyle: WaveStyle(
                 extendWaveform: true,
@@ -639,7 +639,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               backgroundColor: AppColors.uiOnePurple,
               padding: const EdgeInsets.symmetric(horizontal: 16),
             ),
-            textFieldConfig: TextFieldConfiguration(
+            textFieldConfig: TextFieldConfig(
               hintText: 'Message...',
               hideLeadingActionsOnType: false,
               onMessageTyping: (status) {
@@ -734,15 +734,15 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               ],
             ),
           ),
-          chatBubbleConfig: ChatBubbleConfiguration(
-            outgoingChatBubbleConfig: const ChatBubble(
-              linkPreviewConfig: LinkPreviewConfiguration(
+          chatBubbleConfig: ChatBubbleConfig(
+            outgoingBubbleStyle: const ChatBubbleStyle(
+              linkPreviewConfig: LinkPreviewConfig(
                 backgroundColor: Colors.white12,
                 linkStyle: TextStyle(fontSize: 16, color: Colors.white),
               ),
               color: AppColors.uiOnePurple,
               textStyle: TextStyle(color: Colors.white, fontSize: 16),
-              receiptsWidgetConfig: ReceiptsWidgetConfig(
+              receiptsConfig: ReceiptsConfig(
                 showReceiptsIn: ShowReceiptsIn.lastMessage,
               ),
               boxShadow: [
@@ -753,8 +753,8 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                 ),
               ],
             ),
-            inComingChatBubbleConfig: ChatBubble(
-              linkPreviewConfig: LinkPreviewConfiguration(
+            incomingBubbleStyle: ChatBubbleStyle(
+              linkPreviewConfig: LinkPreviewConfig(
                 backgroundColor: Colors.white12,
                 linkStyle: TextStyle(fontSize: 16, color: _theme.textColor),
               ),
@@ -766,7 +766,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               },
             ),
           ),
-          reactionPopupConfig: const ReactionPopupConfiguration(
+          reactionPopupConfig: const ReactionPopupConfig(
             backgroundColor: Colors.white,
             shadow: BoxShadow(
               blurRadius: 8,
@@ -774,8 +774,8 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               color: Colors.black26,
             ),
           ),
-          messageConfig: MessageConfiguration(
-            voiceMessageConfig: VoiceMessageConfiguration(
+          messageConfig: MessageConfig(
+            voiceMessageConfig: VoiceMessageConfig(
               margin: EdgeInsets.zero,
               padding: EdgeInsets.zero,
               playIcon: (isMessageBySender) => Icon(
@@ -788,7 +788,7 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                 size: 24,
                 color: isMessageBySender ? Colors.white : _theme.iconColor,
               ),
-              inComingPlayerWaveStyle: PlayerWaveStyle(
+              incomingPlayerWaveStyle: PlayerWaveStyle(
                 liveWaveColor: _theme.iconColor,
                 fixedWaveColor: _theme.iconColor.withValues(alpha: 0.2),
                 backgroundColor: Colors.transparent,
@@ -805,11 +805,11 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
                 spacing: 4,
               ),
             ),
-            messageReactionConfig: MessageReactionConfiguration(
+            messageReactionConfig: MessageReactionConfig(
               backgroundColor: _theme.incomingBubble,
               borderColor: _theme.backgroundColor,
               borderWidth: 2,
-              reactionsBottomSheetConfig: ReactionsBottomSheetConfiguration(
+              reactionsBottomSheetConfig: ReactionsBottomSheetConfig(
                 backgroundColor: _theme.backgroundColor,
                 reactedUserTextStyle: TextStyle(color: _theme.textColor),
                 reactionWidgetDecoration: BoxDecoration(
@@ -824,15 +824,15 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
               }
               return const SizedBox.shrink();
             },
-            emojiMessageConfig: const EmojiMessageConfiguration(
+            emojiMessageConfig: const EmojiMessageConfig(
               maxOutSideBubbleEmojis: 1,
             ),
           ),
-          profileCircleConfig: const ProfileCircleConfiguration(
+          avatarConfig: const MessageAvatarConfig(
             padding: EdgeInsets.only(right: 4),
             profileImageUrl: Data.profileImage,
           ),
-          repliedMessageConfig: RepliedMessageConfiguration(
+          repliedMessageConfig: RepliedMessageConfig(
             backgroundColor: _theme.replyBg,
             verticalBarColor: _theme.verticalDivider,
             textStyle: TextStyle(color: _theme.replyText),
@@ -843,13 +843,13 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
             loadOldReplyMessage: (id) async => {
               // Implement logic to fetch old replied message with surrounding context using message ID
             },
-            repliedMsgAutoScrollConfig: RepliedMsgAutoScrollConfig(
-              enableHighlightRepliedMsg: true,
+            repliedMessageScrollConfig: RepliedMessageScrollConfig(
+              enableHighlightRepliedMessage: true,
               highlightScale: 1.1,
               highlightColor: Colors.grey.shade300,
             ),
           ),
-          swipeToReplyConfig: SwipeToReplyConfiguration(
+          swipeToReplyConfig: SwipeToReplyConfig(
             replyIconColor: _theme.iconColor,
             replyIconBackgroundColor: _theme.backgroundColor,
             replyIconProgressRingColor: _theme.incomingBubble,

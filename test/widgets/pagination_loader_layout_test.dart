@@ -33,7 +33,7 @@ void main() {
       chatViewState: ChatViewState.hasMessages,
       onSendTap: (_, _, _) {},
       isLastPage: () => false,
-      featureActiveConfig: const FeatureActiveConfig(enablePagination: true),
+      features: const ChatViewFeatures(enablePagination: true),
       loadMoreData: (_, _) => pending.future,
     );
 

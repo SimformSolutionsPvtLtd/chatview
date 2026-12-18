@@ -23,7 +23,7 @@ void main() {
               slideAnimation: null,
               isFirstInGroup: true,
               isLastInGroup: lastInGroup,
-              enableScrollToRepliedMsg: false,
+              enableScrollToRepliedMessage: false,
               isLastMessage: lastMessage,
             ),
             builder: () {
@@ -60,7 +60,7 @@ void main() {
           slideAnimation: null,
           isFirstInGroup: true,
           isLastInGroup: false,
-          enableScrollToRepliedMsg: false,
+          enableScrollToRepliedMessage: false,
           isLastMessage: true,
         ),
         builder: () {

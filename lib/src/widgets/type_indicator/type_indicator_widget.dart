@@ -25,15 +25,15 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/chat_bubble.dart';
-import '../../models/config_models/chat_view/profile_circle_configuration.dart';
-import '../../models/config_models/chat_view/type_indicator/type_indicator_configuration.dart';
+import '../../models/config_models/chat_view/bubble/chat_bubble_style.dart';
+import '../../models/config_models/chat_view/bubble/message_avatar_config.dart';
+import '../../models/config_models/chat_view/typing_indicator/typing_indicator_config.dart';
 import 'typing_dots_bubble.dart';
 import 'user_typing_builder.dart';
 
 class TypingIndicator extends StatefulWidget {
   const TypingIndicator({
-    required this.typeIndicatorConfig,
+    required this.typingIndicatorConfig,
     this.showIndicator = false,
     this.chatBubbleConfig,
     super.key,
@@ -44,10 +44,10 @@ class TypingIndicator extends StatefulWidget {
 
   /// Provides configurations related to chat bubble such as padding, margin,
   /// max width etc.
-  final ChatBubble? chatBubbleConfig;
+  final ChatBubbleStyle? chatBubbleConfig;
 
   /// Provides configurations related to typing indicator appearance.
-  final TypeIndicatorConfiguration typeIndicatorConfig;
+  final TypingIndicatorConfig typingIndicatorConfig;
 
   @override
   State<TypingIndicator> createState() => _TypingIndicatorState();
@@ -113,9 +113,9 @@ class _TypingIndicatorState extends State<TypingIndicator>
     _repeatingController,
   ]);
 
-  ProfileCircleConfiguration? profileCircleConfiguration;
+  MessageAvatarConfig? avatarConfig;
 
-  EdgeInsets get typeIndicatorPadding => widget.typeIndicatorConfig.padding;
+  EdgeInsets get typeIndicatorPadding => widget.typingIndicatorConfig.padding;
 
   @override
   void initState() {
@@ -138,8 +138,8 @@ class _TypingIndicatorState extends State<TypingIndicator>
 
     // The dots only tick without a custom indicator, so follow it when it is
     // added or removed while the indicator is shown.
-    final hasCustom = widget.typeIndicatorConfig.customIndicator != null;
-    final hadCustom = oldWidget.typeIndicatorConfig.customIndicator != null;
+    final hasCustom = widget.typingIndicatorConfig.customIndicator != null;
+    final hadCustom = oldWidget.typingIndicatorConfig.customIndicator != null;
     if (widget.showIndicator && hasCustom != hadCustom) {
       hasCustom ? _stopDots() : _startDots();
     }
@@ -148,8 +148,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    profileCircleConfiguration = ChatViewProvider.of(context)
-        .profileCircleConfiguration;
+    avatarConfig = ChatViewProvider.of(context).avatarConfig;
   }
 
   @override
@@ -169,7 +168,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
     _appearanceController.duration = const Duration(milliseconds: 750);
     unawaited(_appearanceController.forward());
     // A custom indicator replaces the dots, so don't tick them for nothing.
-    if (widget.typeIndicatorConfig.customIndicator == null) _startDots();
+    if (widget.typingIndicatorConfig.customIndicator == null) _startDots();
   }
 
   void _startDots() {
@@ -201,7 +200,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
   Widget build(BuildContext context) {
     // Without the dots the custom indicator is also scaled in and out, instead
     // of the default dots taking its place while it leaves.
-    if (widget.typeIndicatorConfig.customIndicator case final custom?) {
+    if (widget.typingIndicatorConfig.customIndicator case final custom?) {
       return AnimatedBuilder(
         animation: _appearanceController,
         builder: (context, child) =>
@@ -215,7 +214,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
             child: UserTypingBuilder(
               showProfileCircle: false,
               animation: _largeBubbleAnimation,
-              profileConfig: profileCircleConfiguration,
+              profileConfig: avatarConfig,
               bubble: custom,
             ),
           ),
@@ -235,7 +234,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
             bottom: typeIndicatorPadding.bottom,
             child: UserTypingBuilder(
               animation: _largeBubbleAnimation,
-              profileConfig: profileCircleConfiguration,
+              profileConfig: avatarConfig,
               bubble: RepaintBoundary(
                 child: TypingDotsBubble(
                   dotIntervals: _dotIntervals,
@@ -243,7 +242,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
                   dotsListenable: _dotsListenable,
                   chatBubbleConfig: widget.chatBubbleConfig,
                   repeatAnimationController: _repeatingController,
-                  typeIndicatorConfig: widget.typeIndicatorConfig,
+                  typingIndicatorConfig: widget.typingIndicatorConfig,
                 ),
               ),
             ),

@@ -54,10 +54,10 @@ void main() {
       body: ChatView(
         chatController: controller,
         chatViewState: ChatViewState.hasMessages,
-        featureActiveConfig: const FeatureActiveConfig(enableTextField: false),
-        repliedMessageConfig: RepliedMessageConfiguration(
+        features: const ChatViewFeatures(enableTextField: false),
+        repliedMessageConfig: RepliedMessageConfig(
           loadOldReplyMessage: loadOldReplyMessage,
-          repliedMsgAutoScrollConfig: const RepliedMsgAutoScrollConfig(
+          repliedMessageScrollConfig: const RepliedMessageScrollConfig(
             highlightDuration: highlight,
             highlightColor: highlightColor,
           ),

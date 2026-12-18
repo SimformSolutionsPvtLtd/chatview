@@ -22,14 +22,14 @@ List<Message> _messages(int count) => [
 
 Widget _chat(
   ChatController controller, {
-  SendMessageConfiguration sendMessageConfig = const SendMessageConfiguration(),
+  MessageInputConfig messageInputConfig = const MessageInputConfig(),
 }) => MaterialApp(
   home: Scaffold(
     body: ChatView(
       chatController: controller,
       chatViewState: ChatViewState.hasMessages,
       replySuggestionsConfig: const ReplySuggestionsConfig(),
-      sendMessageConfig: sendMessageConfig,
+      messageInputConfig: messageInputConfig,
     ),
   ),
 );

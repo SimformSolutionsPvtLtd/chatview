@@ -24,7 +24,7 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../inherited_widgets/configurations_inherited_widgets.dart';
-import '../../models/config_models/chat_view/feature_active_config.dart';
+import '../../models/config_models/chat_view/chat_view_features.dart';
 import '../../utils/constants/constants.dart';
 import '../../values/typedefs.dart';
 import '../common/profile_circle.dart';
@@ -39,7 +39,7 @@ class ChatBubbleContent extends StatelessWidget {
     required this.isMessageBySender,
     required this.isOutsideBubbleEmoji,
     required this.chatListConfig,
-    required this.featureActiveConfig,
+    required this.features,
     required this.chatController,
     required this.currentUser,
     required this.onSwipe,
@@ -58,7 +58,7 @@ class ChatBubbleContent extends StatelessWidget {
   final bool isMessageBySender;
   final bool isOutsideBubbleEmoji;
   final ConfigurationsInheritedWidget chatListConfig;
-  final FeatureActiveConfig? featureActiveConfig;
+  final ChatViewFeatures? features;
   final ChatController? chatController;
   final ChatUser? currentUser;
 
@@ -79,11 +79,11 @@ class ChatBubbleContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chatBubbleConfig = chatListConfig.chatBubbleConfig;
-    final profileCircleConfig = chatListConfig.profileCircleConfig;
+    final avatarConfig = chatListConfig.avatarConfig;
 
-    final avatarRadius = profileCircleConfig?.circleRadius ?? 16;
+    final avatarRadius = avatarConfig?.circleRadius ?? 16;
     final padding =
-        (profileCircleConfig?.padding ??
+        (avatarConfig?.padding ??
                 const EdgeInsets.only(
                   left: avatarDefaultPaddingLeft,
                   right: avatarDefaultPaddingRight,
@@ -100,11 +100,8 @@ class ChatBubbleContent extends StatelessWidget {
       margin:
           chatBubbleConfig?.margin ??
           EdgeInsets.only(
-            bottom:
-                (featureActiveConfig?.enableMessageGrouping ?? true) &&
-                    !isLastInGroup
-                ? (featureActiveConfig?.messageGroupSpacing ??
-                      messageGroupDefaultSpacing)
+            bottom: (features?.enableMessageGrouping ?? true) && !isLastInGroup
+                ? (features?.messageGroupSpacing ?? messageGroupDefaultSpacing)
                 : 10.0,
           ),
       child: Row(
@@ -115,7 +112,7 @@ class ChatBubbleContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           if (!isMessageBySender &&
-              (featureActiveConfig?.enableOtherUserProfileAvatar ?? true))
+              (features?.enableOtherUserProfileAvatar ?? true))
             avatar,
           Expanded(
             child: MessagesWidgetColumn(
@@ -124,7 +121,7 @@ class ChatBubbleContent extends StatelessWidget {
               isMessageBySender: isMessageBySender,
               isOutsideBubbleEmoji: isOutsideBubbleEmoji,
               chatListConfig: chatListConfig,
-              featureActiveConfig: featureActiveConfig,
+              features: features,
               chatController: chatController,
               currentUser: currentUser,
               onSwipe: onSwipe,
@@ -137,7 +134,7 @@ class ChatBubbleContent extends StatelessWidget {
             ),
           ),
           if (isMessageBySender &&
-              (featureActiveConfig?.enableCurrentUserProfileAvatar ?? true))
+              (features?.enableCurrentUserProfileAvatar ?? true))
             avatar,
         ],
       ),

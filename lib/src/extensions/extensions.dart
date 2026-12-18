@@ -30,9 +30,9 @@ import 'package:intl/intl.dart';
 
 import '../inherited_widgets/configurations_inherited_widgets.dart';
 import '../inherited_widgets/suggestions_config_inherited_widget.dart';
-import '../models/config_models/chat_list/list_type_indicator_config.dart';
-import '../models/config_models/chat_view/chat_bubble_configuration.dart';
-import '../models/config_models/chat_view/message/message_list_configuration.dart';
+import '../models/config_models/chat_list/typing_status_config.dart';
+import '../models/config_models/chat_view/bubble/chat_bubble_config.dart';
+import '../models/config_models/chat_view/message_list/chat_background_config.dart';
 import '../models/config_models/chat_view/message_input/reply_suggestions_config.dart';
 import '../utils/constants/constants.dart';
 import '../utils/emoji_data.dart';
@@ -58,7 +58,7 @@ extension TimeDifference on DateTime {
     }
   }
 
-  String getDay(String chatSeparatorDatePattern) {
+  String getDay(String datePattern) {
     // A UTC timestamp must be judged on the user's local calendar day.
     final local = toLocal();
     final now = DateTime.now();
@@ -81,8 +81,7 @@ extension TimeDifference on DateTime {
     } else if (differenceInDays == 1) {
       return PackageStrings.currentLocale.yesterday;
     } else {
-      return TimeDifference._cachedDateFormat(chatSeparatorDatePattern)
-          .format(local);
+      return TimeDifference._cachedDateFormat(datePattern).format(local);
     }
   }
 
@@ -322,7 +321,7 @@ extension StatefulWidgetExtension on State {
   ConfigurationsInheritedWidget get chatListConfig =>
       (context.mounted ? ConfigurationsInheritedWidget.of(context) : null) ??
       const ConfigurationsInheritedWidget(
-        chatBackgroundConfig: ChatBackgroundConfiguration(),
+        chatBackgroundConfig: ChatBackgroundConfig(),
         child: SizedBox.shrink(),
       );
 }
@@ -346,12 +345,11 @@ extension BuildContextExtension on BuildContext {
   ConfigurationsInheritedWidget get chatListConfig =>
       (mounted ? ConfigurationsInheritedWidget.of(this) : null) ??
       const ConfigurationsInheritedWidget(
-        chatBackgroundConfig: ChatBackgroundConfiguration(),
+        chatBackgroundConfig: ChatBackgroundConfig(),
         child: SizedBox.shrink(),
       );
 
-  ChatBubbleConfiguration? get chatBubbleConfig =>
-      chatListConfig.chatBubbleConfig;
+  ChatBubbleConfig? get chatBubbleConfig => chatListConfig.chatBubbleConfig;
 }
 
 /// Extension for [MuteStatus] providing utilities

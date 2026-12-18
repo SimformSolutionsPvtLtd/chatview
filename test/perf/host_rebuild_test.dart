@@ -27,11 +27,11 @@ class _ProbeState extends State<_Probe> {
 }
 
 void main() {
-  const sharedBubble = ChatBubbleConfiguration();
+  const sharedBubble = ChatBubbleConfig();
 
   Future<List<int>> pumpHost(
     WidgetTester tester, {
-    required ChatBubbleConfiguration Function() bubble,
+    required ChatBubbleConfig Function() bubble,
   }) async {
     final counter = [0];
     final probe = _Probe(counter);
@@ -78,7 +78,7 @@ void main() {
   });
 
   testWidgets('host rebuild with a changed config does notify', (tester) async {
-    final counter = await pumpHost(tester, bubble: ChatBubbleConfiguration.new);
+    final counter = await pumpHost(tester, bubble: ChatBubbleConfig.new);
     _setState(() {});
     await tester.pump();
     expect(counter[0], 1);

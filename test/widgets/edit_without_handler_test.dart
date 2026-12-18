@@ -35,11 +35,11 @@ Future<void> _longPressOwnMessage(
           chatController: controller,
           chatViewState: ChatViewState.hasMessages,
           onEditTap: onEditTap,
-          replyPopupConfig: ReplyPopupConfiguration(
+          messageActionsPopupConfig: MessageActionsPopupConfig(
             onEditTap: onPopupEditTap,
             onUnsendTap: onUnsendTap,
           ),
-          featureActiveConfig: const FeatureActiveConfig(
+          features: const ChatViewFeatures(
             enableMessageEditing: true,
           ),
         ),
@@ -62,7 +62,7 @@ void main() {
     expect(find.text('Edit'), findsNothing);
   });
 
-  testWidgets('Edit calls ReplyPopupConfiguration.onEditTap when it is the '
+  testWidgets('Edit calls MessageActionsPopupConfig.onEditTap when it is the '
       'only handler', (tester) async {
     Message? edited;
     await _longPressOwnMessage(tester, onPopupEditTap: (m) => edited = m);

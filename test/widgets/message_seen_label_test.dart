@@ -33,7 +33,7 @@ Future<ChatController> _mount(
         body: ChatView(
           chatController: controller,
           chatViewState: ChatViewState.hasMessages,
-          featureActiveConfig: FeatureActiveConfig(
+          features: ChatViewFeatures(
             enableTextField: false,
             lastSeenAgoBuilderVisibility: lastSeenVisible,
           ),

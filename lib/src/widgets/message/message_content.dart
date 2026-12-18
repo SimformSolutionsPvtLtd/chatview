@@ -24,8 +24,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../extensions/extensions.dart';
 import '../../inherited_widgets/chat_view_provider.dart';
-import '../../models/config_models/chat_view/chat_bubble.dart';
-import '../../models/config_models/chat_view/message/message_configuration.dart';
+import '../../models/config_models/chat_view/bubble/chat_bubble_style.dart';
+import '../../models/config_models/chat_view/message/message_config.dart';
 import '../message_types/custom/custom_message_view.dart';
 import '../message_types/emoji/emoji_message_view.dart';
 import '../message_types/image/image_message_view.dart';
@@ -46,8 +46,8 @@ class MessageContent extends StatelessWidget {
     required this.isLastInGroup,
     this.messageConfig,
     this.chatBubbleMaxWidth,
-    this.inComingChatBubbleConfig,
-    this.outgoingChatBubbleConfig,
+    this.incomingBubbleStyle,
+    this.outgoingBubbleStyle,
     this.onMaxDuration,
     super.key,
   });
@@ -62,16 +62,16 @@ class MessageContent extends StatelessWidget {
   final bool isOutsideBubbleEmoji;
 
   /// Allow user to giving customisation different types messages.
-  final MessageConfiguration? messageConfig;
+  final MessageConfig? messageConfig;
 
   /// Allow users to give max width of chat bubble.
   final double? chatBubbleMaxWidth;
 
   /// Provides configuration of chat bubble appearance from other user of chat.
-  final ChatBubble? inComingChatBubbleConfig;
+  final ChatBubbleStyle? incomingBubbleStyle;
 
   /// Provides configuration of chat bubble appearance from current user of chat.
-  final ChatBubble? outgoingChatBubbleConfig;
+  final ChatBubbleStyle? outgoingBubbleStyle;
 
   /// Allow users to pass colour of chat bubble when user taps on replied message.
   final Color highlightColor;
@@ -89,8 +89,7 @@ class MessageContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final featureActiveConfig = ChatViewProvider.of(context)
-        .featureActiveConfig;
+    final features = ChatViewProvider.of(context).features;
     final reaction = message.reaction;
     final emojiMessageConfig = messageConfig?.emojiMessageConfig;
     final messageReactionConfig = messageConfig?.messageReactionConfig;
@@ -103,10 +102,10 @@ class MessageContent extends StatelessWidget {
           highlightScale: highlightScale,
           highlightImage: highlighted,
           isMessageBySender: isMessageBySender,
-          featureActiveConfig: featureActiveConfig,
+          features: features,
           messageReactionConfig: messageReactionConfig,
-          inComingChatBubbleConfig: inComingChatBubbleConfig,
-          outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+          incomingBubbleStyle: incomingBubbleStyle,
+          outgoingBubbleStyle: outgoingBubbleStyle,
           imageMessageConfig: messageConfig?.imageMessageConfig,
         ),
       ),
@@ -129,10 +128,10 @@ class MessageContent extends StatelessWidget {
         highlightColor: highlightColor,
         isMessageBySender: isMessageBySender,
         chatBubbleMaxWidth: chatBubbleMaxWidth,
-        featureActiveConfig: featureActiveConfig,
+        features: features,
         messageReactionConfig: messageReactionConfig,
-        inComingChatBubbleConfig: inComingChatBubbleConfig,
-        outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+        incomingBubbleStyle: incomingBubbleStyle,
+        outgoingBubbleStyle: outgoingBubbleStyle,
       ),
       MessageType.voice => VoiceMessageView(
         screenWidth: context.widthFraction(),
@@ -140,10 +139,10 @@ class MessageContent extends StatelessWidget {
         onMaxDuration: onMaxDuration,
         config: messageConfig?.voiceMessageConfig,
         isMessageBySender: isMessageBySender,
-        featureActiveConfig: featureActiveConfig,
+        features: features,
         messageReactionConfig: messageReactionConfig,
-        inComingChatBubbleConfig: inComingChatBubbleConfig,
-        outgoingChatBubbleConfig: outgoingChatBubbleConfig,
+        incomingBubbleStyle: incomingBubbleStyle,
+        outgoingBubbleStyle: outgoingBubbleStyle,
       ),
       MessageType.custom when messageConfig?.customMessageBuilder != null =>
         CustomMessageView(

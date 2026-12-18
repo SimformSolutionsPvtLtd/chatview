@@ -24,8 +24,8 @@ import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../inherited_widgets/configurations_inherited_widgets.dart';
-import '../../models/config_models/chat_view/feature_active_config.dart';
-import '../../models/config_models/chat_view/message/receipts_widget_config.dart';
+import '../../models/config_models/chat_view/chat_view_features.dart';
+import '../../models/config_models/chat_view/bubble/receipts_config.dart';
 import '../../utils/constants/constants.dart';
 import '../../utils/package_strings.dart';
 import '../../values/enumeration.dart';
@@ -45,7 +45,7 @@ class MessagesWidgetColumn extends StatelessWidget {
     required this.isMessageBySender,
     required this.isOutsideBubbleEmoji,
     required this.chatListConfig,
-    required this.featureActiveConfig,
+    required this.features,
     required this.chatController,
     required this.currentUser,
     required this.onSwipe,
@@ -62,7 +62,7 @@ class MessagesWidgetColumn extends StatelessWidget {
   final bool isMessageBySender;
   final bool isOutsideBubbleEmoji;
   final ConfigurationsInheritedWidget chatListConfig;
-  final FeatureActiveConfig? featureActiveConfig;
+  final ChatViewFeatures? features;
   final ChatController? chatController;
   final ChatUser? currentUser;
 
@@ -76,10 +76,8 @@ class MessagesWidgetColumn extends StatelessWidget {
 
   final Widget messageStatusIndicator;
 
-  ReceiptsWidgetConfig? get _receiptsConfig => chatListConfig
-      .chatBubbleConfig
-      ?.outgoingChatBubbleConfig
-      ?.receiptsWidgetConfig;
+  ReceiptsConfig? get _receiptsConfig =>
+      chatListConfig.chatBubbleConfig?.outgoingBubbleStyle?.receiptsConfig;
 
   SendingMessageAnimationType get _sendingAnimationType =>
       _receiptsConfig?.sendingAnimationType ??
@@ -109,17 +107,17 @@ class MessagesWidgetColumn extends StatelessWidget {
 
     final chatBubbleConfig = chatListConfig.chatBubbleConfig;
     final repliedMessageConfig = chatListConfig.repliedMessageConfig;
-    final repliedMsgAutoScrollConfig =
-        repliedMessageConfig?.repliedMsgAutoScrollConfig;
+    final repliedMessageScrollConfig =
+        repliedMessageConfig?.repliedMessageScrollConfig;
     final repliedMessageWidgetBuilder =
         repliedMessageConfig?.repliedMessageWidgetBuilder;
-    final inComingChatBubbleConfig = chatBubbleConfig?.inComingChatBubbleConfig;
+    final incomingBubbleStyle = chatBubbleConfig?.incomingBubbleStyle;
 
     // If showTimeInChatBubble is enabled and message length is less than 37,
     // use smaller horizontal padding to accommodate time in the bubble.
     // Otherwise, use larger padding.
     final horizontalPadding =
-        ((featureActiveConfig?.showTimeInChatBubble ?? false) &&
+        ((features?.showTimeInChatBubble ?? false) &&
             message.message.length < 37)
         ? replyBorderRadius1
         : replyBorderRadius2;
@@ -130,15 +128,15 @@ class MessagesWidgetColumn extends StatelessWidget {
       children: [
         if (!isMessageBySender &&
             isFirstInGroup &&
-            (featureActiveConfig?.enableOtherUserName ?? true) &&
+            (features?.enableOtherUserName ?? true) &&
             (chatController?.hasOtherUsers ?? false))
           Padding(
             padding:
-                inComingChatBubbleConfig?.padding ??
+                incomingBubbleStyle?.padding ??
                 const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: Text(
               messagedUser?.name ?? '',
-              style: inComingChatBubbleConfig?.senderNameTextStyle,
+              style: incomingBubbleStyle?.senderNameTextStyle,
             ),
           ),
         if (replyMessage.message.isNotEmpty)
@@ -179,21 +177,20 @@ class MessagesWidgetColumn extends StatelessWidget {
               isOutsideBubbleEmoji: isOutsideBubbleEmoji,
               messageConfig: chatListConfig.messageConfig,
               chatBubbleMaxWidth: chatBubbleConfig?.maxWidth,
-              inComingChatBubbleConfig: inComingChatBubbleConfig,
-              highlightScale: repliedMsgAutoScrollConfig?.highlightScale ?? 1.1,
-              outgoingChatBubbleConfig:
-                  chatBubbleConfig?.outgoingChatBubbleConfig,
+              incomingBubbleStyle: incomingBubbleStyle,
+              highlightScale: repliedMessageScrollConfig?.highlightScale ?? 1.1,
+              outgoingBubbleStyle: chatBubbleConfig?.outgoingBubbleStyle,
               longPressAnimationDuration:
                   chatBubbleConfig?.longPressAnimationDuration,
               statusBelowBubble: _showStatusBelowBubble
                   ? messageStatusIndicator
                   : null,
               highlightColor:
-                  repliedMsgAutoScrollConfig?.highlightColor ?? Colors.grey,
+                  repliedMessageScrollConfig?.highlightColor ?? Colors.grey,
               isLongPressEnable:
-                  (featureActiveConfig?.enableReactionPopup ?? true) ||
-                  (featureActiveConfig?.enableReplySnackBar ?? true),
-              onDoubleTap: featureActiveConfig?.enableDoubleTapToLike ?? false
+                  (features?.enableReactionPopup ?? true) ||
+                  (features?.enableReplySnackBar ?? true),
+              onDoubleTap: features?.enableDoubleTapToLike ?? false
                   ? chatBubbleConfig?.onDoubleTap ??
                         (tapped) => currentUser != null
                             ? chatController?.setReaction(

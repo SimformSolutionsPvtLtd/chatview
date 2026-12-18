@@ -21,10 +21,10 @@ void main() {
           body: ChatView(
             chatController: controller,
             chatViewState: ChatViewState.noData,
-            featureActiveConfig: const FeatureActiveConfig(),
-            sendMessageConfig: SendMessageConfiguration(
+            features: const ChatViewFeatures(),
+            messageInputConfig: MessageInputConfig(
               textFieldBackgroundColor: fill,
-              textFieldConfig: TextFieldConfiguration(textStyle: textStyle),
+              textFieldConfig: TextFieldConfig(textStyle: textStyle),
             ),
           ),
         ),

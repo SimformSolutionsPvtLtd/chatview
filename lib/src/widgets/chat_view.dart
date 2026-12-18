@@ -239,6 +239,14 @@ class _ChatViewState extends State<ChatView> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Before the children build, so they read the strings of the app's
+    // locale.
+    PackageStrings.followAppLocale(Localizations.maybeLocaleOf(context));
+  }
+
+  @override
   void didUpdateWidget(covariant ChatView oldWidget) {
     super.didUpdateWidget(oldWidget);
     // The notifiers outlive host rebuilds, so a feature switched off must

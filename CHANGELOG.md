@@ -44,6 +44,7 @@
 * **Chore**: [496](https://github.com/SimformSolutionsPvtLtd/chatview/pull/496) :arrow_up: The example app's Android project now uses Gradle 9.5.0, Android Gradle plugin 9.3.1, Kotlin 2.4.20 declared in `settings.gradle`, and compile SDK 36, so it builds with Flutter 3.47 and newer.
 * **Refactor**: [497](https://github.com/SimformSolutionsPvtLtd/chatview/pull/497) :recycle: `dart:io` is no longer imported, so the package builds for Wasm. Local images and files go through a conditional import, and a locally stored image on web is loaded as a network image.
 * **Perf**: [500](https://github.com/SimformSolutionsPvtLtd/chatview/pull/500) :zap: The "+" menu uses `OverlayPortal`, and the message time fades with `FadeTransition` instead of `Opacity`.
+* **Refactor**: [501](https://github.com/SimformSolutionsPvtLtd/chatview/pull/501) :recycle: The chat list's context menu on web and desktop uses `MenuAnchor`, so it can be used with the arrow keys and Escape, and it closes when you click outside it. Style it with `menuTheme` and `menuButtonTheme` instead of `popupMenuTheme`.
 
 ## 3.1.0
 

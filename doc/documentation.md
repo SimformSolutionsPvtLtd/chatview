@@ -49,7 +49,8 @@ For a live web demo, visit [Chat View Example](https://simformsolutionspvtltd.gi
 | chatview version | [chatview_connect](https://pub.dev/packages/chatview_connect) version |
 |------------------|-----------------------------------------------------------------------|
 | `>=2.4.1 <3.0.0` | `0.0.1`                                                               |
-| `>= 3.0.0`       | `3.0.0`                                                               |
+| `3.0.0`          | `3.0.0`                                                               |
+| `>= 3.1.0`       | Not supported yet                                                     |
 
 ## Compatible Message Types
 
@@ -105,15 +106,15 @@ Add the following keys to your _Info.plist_ file, located in `<project root>/ios
 <string>This app requires Mic permission.</string>
 ```
 
-* This plugin requires iOS 13.0 or higher. Add this line in `Podfile`:
+* This plugin requires iOS 15.0 or higher. Add this line in `Podfile`:
 ```ruby
-platform :ios, '13.0'
+platform :ios, '15.0'
 ```
 
 #### Android
-* Change the minimum Android SDK version to 21 (or higher) in your `android/app/build.gradle` file:
+* Change the minimum Android SDK version to 24 (or higher) in your `android/app/build.gradle` file:
 ```gradle
-minSdkVersion 21
+minSdkVersion 24
 ```
 
 * Add RECORD_AUDIO permission in `AndroidManifest.xml`:
@@ -134,9 +135,9 @@ minSdkVersion 21
 <true/>
 ```
 
-* This plugin requires macOS 10.15 or higher. Add this line in `Podfile`:
+* This plugin requires macOS 12.0 or higher. Add this line in `Podfile`:
 ```ruby
-platform :osx, '10.15'
+platform :osx, '12.0'
 ```
 
 # ChatList - Basic Usage
@@ -158,7 +159,7 @@ ChatListController chatListController = ChatListController(
 ChatList(
   controller: chatListController,
   appbar: const ChatListAppBar(
-    title: 'ChatList Demo',
+    titleText: 'ChatList Demo',
   ),
   menuConfig: ChatMenuConfig(
     deleteCallback: (chat) => chatListController.removeChat(chat.id),
@@ -229,7 +230,7 @@ ChatList offers extensive customization options to tailor the chat list UI to yo
 ChatList(
   // ...
   appbar: ChatListAppBar(
-    title: 'ChatList Demo',
+    titleText: 'ChatList Demo',
     centerTitle: false,
     actions: [
       IconButton(
@@ -284,7 +285,7 @@ ChatList(
        FilterChip.elevated(
          backgroundColor: Colors.grey.shade200,
          label: Text(
-             'All Chats (${chatListController.chatListMap.length ?? 0})'),
+             'All Chats (${chatListController.chatListMap.length})'),
          onSelected: (bool value) => chatListController.clearSearch(),
        ),
        const SizedBox(width: 12),
@@ -313,6 +314,7 @@ ChatList(
        ),
      ],
    ),
+  ),
   // ...
 )
 ```
@@ -739,7 +741,7 @@ repliedMessageConfig: RepliedMessageConfig(
 ChatView(
   // ...
   chatBubbleConfig: ChatBubbleConfig(
-    onDoubleTap: () {
+    onDoubleTap: (message) {
       // Your code here
     },
     outgoingBubbleStyle: ChatBubbleStyle(
@@ -767,7 +769,8 @@ ChatView(
         sendingIndicatorColor: Colors.white70,
       ),
     ),
-    incomingBubbleStyle: // Similar to outgoingBubbleStyle
+    // Takes the same options as outgoingBubbleStyle.
+    incomingBubbleStyle: const ChatBubbleStyle(),
   ),
   // ...
 )
@@ -804,11 +807,17 @@ ChatView(
   // ...
   messageInputConfig: MessageInputConfig(
     voiceRecordingConfig: VoiceRecordingConfig(
-      iosEncoder: IosEncoder.kAudioFormatMPEG4AAC,
-      androidOutputFormat: AndroidOutputFormat.mpeg4,
-      androidEncoder: AndroidEncoder.aac,
-      bitRate: 128000,
-      sampleRate: 44100,
+      recorderSettings: const RecorderSettings(
+        // macOS uses the iOS encoder settings.
+        iosEncoderSettings: IosEncoderSetting(
+          iosEncoder: IosEncoder.kAudioFormatMPEG4AAC,
+        ),
+        androidEncoderSettings: AndroidEncoderSettings(
+          androidEncoder: AndroidEncoder.aacLc,
+        ),
+        bitRate: 128000,
+        sampleRate: 44100,
+      ),
       waveStyle: WaveStyle(
         showMiddleLine: false,
         waveColor: Colors.white,
@@ -824,6 +833,8 @@ ChatView(
         iconColor: Colors.black,
       ),
     ),
+  ),
+  messageConfig: const MessageConfig(
     voiceMessageConfig: VoiceMessageConfig(
       // Determines whether single or multi player mode is enabled for audio playback.
       // Note: Defaults to multi-player mode.
@@ -836,7 +847,7 @@ ChatView(
       //   - Multiple audios can be played simultaneously.
       //   - Starting recording will not affect any currently playing audio.
       playerMode: PlayerMode.single,
-    )
+    ),
   ),
   // ...
 )
@@ -937,50 +948,54 @@ ChatView(
 ## Text Selection Config
 
 ```dart
+String? selectedText;
+
 ChatView(
   // ...
-  textSelectionConfig: TextSelectionConfig(
-    // Use platform-specific text selection controls (default is null for platform default)
-    selectionControls: null,
-    
-    // Focus node for managing text selection focus
-    focusNode: FocusNode(),
-    
-    // Callback triggered when text selection changes
-    onSelectionChanged: (SelectedContent? content) {
-      if (content != null) {
-        debugPrint('Selected text: ${content.plainText}');
-      }
-    },
-    
-    // Customize the context menu shown during text selection
-    contextMenuBuilder: (context, selectableRegionState) {
-      return AdaptiveTextSelectionToolbar(
-        anchors: selectableRegionState.contextMenuAnchors,
-        children: [
-          // Add custom actions to the selection toolbar
-          TextSelectionToolbarTextButton(
-            padding: EdgeInsets.zero,
-            onPressed: () {
-              // Handle custom action (e.g., translate, search, etc.)
-              final selectedText = selectableRegionState.selectableRegion.getSelectedContent()?.plainText;
-              debugPrint('Custom action on: $selectedText');
-            },
-            child: const Text('Custom Action'),
-          ),
-          // Add more custom buttons as needed
-        ],
-      );
-    },
-    
-    // Configure the magnifier shown during text selection
-    magnifierConfiguration: const TextMagnifierConfiguration(),
-    
-    // Customize text selection theme (colors, handle size, etc.)
-    themeData: const TextSelectionThemeData(
-      cursorColor: Colors.blue,
-      selectionColor: Colors.blue,
-      selectionHandleColor: Colors.blue,
+  chatBubbleConfig: ChatBubbleConfig(
+    // Also available on incomingBubbleStyle.
+    outgoingBubbleStyle: ChatBubbleStyle(
+      textSelectionConfig: TextSelectionConfig(
+        // Use platform-specific text selection controls (default is null for platform default)
+        selectionControls: null,
+
+        // Focus node for managing text selection focus
+        focusNode: FocusNode(),
+
+        // Callback triggered when text selection changes
+        onSelectionChanged: (content) {
+          selectedText = content?.plainText;
+        },
+
+        // Customize the context menu shown during text selection
+        contextMenuBuilder: (context, selectableRegionState) {
+          return AdaptiveTextSelectionToolbar(
+            anchors: selectableRegionState.contextMenuAnchors,
+            children: [
+              // Add custom actions to the selection toolbar
+              TextSelectionToolbarTextButton(
+                padding: EdgeInsets.zero,
+                onPressed: () {
+                  // Handle custom action (e.g., translate, search, etc.)
+                  debugPrint('Custom action on: $selectedText');
+                },
+                child: const Text('Custom Action'),
+              ),
+              // Add more custom buttons as needed
+            ],
+          );
+        },
+
+        // Configure the magnifier shown during text selection
+        magnifierConfiguration: const TextMagnifierConfiguration(),
+
+        // Customize text selection theme (colors, handle size, etc.)
+        themeData: const TextSelectionThemeData(
+          cursorColor: Colors.blue,
+          selectionColor: Colors.blue,
+          selectionHandleColor: Colors.blue,
+        ),
+      ),
     ),
   ),
   // ...
@@ -1063,21 +1078,24 @@ Widget build(BuildContext context) {
 ChatView(
   // ...
   chatBubbleConfig: ChatBubbleConfig(
-    linkPreviewConfig: LinkPreviewConfig(
-      linkStyle: const TextStyle(
-        color: Colors.white,
-        decoration: TextDecoration.underline,
+    // Also available on incomingBubbleStyle.
+    outgoingBubbleStyle: ChatBubbleStyle(
+      linkPreviewConfig: LinkPreviewConfig(
+        linkStyle: const TextStyle(
+          color: Colors.white,
+          decoration: TextDecoration.underline,
+        ),
+        backgroundColor: Colors.grey,
+        bodyStyle: TextStyle(
+          color: Colors.grey.shade200,
+          fontSize: 16,
+        ),
+        titleStyle: const TextStyle(
+          color: Colors.black,
+          fontSize: 20,
+        ),
+        errorBody: 'Error encountered while parsing the link for preview',
       ),
-      backgroundColor: Colors.grey,
-      bodyStyle: const TextStyle(
-        color: Colors.grey.shade200,
-        fontSize: 16,
-      ),
-      titleStyle: const TextStyle(
-        color: Colors.black,
-        fontSize: 20,
-      ),
-      errorBody: 'Error encountered while parsing the link for preview'
     ),
   ),
   // ...
@@ -1106,8 +1124,11 @@ ChatView(
   ),
   // ...
 )
+```
 
-// Show/hide typing indicator
+Show or hide the indicator from the controller:
+
+```dart
 _chatController.setTypingIndicator = true; // Show indicator
 _chatController.setTypingIndicator = false; // Hide indicator
 ```
@@ -1120,7 +1141,7 @@ ChatView(
   messageConfig: MessageConfig(
     // by default, true
     showReactionsOnCustomMessages: false,
-    customMessageBuilder: (ReplyMessage state) {
+    customMessageReplyViewBuilder: (ReplyMessage state) {
       return Text(
         state.message,
         maxLines: 1,
@@ -1276,7 +1297,9 @@ and remove it from your text field. With both, two previews show. Also remove
 any bottom margin or padding added to fit the built-in text field.
 
 ## Internationalization
-ChatView supports internationalization (i18n) for various languages. You can set the locale using the `PackageString.setLocale('en')`.
+ChatView supports internationalization (i18n) for various languages. Add a locale with
+`PackageStrings.addLocaleObject`, and the chat uses it when it matches the app's locale. To pick a
+locale by hand, call `PackageStrings.setLocale`.
 
 ```dart
 PackageStrings.addLocaleObject(
@@ -1296,15 +1319,39 @@ PackageStrings.addLocaleObject(
     send: 'Enviar',
     you: 'Tú',
     report: 'Reportar',
-    // Optional: announced by screen readers / shown by the textLabel indicator.
+    noMessage: 'No hay mensajes',
+    somethingWentWrong: '¡Algo salió mal!',
+    reload: 'Recargar',
+    search: 'Buscar',
+    now: 'Ahora',
+    minAgo: 'min atrás',
+    voice: 'Voz',
+    typing: 'escribiendo',
+    isVerb: 'está',
+    areVerb: 'están',
+    other: 'otro',
+    others: 'otros',
+    mute: 'Silenciar',
+    unmute: 'Activar sonido',
+    pin: 'Fijar',
+    unpin: 'Desfijar',
+    deleteChat: 'Eliminar chat',
+    noChats: 'No hay chats',
+    noSearchResults: 'Sin resultados de búsqueda',
+    // Optional: these are shown in English when not set.
+    edit: 'Editar',
+    edited: 'Editado',
+    editing: 'Editando',
     sending: 'Enviando...',
     sent: 'Enviado',
     read: 'Leído',
     notDelivered: 'No entregado',
     moreReactions: 'Más reacciones',
+    couldNotLoadImage: 'No se pudo cargar la imagen',
   ),
 );
 
+// Optional: always use Spanish, whatever the app's locale is.
 PackageStrings.setLocale('es');
 ```
 
@@ -1401,18 +1448,140 @@ updating ChatView:
 flutter upgrade
 ```
 
-### iOS and macOS versions for voice messages
+### Android, iOS and macOS versions
 
-`audio_waveforms` 3.0 is used for voice recording and playback, which needs iOS 13.0 or newer and
-macOS 10.15 or newer. Set these in your `Podfile`s:
+Flutter 3.47 needs Android SDK 24, iOS 15.0 and macOS 12.0 or newer. If your app sets lower
+versions, raise them:
+
+```gradle
+// android/app/build.gradle
+minSdkVersion 24
+```
 
 ```ruby
 # ios/Podfile
-platform :ios, '13.0'
+platform :ios, '15.0'
 
 # macos/Podfile
-platform :osx, '10.15'
+platform :osx, '12.0'
 ```
+
+Raise the deployment target of the Xcode projects to the same versions.
+
+### Move your app to `material_ui`
+
+ChatView now uses the `material_ui` and `cupertino_ui` packages instead of
+`package:flutter/material.dart` and `package:flutter/cupertino.dart`. Their widgets and types are
+not interchangeable, so use `MaterialApp` and `Scaffold` from `material_ui` around `ChatView` and
+`ChatList`. Under the ones from `package:flutter/material.dart`, `ChatView` throws
+"No Material widget found" or "No MaterialLocalizations found", and neither widget reads your theme.
+
+Add the package and let `dart fix` update your imports:
+
+```bash
+flutter pub add material_ui
+dart fix --apply --code=migrate_design_widgets
+```
+
+**Before (3.x):**
+```dart
+import 'package:flutter/material.dart';
+```
+
+**After (4.0.0):**
+```dart
+import 'package:material_ui/material_ui.dart';
+```
+
+This also covers the Material types you pass to ChatView, such as `InputDecoration`,
+`ButtonStyle` and `TextSelectionThemeData`.
+
+If your app uses `GlobalMaterialLocalizations` from `flutter_localizations`, use the one from
+`material_ui` instead:
+
+```dart
+MaterialApp(
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  // ...
+)
+```
+
+If other packages in your app still use `package:flutter/material.dart`, wrap the app in
+`MaterialUiCompatibilityBridge` so they keep your theme and localizations:
+
+```dart
+MaterialApp(
+  builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
+  // ...
+)
+```
+
+#### Keeping the old `MaterialApp` for now
+
+If you can't move the whole app yet, add the `material_ui` localizations to your `MaterialApp` and
+use the `material_ui` `Theme`, `ScaffoldMessenger` and `Scaffold` on the chat screen. Set the chat's
+theme on that `Theme`. Without the `ScaffoldMessenger`, long-pressing a message doesn't show its
+actions (Reply, Edit, Unsend):
+
+```dart
+import 'package:chatview/chatview.dart';
+import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart' as mui;
+
+MaterialApp(
+  localizationsDelegates: const [
+    mui.DefaultMaterialLocalizations.delegate,
+  ],
+  home: mui.Theme(
+    data: mui.ThemeData(),
+    child: mui.ScaffoldMessenger(
+      child: mui.Scaffold(
+        body: ChatView(
+          // ...
+        ),
+      ),
+    ),
+  ),
+)
+```
+
+### Edit and Unsend options
+
+The Unsend option used to show on every sent message. It now shows only when
+`MessageActionsPopupConfig.onUnsendTap` is set, and the Edit option only when `ChatView.onEditTap`
+or `MessageActionsPopupConfig.onEditTap` is set. Editing still needs
+`ChatViewFeatures.enableMessageEditing`. Set the callbacks to keep the options:
+
+```dart
+ChatView(
+  // ...
+  features: const ChatViewFeatures(enableMessageEditing: true),
+  onEditTap: (message, updatedMessage) {
+    // Save the edited message.
+  },
+  messageActionsPopupConfig: MessageActionsPopupConfig(
+    onUnsendTap: (message) {
+      // Remove the message.
+    },
+  ),
+)
+```
+
+### Locale follows the app
+
+`ChatView` and `ChatList` now use the locale added with `PackageStrings.addLocaleObject` that
+matches the app's locale, or English when none matches. Before, an added locale was used only after
+`PackageStrings.setLocale`. To keep one locale whatever the app's locale is, call `setLocale`:
+
+```dart
+PackageStrings.setLocale('en');
+```
+
+### `replyMessageBuilder` with a custom text field
+
+`replyMessageBuilder` used to be ignored when `sendMessageBuilder` was set. Its preview now shows
+above your text field, so if you set both, remove the reply preview your text field draws itself.
+See [Custom Text Field With Reply](#custom-text-field-with-reply).
 
 ### Voice message waveform height on Android
 

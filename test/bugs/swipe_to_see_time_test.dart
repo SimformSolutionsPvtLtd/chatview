@@ -66,9 +66,7 @@ void main() {
             chatController: controller,
             chatViewState: ChatViewState.hasMessages,
             onChatListTap: () => taps++,
-            features: const ChatViewFeatures(
-              enableTextField: false,
-            ),
+            features: const ChatViewFeatures(enableTextField: false),
           ),
         ),
       ),

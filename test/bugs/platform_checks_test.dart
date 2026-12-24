@@ -100,8 +100,6 @@ void main() {
   testWidgets('tapping the message list on mobile unfocuses the text field', (
     tester,
   ) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    addTearDown(() => debugDefaultTargetPlatformOverride = null);
     final chatController = controller();
     addTearDown(chatController.dispose);
     chatController.addMessage(
@@ -134,7 +132,7 @@ void main() {
     await tester.tapAt(const Offset(400, 100));
     await tester.pumpAndSettle();
     expect(fieldFocus().hasFocus, isFalse);
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   testWidgets(
     'the app bar back icon follows the target platform',

@@ -39,9 +39,7 @@ Future<void> _longPressOwnMessage(
             onEditTap: onPopupEditTap,
             onUnsendTap: onUnsendTap,
           ),
-          features: const ChatViewFeatures(
-            enableMessageEditing: true,
-          ),
+          features: const ChatViewFeatures(enableMessageEditing: true),
         ),
       ),
     ),

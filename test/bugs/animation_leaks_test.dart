@@ -172,9 +172,7 @@ void main() {
       ChatViewProviderHost(
         child: TypingIndicator(
           showIndicator: show,
-          typingIndicatorConfig: TypingIndicatorConfig(
-            customIndicator: custom,
-          ),
+          typingIndicatorConfig: TypingIndicatorConfig(customIndicator: custom),
         ),
       ),
     );

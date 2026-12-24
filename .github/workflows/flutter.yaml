@@ -2,8 +2,12 @@ name: Build
 
 on:
   pull_request:
+  push:
     branches:
-      - master
+      - main
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -16,14 +20,16 @@ jobs:
         with:
           flutter-version: '3.47.0'
           cache: true
-          cache-key: 'flutter-macos-stable-3.47.0-apple'
-          cache-path: '${{ runner.tool_cache }}/flutter/macos-stable-3.47.0-apple'
-          pub-cache-key: 'flutter-pub-macos-stable-3.47.0-apple'
       - name: Flutter pub get
         run: flutter pub get
       - name: Flutter Analyze
         run: dart analyze
       - name: Code Formatting
         run: dart format --set-exit-if-changed .
+      - name: Flutter Test
+        run: flutter test
+      - name: Flutter Test (example)
+        working-directory: example
+        run: flutter test
       - name: Check Publish Warnings
         run: flutter pub publish --dry-run

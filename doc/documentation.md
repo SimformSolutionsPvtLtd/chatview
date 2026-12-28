@@ -1149,12 +1149,8 @@ ChatView(
           top: Radius.circular(14),
         ),
       ),
-      margin: const EdgeInsets.only(
-        bottom: 17,
-        right: 0.4,
-        left: 0.4,
-      ),
-      padding: const EdgeInsets.fromLTRB(10, 10, 10, 30),
+      margin: const EdgeInsets.symmetric(horizontal: 0.4),
+      padding: const EdgeInsets.fromLTRB(10, 10, 10, 2),
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: 6,
@@ -1203,10 +1199,27 @@ ChatView(
 custom text field set with `sendMessageBuilder` (see
 [Custom Text Field With Reply](#custom-text-field-with-reply)).
 
-The `margin` (bottom `17`) and bottom `padding` (`30`) in the sample above
-leave room for the built-in text field, which is drawn over the bottom of the
-preview. A custom text field is placed below the preview instead, so drop that
-spacing there, or the preview ends with an empty gap.
+The preview is placed above the text field, so it needs no extra space at its
+bottom. Above the built-in text field, its height is limited to the space left
+in the chat area, so a long list inside it scrolls. On a short screen, such as a
+phone in landscape with the keyboard open, the previews scroll so the text field
+stays usable. While images are selected, the preview takes up to half of that
+space, so the images stay visible.
+
+A tall preview that doesn't scroll, such as a long message shown in full in a
+`Column`, can overflow above the built-in text field. Put it in a scroll view, or
+limit its text with `maxLines`.
+
+The built-in text field's top corners are square below a preview, even with a
+custom `TextFieldConfig.borderRadius`. Set a top `TextFieldConfig.margin` to keep
+them rounded.
+
+Above a custom text field, the preview takes up to half of the chat area, or less
+on a short screen, and scrolls when it is taller. Give a `ListView` inside it
+`shrinkWrap: true`.
+
+**Migrating:** see
+[Spacing of previews above the text field](#spacing-of-previews-above-the-text-field).
 
 ## Custom Text Field With Reply
 
@@ -1653,6 +1666,20 @@ tileConfig: ChatTileConfig(
   muteIconConfig: const StatusIconConfig(color: Colors.grey),
 ),
 ```
+
+### Spacing of previews above the text field
+
+Before 4.0.0, the built-in text field was drawn over the bottom of the reply and
+image previews, so they needed extra space there. They now sit above the text
+field, and that space shows as an empty gap. Remove it from:
+
+- `replyMessageBuilder`: the sample in this documentation used a bottom `margin`
+  of `17` and a bottom `padding` of `30`.
+- `SelectedImagesConfig.builder` (3.x `selectedImageViewBuilder`): any bottom
+  margin or padding added to clear the text field.
+- `SelectedImagesConfig.height` (3.x `selectedImageViewHeight`): any extra height
+  added to keep the images clear of the text field. The default row height is now
+  1/8 of the screen height, the same as the images, instead of 1/6.
 
 ### ChatView.getReplyMessage
 

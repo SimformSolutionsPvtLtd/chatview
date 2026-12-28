@@ -6,31 +6,53 @@ import '../../utils/constants/constants.dart';
 import '../../utils/local_file/local_file.dart';
 
 class SelectedImageViewWidget extends StatelessWidget {
-  const SelectedImageViewWidget({required this.messageInputConfig, super.key});
+  const SelectedImageViewWidget({
+    required this.messageInputConfig,
+    this.isPreviewAboveEmpty = false,
+    super.key,
+  });
 
   /// Provides configuration for selected image view appearance.
   final MessageInputConfig? messageInputConfig;
+
+  /// Whether the reply or editing preview above takes up no height, such as
+  /// when a custom builder returns an empty widget.
+  final bool isPreviewAboveEmpty;
 
   @override
   Widget build(BuildContext context) {
     final mqSize = MediaQuery.sizeOf(context);
     final editor = ChatViewProvider.of(context).editor;
     final config = messageInputConfig?.selectedImagesConfig;
-    return ValueListenableBuilder<List<String>>(
-      valueListenable: editor.selectedImages,
-      builder: (context, images, child) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        editor.selectedImages,
+        editor.replyMessage,
+        editor.editingMessage,
+      ]),
+      builder: (context, _) {
+        final images = editor.selectedImages.value;
         if (config?.builder case final builder?) {
           return builder(images, editor.removeImage);
         } else if (images.isEmpty) {
           return const SizedBox.shrink();
         }
+        // Another preview sits right above, so rounded top corners would show
+        // the chat background between the two.
+        final hasPreviewAbove =
+            !isPreviewAboveEmpty &&
+            (editor.isEditing || editor.replyMessage.value.message.isNotEmpty);
         return Container(
           width: mqSize.width,
-          margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: textFieldBorderRadius,
+          decoration: BoxDecoration(
+            color: messageInputConfig?.backgroundColor ?? Colors.white,
+            borderRadius: hasPreviewAbove
+                ? null
+                : BorderRadius.only(
+                    topLeft: textFieldBorderRadius.topLeft,
+                    topRight: textFieldBorderRadius.topRight,
+                  ),
           ),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -38,7 +60,7 @@ class SelectedImageViewWidget extends StatelessWidget {
               children: List.generate(images.length, (index) {
                 final imagePath = images[index];
                 return SizedBox(
-                  height: config?.height ?? mqSize.height / 6,
+                  height: config?.height ?? mqSize.height * 0.125,
                   child: Container(
                     margin:
                         config?.margin ??

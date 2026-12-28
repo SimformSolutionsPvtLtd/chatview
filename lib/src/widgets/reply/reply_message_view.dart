@@ -54,12 +54,12 @@ class ReplyMessageView extends StatelessWidget {
                   top: Radius.circular(14),
                 ),
               ),
-              margin: const EdgeInsets.only(bottom: 17, right: 0.4, left: 0.4),
+              margin: const EdgeInsets.symmetric(horizontal: 0.4),
               padding: const EdgeInsets.fromLTRB(
                 leftPadding,
                 leftPadding,
                 leftPadding,
-                30,
+                0,
               ),
               child: Container(
                 margin: const EdgeInsets.only(bottom: 2),

@@ -84,6 +84,9 @@ class TextFieldConfig {
   final TextStyle? textStyle;
 
   /// Used to give border radius in text field.
+  ///
+  /// While a reply, editing or image preview sits right above the text field,
+  /// the top corners are square. A top [margin] keeps them rounded.
   final BorderRadius? borderRadius;
 
   /// Used to give content padding in text field.

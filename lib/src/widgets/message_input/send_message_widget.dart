@@ -19,6 +19,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
+import 'dart:math' as math;
+
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:material_ui/material_ui.dart';
@@ -31,9 +33,8 @@ import '../../utils/constants/constants.dart';
 import '../../values/typedefs.dart';
 import '../reply/reply_message_view.dart';
 import 'chatui_textfield.dart';
-import 'edit_message_view.dart';
 import 'message_editor_controller.dart';
-import 'selected_image_view_widget.dart';
+import 'message_input_previews.dart';
 
 class SendMessageWidget extends StatefulWidget {
   const SendMessageWidget({
@@ -77,6 +78,10 @@ class SendMessageWidget extends StatefulWidget {
 class _SendMessageWidgetState extends State<SendMessageWidget> {
   late MessageEditorController _editor;
 
+  /// Whether there is something to preview, but the previews take up no height,
+  /// such as when a custom builder returns an empty widget.
+  final _isPreviewEmpty = ValueNotifier(false);
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -84,28 +89,47 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
   }
 
   @override
+  void dispose() {
+    _isPreviewEmpty.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // The text field and the previews are created outside the LayoutBuilders,
+    // so they don't rebuild on every frame of the keyboard animation.
     if (widget.sendMessageBuilder case final builder?) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // The default preview is laid out to sit under ChatUITextField, so
-          // above a custom text field only a custom replyMessageBuilder is
-          // shown.
-          if (widget.replyMessageBuilder != null)
-            ReplyMessageView(
+      final customTextField = ValueListenableBuilder<ReplyMessage>(
+        valueListenable: _editor.replyMessage,
+        builder: (_, replyMessage, _) => builder(replyMessage),
+      );
+      // The default preview is styled to join ChatUITextField, so above a
+      // custom text field only a custom replyMessageBuilder is shown.
+      final replyPreview = widget.replyMessageBuilder == null
+          ? null
+          : ReplyMessageView(
               messageInputConfig: widget.messageInputConfig,
               messageConfig: widget.messageConfig,
               builder: widget.replyMessageBuilder,
-            ),
-          // Keeps a tall custom text field within the chat area.
-          Flexible(
-            child: ValueListenableBuilder<ReplyMessage>(
-              valueListenable: _editor.replyMessage,
-              builder: (_, replyMessage, _) => builder(replyMessage),
-            ),
-          ),
-        ],
+            );
+      return LayoutBuilder(
+        builder: (_, area) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (replyPreview != null)
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: _customFieldPreviewMaxHeight(area.maxHeight),
+                ),
+                child: SingleChildScrollView(
+                  primary: false,
+                  child: replyPreview,
+                ),
+              ),
+            // Keeps a tall custom text field within the chat area.
+            Flexible(child: customTextField),
+          ],
+        ),
       );
     }
     return SizedBox(
@@ -135,29 +159,49 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
               bottomPadding4,
               _bottomPadding,
             ),
-            child: Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                ReplyMessageView(
-                  messageInputConfig: widget.messageInputConfig,
-                  messageConfig: widget.messageConfig,
-                  builder: widget.replyMessageBuilder,
-                ),
-                EditMessageView(messageInputConfig: widget.messageInputConfig),
-                if (widget.messageInputConfig.shouldSendImageWithText)
-                  SelectedImageViewWidget(
-                    messageInputConfig: widget.messageInputConfig,
-                  ),
-                ChatUITextField(
+            child: ListenableBuilder(
+              listenable: Listenable.merge([
+                _editor.replyMessage,
+                _editor.editingMessage,
+                _editor.selectedImages,
+                _isPreviewEmpty,
+              ]),
+              child: MessageInputPreviews(
+                editor: _editor,
+                messageInputConfig: widget.messageInputConfig,
+                messageConfig: widget.messageConfig,
+                replyMessageBuilder: widget.replyMessageBuilder,
+                onLayout: (isEmpty) =>
+                    _isPreviewEmpty.value = isEmpty && _hasPreviewContent,
+              ),
+              builder: (_, previews) {
+                final textField = ChatUITextField(
                   focusNode: _editor.focusNode,
                   textEditingController: _editor.textEditingController,
                   onPressed: _onPressed,
                   messageInputConfig: widget.messageInputConfig,
+                  joinsPreviewAbove: _joinsPreview,
                   onRecordingComplete: _onRecordingComplete,
                   onImageSelected: (imagePath, _) =>
                       widget.onImageSelected(imagePath),
-                ),
-              ],
+                );
+                return LayoutBuilder(
+                  builder: (_, area) => Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // The text field takes its height first. The previews get
+                      // the rest and scroll when they need more.
+                      Flexible(child: previews!),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: _textFieldMaxHeight(area.maxHeight),
+                        ),
+                        child: textField,
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ),
         ],
@@ -221,6 +265,58 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
     );
     _editor.close();
   }
+
+  bool get _isPreviewShown => _hasPreviewContent && !_isPreviewEmpty.value;
+
+  /// Whether there is a reply, an edit or a selected image to preview.
+  bool get _hasPreviewContent =>
+      _editor.isEditing ||
+      _editor.replyMessage.value.message.isNotEmpty ||
+      (widget.messageInputConfig.shouldSendImageWithText &&
+          _editor.selectedImages.value.isNotEmpty);
+
+  /// The custom margin around the text field, if any.
+  EdgeInsets get _textFieldMargin =>
+      widget.messageInputConfig.textFieldConfig?.margin?.resolve(
+        Directionality.of(context),
+      ) ??
+      EdgeInsets.zero;
+
+  /// The custom padding inside the text field, if any.
+  EdgeInsets get _textFieldPadding =>
+      widget.messageInputConfig.textFieldConfig?.padding?.resolve(
+        Directionality.of(context),
+      ) ??
+      EdgeInsets.zero;
+
+  /// A top margin separates the text field from the preview, so it then keeps
+  /// its rounded corners.
+  bool get _joinsPreview => _isPreviewShown && _textFieldMargin.top == 0;
+
+  /// The most height the text field may take out of [available].
+  ///
+  /// While a preview is shown, a third is left for it, unless that would make
+  /// the text field too short to use.
+  double _textFieldMaxHeight(double available) {
+    if (!_isPreviewShown) return available;
+    return math.min(
+      available,
+      math.max(
+        available * 2 / 3,
+        minTextFieldHeight +
+            _textFieldMargin.vertical +
+            _textFieldPadding.vertical,
+      ),
+    );
+  }
+
+  /// The most height the reply preview may take out of [available] above a
+  /// custom text field: half, or less on a short screen, so the text field
+  /// stays usable. The preview scrolls when it needs more.
+  double _customFieldPreviewMaxHeight(double available) => math.max(
+    0,
+    math.min(available / 2, available - minCustomTextFieldHeight),
+  );
 
   double get _bottomPadding => defaultTargetPlatform.isNativeIOS
       ? (_editor.focusNode.hasFocus

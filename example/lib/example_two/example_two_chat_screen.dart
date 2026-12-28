@@ -10,6 +10,7 @@ import '../values/colors.dart';
 import '../values/icons.dart';
 import '../values/images.dart';
 import '../widgets/custom_chat_bar.dart';
+import '../widgets/reply_message_content.dart';
 import '../widgets/reply_message_tile.dart';
 
 class ExampleTwoChatScreen extends StatefulWidget {
@@ -292,9 +293,6 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
         sendMessageBuilder: (replyMessage) => CustomChatBar(
           chatController: _chatController,
           replyMessage: replyMessage ?? const ReplyMessage(),
-          onAttachPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Attach button pressed')),
-          ),
         ),
         replyMessageBuilder: (context, state) {
           final repliedUser = state.replyTo.isNotEmpty
@@ -333,8 +331,8 @@ class _ExampleTwoChatScreenState extends State<ExampleTwoChatScreen> {
                         ),
                       ),
                       const SizedBox(height: 1.5),
-                      Text(
-                        state.message,
+                      ReplyMessageContent(
+                        replyMessage: state,
                         style: const TextStyle(
                           fontSize: 12,
                           height: 1.33,

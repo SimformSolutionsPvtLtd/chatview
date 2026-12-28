@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   late ReplyMessage? lastReply;
   late BuildContext chatContext;
+  late int fieldBuilds;
   // Lets a test switch replyMessageBuilder after mounting, as a host rebuild.
   late ValueNotifier<CustomViewForReplyMessage?> replyBuilder;
   // Lets a test switch back to the built-in text field after mounting.
@@ -22,6 +23,7 @@ void main() {
     TextEditingController? text,
   }) async {
     lastReply = null;
+    fieldBuilds = 0;
     replyBuilder = ValueNotifier(replyMessageBuilder);
     addTearDown(replyBuilder.dispose);
     useCustomField = ValueNotifier(true);
@@ -57,19 +59,22 @@ void main() {
               replyMessageBuilder: replyBuilder.value,
               sendMessageBuilder: !useCustomField.value
                   ? null
-                  : (reply) => Builder(
-                      builder: (context) {
-                        lastReply = reply;
-                        chatContext = context;
-                        return Material(
-                          child: TextField(
-                            key: const Key('custom'),
-                            controller: text,
-                            maxLines: null,
-                          ),
-                        );
-                      },
-                    ),
+                  : (reply) {
+                      fieldBuilds++;
+                      return Builder(
+                        builder: (context) {
+                          lastReply = reply;
+                          chatContext = context;
+                          return Material(
+                            child: TextField(
+                              key: const Key('custom'),
+                              controller: text,
+                              maxLines: null,
+                            ),
+                          );
+                        },
+                      );
+                    },
             ),
           ),
         ),
@@ -233,6 +238,86 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('preview: hello').hitTestable(), findsOneWidget);
+  });
+
+  // The heights left in landscape with the keyboard open.
+  for (final height in [134.0, 100.0, 60.0]) {
+    testWidgets(
+      'a ${height.toInt()} px chat area keeps the custom field usable with a '
+      'reply',
+      (tester) async {
+        final text = TextEditingController();
+        addTearDown(text.dispose);
+        await mount(tester, replyMessageBuilder: preview, text: text);
+        await replyTo(tester, 'hello');
+        text.text = List.filled(6, 'line').join('\n');
+
+        tester.view.physicalSize =
+            Size(800, height) * tester.view.devicePixelRatio;
+        addTearDown(tester.view.resetPhysicalSize);
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(
+          tester.getSize(find.byKey(const Key('custom'))).height,
+          greaterThanOrEqualTo(height < 72 ? height : 72),
+        );
+        expect(fieldHeight(tester), lessThanOrEqualTo(height));
+
+        // The reply is only out of view, not dropped.
+        tester.view.resetPhysicalSize();
+        await tester.pumpAndSettle();
+        expect(lastReply?.message, 'hello');
+        expect(find.text('preview: hello').hitTestable(), findsOneWidget);
+      },
+    );
+  }
+
+  testWidgets('a long reply preview scrolls above the custom field', (
+    tester,
+  ) async {
+    await mount(
+      tester,
+      replyMessageBuilder: (_, _) => Column(
+        children: [
+          for (var i = 0; i < 50; i++)
+            SizedBox(height: 30, child: Text('row $i')),
+        ],
+      ),
+    );
+    await replyTo(tester, 'hello');
+
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('custom')).hitTestable(), findsOneWidget);
+    await tester.drag(find.text('row 2'), const Offset(0, -5000));
+    await tester.pumpAndSettle();
+    expect(find.text('row 49').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('the keyboard animation does not rebuild the custom field', (
+    tester,
+  ) async {
+    var previewBuilds = 0;
+    await mount(
+      tester,
+      replyMessageBuilder: (context, state) {
+        previewBuilds++;
+        return preview(context, state);
+      },
+    );
+    await replyTo(tester, 'hello');
+    fieldBuilds = previewBuilds = 0;
+    double top() => tester.getTopLeft(find.byKey(const Key('custom'))).dy;
+    final initialTop = top();
+
+    addTearDown(tester.view.resetViewInsets);
+    for (var frame = 1; frame <= 20; frame++) {
+      tester.view.viewInsets = FakeViewPadding(bottom: frame * 30);
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(top(), lessThan(initialTop), reason: 'the area did not shrink');
+    expect(fieldBuilds, 0);
+    expect(previewBuilds, 0);
   });
 
   testWidgets('replying to a second message replaces the active reply', (

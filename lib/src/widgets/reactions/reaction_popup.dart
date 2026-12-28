@@ -108,6 +108,9 @@ class ReactionPopupState extends State<ReactionPopup>
 
   @override
   Widget build(BuildContext context) {
+    // Kept for the "+" sheet, which can outlive the pop-up: rotating hides the
+    // pop-up and clears _message while the sheet is open.
+    final message = _message;
     final deviceWidth = context.widthFraction();
     final toolTipWidth = deviceWidth > 450.0 ? 450.0 : deviceWidth;
     final centeredLeft = _xCoordinate - toolTipWidth * 0.5;
@@ -125,7 +128,9 @@ class ReactionPopupState extends State<ReactionPopup>
                 scale: _scaleAnimation,
                 child: ReactionPopupBackground(
                   config: reactionPopupConfig,
-                  child: EmojiRow(onEmojiTap: _onEmojiTap),
+                  child: EmojiRow(
+                    onEmojiTap: (emoji) => _onEmojiTap(emoji, message),
+                  ),
                 ),
               ),
             ),
@@ -133,17 +138,17 @@ class ReactionPopupState extends State<ReactionPopup>
         : const SizedBox.shrink();
   }
 
-  void _onEmojiTap(String emoji) {
+  void _onEmojiTap(String emoji, Message? message) {
     widget.onTap();
-    if (currentUser != null && _message != null) {
+    if (currentUser != null && message != null) {
       if (!(reactionPopupConfig?.overrideUserReactionCallback ?? false)) {
         chatController?.setReaction(
           emoji: emoji,
-          messageId: _message!.id,
+          messageId: message.id,
           userId: currentUser!.id,
         );
       }
-      reactionPopupConfig?.userReactionCallback?.call(_message!, emoji);
+      reactionPopupConfig?.userReactionCallback?.call(message, emoji);
     }
   }
 

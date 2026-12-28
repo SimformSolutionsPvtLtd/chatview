@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:audio_waveforms/audio_waveforms.dart';
@@ -37,6 +38,9 @@ class _CustomChatBarState extends State<CustomChatBar> {
 
   /// Images picked to send together with the text.
   final _selectedImages = ValueNotifier<List<String>>(const []);
+
+  /// True while a recording starts, stops or is cancelled.
+  bool _isRecorderBusy = false;
 
   @override
   void initState() {
@@ -301,7 +305,33 @@ class _CustomChatBarState extends State<CustomChatBar> {
     _textController.removeListener(_onTextChanged);
     _textController.dispose();
     _focusNode.dispose();
+    _hasTextNotifier.dispose();
+    final recorder = controller;
+    if (recorder != null && isRecording.value) {
+      unawaited(_discardRecording(recorder));
+    } else if (!_isRecorderBusy) {
+      recorder?.dispose();
+    }
+    // Starting: `_startRecording` still awaits `record()` and discards the
+    // recording it started.
+    isRecording.dispose();
     super.dispose();
+  }
+
+  /// Stops a recording whose screen was closed and deletes its file, or the
+  /// microphone stays on.
+  Future<void> _discardRecording(RecorderController recorder) async {
+    try {
+      await _deleteRecording(await recorder.stop());
+    } finally {
+      recorder.dispose();
+    }
+  }
+
+  Future<void> _deleteRecording(String? path) async {
+    if (path == null) return;
+    final file = File(path);
+    if (await file.exists()) await file.delete();
   }
 
   void _onTextChanged() {
@@ -317,19 +347,14 @@ class _CustomChatBarState extends State<CustomChatBar> {
       _selectedImages.value = List.of(_selectedImages.value)..remove(path);
 
   Future<void> _cancelRecording() async {
-    if (!isRecording.value) return;
-    final path = await controller?.stop();
-    if (path == null) {
-      isRecording.value = false;
-      return;
+    if (_isRecorderBusy || !isRecording.value) return;
+    _isRecorderBusy = true;
+    try {
+      await _deleteRecording(await controller?.stop());
+      if (mounted) isRecording.value = false;
+    } finally {
+      _isRecorderBusy = false;
     }
-    final file = File(path);
-
-    if (await file.exists()) {
-      await file.delete();
-    }
-
-    isRecording.value = false;
   }
 
   void _sendMessage() {
@@ -363,26 +388,61 @@ class _CustomChatBarState extends State<CustomChatBar> {
   }
 
   Future<void> _recordOrStop() async {
-    if (!isRecording.value) {
+    // A second tap would start a second recording or send this one twice.
+    if (_isRecorderBusy) return;
+    _isRecorderBusy = true;
+    try {
+      await (isRecording.value ? _stopRecording() : _startRecording());
+    } finally {
+      _isRecorderBusy = false;
+    }
+  }
+
+  Future<void> _startRecording() async {
+    try {
       await controller?.record(
         recorderSettings: voiceRecordingConfig.recorderSettings,
       );
-      isRecording.value = true;
-    } else {
-      final path = await controller?.stop();
-      isRecording.value = false;
-      if (path?.isEmpty ?? true) return;
-      widget.chatController.addMessage(
-        Message(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
-          message: path!,
-          createdAt: DateTime.now(),
-          messageType: MessageType.voice,
-          replyMessage: widget.replyMessage,
-          sentBy: widget.chatController.currentUser.id,
-        ),
-      );
-      if (mounted) ChatView.closeReplyMessageView(context);
+    } catch (_) {
+      if (!mounted) controller?.dispose();
+      rethrow;
     }
+    final recorder = controller;
+    if (!mounted) {
+      if (recorder != null) await _discardRecording(recorder);
+      return;
+    }
+    // `record()` returns without recording when the permission is denied.
+    isRecording.value = recorder?.isRecording ?? false;
+    if (recorder != null && !recorder.hasPermission) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text('Allow the microphone in Settings to record.'),
+          ),
+        );
+    }
+  }
+
+  Future<void> _stopRecording() async {
+    final path = await controller?.stop();
+    if (!mounted) {
+      await _deleteRecording(path);
+      return;
+    }
+    isRecording.value = false;
+    if (path?.isEmpty ?? true) return;
+    widget.chatController.addMessage(
+      Message(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        message: path!,
+        createdAt: DateTime.now(),
+        messageType: MessageType.voice,
+        replyMessage: widget.replyMessage,
+        sentBy: widget.chatController.currentUser.id,
+      ),
+    );
+    ChatView.closeReplyMessageView(context);
   }
 }

@@ -838,6 +838,11 @@ ChatView(
         },
         iconColor: Colors.black,
       ),
+      // Called when the user taps the microphone but the permission is denied.
+      // The system may not ask again, so point the user to the app's settings.
+      onPermissionDenied: () {
+        debugPrint('Microphone permission denied');
+      },
     ),
   ),
   messageConfig: const MessageConfig(

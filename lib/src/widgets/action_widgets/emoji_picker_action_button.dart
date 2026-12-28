@@ -48,6 +48,9 @@ class EmojiPickerActionButton extends TextFieldActionButton {
     if (context == null) return null;
     return showModalBottomSheet<String?>(
       context: context,
+      // Lets the sheet move above the keyboard.
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (newContext) => EmojiPickerWidget(
         height: height,
         emojiPickerSheetConfig: config,

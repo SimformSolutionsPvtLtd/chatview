@@ -131,9 +131,9 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
   late Debouncer debouncer;
 
-  /// True while `record()` is awaited, before [isRecording] turns true. A
-  /// dispose in that window must not dispose the recorder under it.
-  bool _isStartingRecording = false;
+  /// True while a recording starts, stops or is cancelled. Taps are ignored in
+  /// that window, and a dispose must not dispose the recorder while it starts.
+  bool _isRecorderBusy = false;
 
   /// The text at the last controller notification, to tell an edit from a
   /// cursor or selection move.
@@ -183,7 +183,6 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
     // Read before isRecording is disposed.
     final recorder = controller;
     final wasRecording = isRecording.value;
-    final isStarting = _isStartingRecording;
     debouncer.dispose();
     composingStatus.dispose();
     isRecording.dispose();
@@ -193,10 +192,10 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
       // If a stop is already in flight, this stops it again and the recording
       // is dropped: nothing is left to send it to once the screen is gone.
       unawaited(_discardRecording(recorder));
-    } else if (!isStarting) {
+    } else if (!_isRecorderBusy) {
       recorder?.dispose();
     }
-    // Starting: `_recordOrStop` still awaits `record()` and discards the
+    // Starting: `_startRecording` still awaits `record()` and discards the
     // recording it started, then disposes the recorder.
     playerController.dispose();
     super.dispose();
@@ -460,10 +459,7 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
 
           if (isRecordingValue && cancelRecordConfig != null)
             IconButton(
-              onPressed: () {
-                cancelRecordConfig?.onCancel?.call();
-                unawaited(_cancelRecording());
-              },
+              onPressed: _cancelRecording,
               icon:
                   cancelRecordConfig?.icon ?? const Icon(Icons.cancel_outlined),
               color:
@@ -485,10 +481,15 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
       defaultTargetPlatform.supportsVoiceMessages,
       'Voice messages are only supported on Android, iOS and macOS',
     );
-    if (!isRecording.value) return;
-    await _deleteRecording(await controller?.stop());
-    if (!mounted) return;
-    isRecording.value = false;
+    if (_isRecorderBusy || !isRecording.value) return;
+    _isRecorderBusy = true;
+    try {
+      cancelRecordConfig?.onCancel?.call();
+      await _deleteRecording(await controller?.stop());
+      if (mounted) isRecording.value = false;
+    } finally {
+      _isRecorderBusy = false;
+    }
   }
 
   Future<void> _recordOrStop() async {
@@ -496,47 +497,59 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
       defaultTargetPlatform.supportsVoiceMessages,
       'Voice messages are only supported on Android, iOS and macOS',
     );
-    if (!isRecording.value) {
-      if (chatListConfig
-              .messageConfig
-              ?.voiceMessageConfig
-              ?.playerMode
-              .isSingle ??
-          false) {
-        await playerController.pauseAllPlayers();
-        // Disposed while pausing: dispose already disposed the recorder.
-        if (!mounted) return;
-      }
-      _isStartingRecording = true;
-      try {
-        await controller?.record(
-          recorderSettings: voiceRecordingConfig.recorderSettings,
-        );
-      } catch (_) {
-        // dispose left the recorder to us.
-        if (!mounted) controller?.dispose();
-        rethrow;
-      } finally {
-        _isStartingRecording = false;
-      }
-      if (!mounted) {
-        // Disposed while starting: stop what just started and delete the file,
-        // or the microphone stays on.
-        final recorder = controller;
-        if (recorder != null) await _discardRecording(recorder);
-        return;
-      }
-      isRecording.value = true;
-    } else {
-      final path = await controller?.stop();
-      if (!mounted) {
-        // Disposed mid-stop: nothing is left to send the recording to.
-        await _deleteRecording(path);
-        return;
-      }
-      isRecording.value = false;
-      widget.onRecordingComplete(path);
+    // A second tap would start a second recording or send this one twice.
+    if (_isRecorderBusy) return;
+    _isRecorderBusy = true;
+    try {
+      await (isRecording.value ? _stopRecording() : _startRecording());
+    } finally {
+      _isRecorderBusy = false;
     }
+  }
+
+  Future<void> _startRecording() async {
+    try {
+      final playerMode =
+          chatListConfig.messageConfig?.voiceMessageConfig?.playerMode;
+      if (playerMode?.isSingle ?? false) {
+        await playerController.pauseAllPlayers();
+        if (!mounted) {
+          // Disposed while pausing: dispose left the recorder to us.
+          controller?.dispose();
+          return;
+        }
+      }
+      await controller?.record(
+        recorderSettings: voiceRecordingConfig.recorderSettings,
+      );
+    } catch (_) {
+      // dispose left the recorder to us.
+      if (!mounted) controller?.dispose();
+      rethrow;
+    }
+    final recorder = controller;
+    if (!mounted) {
+      // Disposed while starting: stop what just started and delete the file,
+      // or the microphone stays on.
+      if (recorder != null) await _discardRecording(recorder);
+      return;
+    }
+    // `record()` returns without recording when the permission is denied.
+    isRecording.value = recorder?.isRecording ?? false;
+    if (recorder != null && !recorder.hasPermission) {
+      voiceRecordingConfig.onPermissionDenied?.call();
+    }
+  }
+
+  Future<void> _stopRecording() async {
+    final path = await controller?.stop();
+    if (!mounted) {
+      // Disposed mid-stop: nothing is left to send the recording to.
+      await _deleteRecording(path);
+      return;
+    }
+    isRecording.value = false;
+    widget.onRecordingComplete(path);
   }
 
   void _listenTextEditingController() {

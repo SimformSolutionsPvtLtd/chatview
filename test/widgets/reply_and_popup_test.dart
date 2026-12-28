@@ -1,5 +1,6 @@
 import 'package:chatview/chatview.dart';
 import 'package:chatview/src/inherited_widgets/chat_view_provider.dart';
+import 'package:chatview/src/widgets/message_input/emoji_picker_widget.dart';
 import 'package:chatview/src/widgets/message_list/chat_groupedlist_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -129,5 +130,64 @@ void main() {
         .firstWhere((m) => m.id == '0')
         .reaction;
     expect(reaction.reactions, isEmpty);
+  });
+
+  testWidgets('rotating closes the popup and the reply bar', (tester) async {
+    await _mount(tester);
+    await tester.longPress(find.text('message 3'));
+    await tester.pumpAndSettle();
+    expect(find.text('👍'), findsOneWidget);
+    expect(find.text('Reply'), findsOneWidget);
+
+    // A keyboard change keeps the screen size, so both stay open.
+    tester.view.viewInsets = const FakeViewPadding(bottom: 200);
+    await tester.pumpAndSettle();
+    expect(find.text('👍'), findsOneWidget);
+    expect(find.text('Reply'), findsOneWidget);
+    tester.view.resetViewInsets();
+
+    tester.view.physicalSize = const Size(800, 400);
+    await tester.pumpAndSettle();
+    expect(find.text('👍'), findsNothing);
+    expect(find.text('Reply'), findsNothing);
+
+    await tester.longPress(find.text('message 3'));
+    await tester.pumpAndSettle();
+    expect(find.text('👍').hitTestable(), findsOneWidget);
+    expect(find.text('Reply'), findsOneWidget);
+  });
+
+  testWidgets('rotating with the emoji sheet open keeps the reaction', (
+    tester,
+  ) async {
+    final controller = await _mount(tester);
+    await tester.longPress(find.text('message 3'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.add).last);
+    await tester.pumpAndSettle();
+
+    tester.view.physicalSize = const Size(800, 400);
+    await tester.pumpAndSettle();
+    tester
+        .widget<EmojiPickerWidget>(find.byType(EmojiPickerWidget))
+        .onSelected('😀');
+    await tester.pumpAndSettle();
+
+    expect(controller.initialMessageList.last.reaction.reactions, ['😀']);
+    expect(find.byType(EmojiPickerWidget), findsNothing);
+    expect(find.text('Reply'), findsNothing);
+  });
+
+  testWidgets('rotating keeps a snack bar of the app', (tester) async {
+    await _mount(tester);
+    ScaffoldMessenger.of(tester.element(find.byType(ChatView)))
+        .showSnackBar(const SnackBar(content: Text('Saved')));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    tester.view.physicalSize = const Size(800, 400);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('Saved'), findsOneWidget);
   });
 }

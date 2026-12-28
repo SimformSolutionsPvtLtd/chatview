@@ -24,6 +24,7 @@
 * **Voice messages:** waveforms on Android are about 1.4× taller. ([488](https://github.com/SimformSolutionsPvtLtd/chatview/pull/488))
 * **Microphone on macOS:** the microphone button now shows on macOS, which needs a microphone permission. Set `MessageInputConfig.allowRecordingVoice` to `false` to hide it. ([495](https://github.com/SimformSolutionsPvtLtd/chatview/pull/495))
 * **Images:** image messages now fill the bubble and are cropped to fit. Set `ImageMessageConfig.fit` to change it. ([454](https://github.com/SimformSolutionsPvtLtd/chatview/pull/454))
+* **Emoji search:** the emoji picker searches in English by default, also when `Config.locale` is another language. Pass `emojiSet: getEmojiSetFromAllLocales` to search in that language. ([512](https://github.com/SimformSolutionsPvtLtd/chatview/pull/512))
 * **Chat list menu:** on web and desktop, the menu closes itself. Remove `Navigator.pop` from your custom actions there, or it closes the screen. ([501](https://github.com/SimformSolutionsPvtLtd/chatview/pull/501))
 * **Swipe to see time:** the messages follow your finger, and `MessageTimeConfig.animationCurve` applies only when they snap back. ([467](https://github.com/SimformSolutionsPvtLtd/chatview/pull/467))
 * **Scroll notifications:** scrolling the messages now also notifies a `NotificationListener` above `ChatView`. ([477](https://github.com/SimformSolutionsPvtLtd/chatview/pull/477))
@@ -48,6 +49,7 @@
 * **Replies:** the title no longer reads "Replied by null", and sending an image closes the reply preview. ([475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475), [430](https://github.com/SimformSolutionsPvtLtd/chatview/pull/430))
 * **Long text and previews:** the reply preview and the editing header stay visible when the text field grows to several lines. On a short screen, or when a custom preview above a custom text field is tall, the previews scroll. ([515](https://github.com/SimformSolutionsPvtLtd/chatview/pull/515))
 * **Emojis:** `❤️`, flags and keycaps show without a bubble, like other emojis. ([474](https://github.com/SimformSolutionsPvtLtd/chatview/pull/474))
+* **Emoji search:** the search text is readable in dark-themed apps. ([512](https://github.com/SimformSolutionsPvtLtd/chatview/pull/512))
 * **Links:** link text follows the system font size, and can be selected when text selection is on. ([476](https://github.com/SimformSolutionsPvtLtd/chatview/pull/476))
 * **Reactions:** the pop-up stays open when the parent rebuilds and follows `maxWidth`. ([469](https://github.com/SimformSolutionsPvtLtd/chatview/pull/469), [475](https://github.com/SimformSolutionsPvtLtd/chatview/pull/475))
 * **Message list:** the loader no longer needs a `Scaffold`, and the Android back swipe no longer reveals message times. ([477](https://github.com/SimformSolutionsPvtLtd/chatview/pull/477))
@@ -60,7 +62,7 @@
 
 ### Dependencies
 
-* `audio_waveforms` 3.x, `cached_network_image` 4.x, `chatview_utils` 4.x and `emoji_picker_flutter` 5.x. Newer compatible versions are now allowed. ([488](https://github.com/SimformSolutionsPvtLtd/chatview/pull/488), [489](https://github.com/SimformSolutionsPvtLtd/chatview/pull/489), [492](https://github.com/SimformSolutionsPvtLtd/chatview/pull/492), [511](https://github.com/SimformSolutionsPvtLtd/chatview/pull/511))
+* `audio_waveforms` 3.x, `cached_network_image` 4.x, `chatview_utils` 4.x and `emoji_picker_flutter` 5.x. Newer compatible versions are now allowed. ([488](https://github.com/SimformSolutionsPvtLtd/chatview/pull/488), [489](https://github.com/SimformSolutionsPvtLtd/chatview/pull/489), [492](https://github.com/SimformSolutionsPvtLtd/chatview/pull/492), [511](https://github.com/SimformSolutionsPvtLtd/chatview/pull/511), [512](https://github.com/SimformSolutionsPvtLtd/chatview/pull/512))
 
 ## 3.1.0
 

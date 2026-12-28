@@ -1,8 +1,8 @@
-import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:chatview/chatview.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../values/colors.dart';
+import 'reply_message_content.dart';
 
 class ReplyMessageTile extends StatelessWidget {
   const ReplyMessageTile({
@@ -65,33 +65,11 @@ class ReplyMessageTile extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 2),
-            switch (reply.messageType) {
-              MessageType.voice => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.mic),
-                  const SizedBox(width: 4),
-                  if (reply.voiceMessageDuration != null)
-                    Text(
-                      reply.voiceMessageDuration!.toHHMMSS(),
-                      style: textStyle,
-                    ),
-                ],
-              ),
-              MessageType.image => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.photo, size: 20, color: Colors.grey.shade700),
-                  Text(PackageStrings.currentLocale.photo, style: textStyle),
-                ],
-              ),
-              MessageType.custom || MessageType.text => Text(
-                reply.message,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: textStyle,
-              ),
-            },
+            ReplyMessageContent(
+              replyMessage: reply,
+              style: textStyle,
+              maxLines: 1,
+            ),
           ],
         ),
       ),

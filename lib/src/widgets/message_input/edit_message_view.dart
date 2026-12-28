@@ -55,11 +55,7 @@ class EditMessageView extends StatelessWidget {
             color: messageInputConfig?.backgroundColor ?? Colors.white,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
           ),
-          padding: const EdgeInsets.only(
-            left: leftPadding,
-            right: leftPadding,
-            bottom: 48,
-          ),
+          padding: const EdgeInsets.only(left: leftPadding, right: leftPadding),
           child: Row(
             children: [
               Expanded(

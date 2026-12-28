@@ -51,6 +51,7 @@ class ChatUITextField extends StatefulWidget {
     required this.onRecordingComplete,
     required this.onImageSelected,
     required this.messageInputConfig,
+    this.joinsPreviewAbove = false,
     super.key,
   });
 
@@ -71,6 +72,10 @@ class ChatUITextField extends StatefulWidget {
 
   /// Provides callback when user select images from camera/gallery.
   final StringsCallBack onImageSelected;
+
+  /// Whether a preview sits right on top of the text field. Its top corners are
+  /// then square, so the chat background doesn't show between the two.
+  final bool joinsPreviewAbove;
 
   @override
   State<ChatUITextField> createState() => _ChatUITextFieldState();
@@ -238,12 +243,15 @@ class _ChatUITextFieldState extends State<ChatUITextField> {
   @override
   Widget build(BuildContext context) {
     final outlineBorder = _outLineBorder;
+    final borderRadius = textFieldConfig?.borderRadius ?? textFieldBorderRadius;
     return Container(
       padding:
           textFieldConfig?.padding ?? const EdgeInsets.symmetric(horizontal: 6),
       margin: textFieldConfig?.margin,
       decoration: BoxDecoration(
-        borderRadius: textFieldConfig?.borderRadius ?? textFieldBorderRadius,
+        borderRadius: widget.joinsPreviewAbove
+            ? borderRadius.copyWith(topLeft: Radius.zero, topRight: Radius.zero)
+            : borderRadius,
         color: _backgroundColor,
       ),
       child: ValueListenableBuilder<bool>(

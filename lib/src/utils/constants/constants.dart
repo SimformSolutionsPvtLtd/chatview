@@ -32,6 +32,19 @@ const String disappointedFace = '\u{1F625}';
 const String angryFace = '\u{1F621}';
 const String astonishedFace = '\u{1F632}';
 const String thumbsUp = '\u{1F44D}';
+
+/// The height the built-in text field keeps on a short screen: one line beside
+/// the send button.
+const double minTextFieldHeight = 48;
+
+/// The height kept for a custom text field on a short screen. It is more than
+/// [minTextFieldHeight], as a custom one usually has padding around it.
+const double minCustomTextFieldHeight = 72;
+
+/// A custom preview above the built-in text field may always be this tall, even
+/// if a short screen has less room and it has to scroll.
+const double minCustomPreviewMaxHeight = 160;
+
 const double bottomPadding1 = 10;
 const double bottomPadding2 = 22;
 const double bottomPadding3 = 12;

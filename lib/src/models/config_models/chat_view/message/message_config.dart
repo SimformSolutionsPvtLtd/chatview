@@ -32,6 +32,7 @@ class MessageConfig {
     this.customMessageBuilder,
     this.voiceMessageConfig,
     this.customMessageReplyViewBuilder,
+    this.isMessageEdited,
   });
 
   /// Provides configuration of image message appearance.
@@ -56,4 +57,15 @@ class MessageConfig {
   ///
   /// Default is `true`.
   final bool showReactionsOnCustomMessages;
+
+  /// Whether a text message shows the "Edited" label.
+  ///
+  /// Use it when your database marks edited messages in its own way. When null,
+  /// a message is edited if its [Message.editedAt] is set.
+  ///
+  /// A message that shows the label also starts a new message group.
+  ///
+  /// Called while the message list builds, so keep it fast and decide only from
+  /// the given message.
+  final IsMessageEditedCallback? isMessageEdited;
 }

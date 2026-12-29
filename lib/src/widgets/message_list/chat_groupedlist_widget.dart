@@ -329,23 +329,23 @@ class _ChatGroupedListWidgetState extends State<ChatGroupedListWidget> {
                             //    it from the current message below).
                             // The connection below the edited message is preserved so
                             // messages sent after it stay grouped with it.
-                            final prevMessage = newIndex > 0
-                                ? messages[newIndex - 1]
-                                : null;
+                            final messageConfig = chatListConfig.messageConfig;
                             final isLastInGroup =
                                 newIndex == 0 ||
                                 !_isSameGroup(
                                   message,
                                   messages[newIndex - 1],
                                 ) ||
-                                (prevMessage?.updatedAt != null);
+                                messageConfig.showsEditedLabel(
+                                  messages[newIndex - 1],
+                                );
                             final isFirstInGroup =
                                 newIndex == messages.length - 1 ||
                                 !_isSameGroup(
                                   message,
                                   messages[newIndex + 1],
                                 ) ||
-                                message.updatedAt != null;
+                                messageConfig.showsEditedLabel(message);
 
                             // Key on the id (not on the position) so the list
                             // can find the bubble again after items move.

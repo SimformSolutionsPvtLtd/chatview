@@ -109,7 +109,8 @@ typedef ChatBubbleLongPressCallback = void Function(
 
 /// Callback invoked when the user confirms an edit.
 /// [message] is the original message before editing.
-/// [updatedMessage] is the updated message object with new content.
+/// [updatedMessage] is a copy with the new content and `editedAt` set. Its
+/// `updatedAt` is not changed.
 typedef EditMessageCallback = void Function(
   Message message,
   Message updatedMessage,
@@ -181,6 +182,7 @@ typedef PaginationScrollUpdateResult = ({
   ChatPaginationDirection? direction,
   Message? message,
 });
+typedef IsMessageEditedCallback = bool Function(Message message);
 typedef MessageStatusIconEnableCallback = bool Function(Message message);
 typedef MessageStatusColorResolver = Color Function(MessageStatus status);
 typedef MessageStatusIconResolver = IconData Function(MessageStatus status);

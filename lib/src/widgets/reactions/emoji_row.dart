@@ -77,6 +77,9 @@ class EmojiRow extends StatelessWidget {
 
   void _showBottomSheet(BuildContext context) => showModalBottomSheet<void>(
     context: context,
+    // Lets the sheet move above the keyboard.
+    isScrollControlled: true,
+    useSafeArea: true,
     builder: (newContext) => EmojiPickerWidget(
       emojiPickerSheetConfig: context.chatListConfig.emojiPickerSheetConfig,
       onSelected: (emoji) {

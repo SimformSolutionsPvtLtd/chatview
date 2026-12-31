@@ -213,7 +213,7 @@ class ChatView extends StatefulWidget {
   State<ChatView> createState() => _ChatViewState();
 }
 
-class _ChatViewState extends State<ChatView> {
+class _ChatViewState extends State<ChatView> with WidgetsBindingObserver {
   ChatController get chatController => widget.chatController;
 
   ChatBackgroundConfig get chatBackgroundConfig => widget.chatBackgroundConfig;
@@ -229,10 +229,12 @@ class _ChatViewState extends State<ChatView> {
   final _editor = MessageEditorController();
   final ValueNotifier<bool> _showPopUp = ValueNotifier(false);
   final GlobalKey<ReactionPopupState> _reactionPopupKey = GlobalKey();
+  Size? _viewSize;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     setLocaleMessages('en', ReceiptsCustomMessages());
   }
 
@@ -242,6 +244,19 @@ class _ChatViewState extends State<ChatView> {
     // Before the children build, so they read the strings of the app's
     // locale.
     PackageStrings.followAppLocale(Localizations.maybeLocaleOf(context));
+    _viewSize ??= View.of(context).physicalSize;
+  }
+
+  // Closes the reaction pop-up and reply bar on rotation, as the pop-up would
+  // stay at the message's old position. The keyboard does not change the size.
+  @override
+  void didChangeMetrics() {
+    final size = View.of(context).physicalSize;
+    if (size == _viewSize) return;
+    _viewSize = size;
+    if (!_showPopUp.value) return;
+    _showPopUp.value = false;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
   }
 
   @override
@@ -482,6 +497,7 @@ class _ChatViewState extends State<ChatView> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _editor.dispose();
     _showPopUp.dispose();
     super.dispose();

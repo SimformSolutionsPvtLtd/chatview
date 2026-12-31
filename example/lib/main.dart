@@ -634,6 +634,15 @@ class _ExampleOneChatScreenState extends State<ExampleOneChatScreen> {
             ),
             voiceRecordingConfig: VoiceRecordingConfig(
               recorderIconColor: _theme.iconColor,
+              onPermissionDenied: () => ScaffoldMessenger.of(context)
+                ..clearSnackBars()
+                ..showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'Allow the microphone in Settings to record.',
+                    ),
+                  ),
+                ),
               waveStyle: WaveStyle(
                 extendWaveform: true,
                 showMiddleLine: false,

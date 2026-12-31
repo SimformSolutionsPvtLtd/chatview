@@ -29,6 +29,8 @@
 /// Only these exact glyphs count as emoji. Skin-tone variants, most joined
 /// (ZWJ) sequences such as families, and emoji newer than the set are not
 /// known, so a message made of them stays inside the bubble.
+// TODO: Show skin-tone (👋🏼) and newer (🫶) emojis without a bubble too, by
+//  replacing this set with a RegExp on the Unicode emoji properties.
 abstract final class EmojiData {
   /// Removes the emoji variation selector (U+FE0F) from [text].
   static String stripVariationSelector(String text) =>

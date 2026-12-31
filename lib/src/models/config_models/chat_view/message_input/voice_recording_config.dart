@@ -39,6 +39,7 @@ class VoiceRecordingConfig {
     this.recorderIconColor,
     this.stopIcon,
     this.cancelRecordConfig,
+    this.onPermissionDenied,
   });
 
   /// Applies styles to waveform.
@@ -74,4 +75,11 @@ class VoiceRecordingConfig {
 
   /// The button that cancels a recording. Shown only when set.
   final CancelRecordConfig? cancelRecordConfig;
+
+  /// Called each time the user taps the microphone and the microphone
+  /// permission is denied, so nothing is recorded.
+  ///
+  /// The system may not ask for the permission again, so use this to point the
+  /// user to the app's settings.
+  final VoidCallback? onPermissionDenied;
 }

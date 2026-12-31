@@ -14,6 +14,8 @@
 ### Behaviour changes to check
 
 * **Unsend and Edit:** Unsend shows only when `onUnsendTap` is set, and Edit only when `onEditTap` is set. ([481](https://github.com/SimformSolutionsPvtLtd/chatview/pull/481))
+* **Edited label:** it shows only when `Message.editedAt` is set, and no longer for `updatedAt`, which also changes for other updates, such as reactions. If you create edited messages yourself, set `editedAt` on them, or use `MessageConfig.isMessageEdited`. Only messages that show the label start a new message group now, so other messages with `updatedAt` set stay in their group. ([516](https://github.com/SimformSolutionsPvtLtd/chatview/pull/516))
+* **`updatedAt` on edit:** the updated message passed to `onEditTap` has `editedAt` set, and its `updatedAt` no longer changes. Set `updatedAt` yourself if you use it. ([516](https://github.com/SimformSolutionsPvtLtd/chatview/pull/516))
 * **Locale:** a locale you added is now used when it matches the app's locale, such as `pt` or `pt-BR`. Call `PackageStrings.setLocale` to choose one yourself. ([502](https://github.com/SimformSolutionsPvtLtd/chatview/pull/502))
 * **Reply preview:** `replyMessageBuilder` now also shows above a custom text field. ([428](https://github.com/SimformSolutionsPvtLtd/chatview/pull/428))
 * **Preview spacing:** reply and image previews now sit above the built-in text field instead of partly behind it. Remove any bottom margin, padding or extra `SelectedImagesConfig.height` you added to clear it, or an empty gap shows. ([515](https://github.com/SimformSolutionsPvtLtd/chatview/pull/515))
@@ -34,6 +36,7 @@
 ### Added
 
 * Voice messages on macOS. ([495](https://github.com/SimformSolutionsPvtLtd/chatview/pull/495))
+* `MessageConfig.isMessageEdited` to decide which messages show the *Edited* label, for databases that mark edits in their own way. ([516](https://github.com/SimformSolutionsPvtLtd/chatview/pull/516))
 * `ReceiptsConfig.sendingAnimationType` and `sendingIndicatorColor` to choose how a message changes from sending to sent. ([455](https://github.com/SimformSolutionsPvtLtd/chatview/pull/455))
 * `ImageMessageConfig.fit` and `errorBuilder`. ([454](https://github.com/SimformSolutionsPvtLtd/chatview/pull/454), [457](https://github.com/SimformSolutionsPvtLtd/chatview/pull/457))
 * `ChatView.handleImageSelection` to add images from your own camera or gallery button. Use it instead of your own send call, or the image is sent twice. ([430](https://github.com/SimformSolutionsPvtLtd/chatview/pull/430))

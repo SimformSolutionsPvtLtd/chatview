@@ -238,7 +238,7 @@ class _SendMessageWidgetState extends State<SendMessageWidget> {
           editingMessage,
           editingMessage.copyWith(
             message: messageText,
-            updatedAt: DateTime.now(),
+            editedAt: DateTime.now(),
           ),
         );
       }

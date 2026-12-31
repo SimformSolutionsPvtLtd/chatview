@@ -50,7 +50,8 @@ For a live web demo, visit [Chat View Example](https://simformsolutionspvtltd.gi
 |------------------|-----------------------------------------------------------------------|
 | `>=2.4.1 <3.0.0` | `0.0.1`                                                               |
 | `3.0.0`          | `3.0.0`                                                               |
-| `>= 3.1.0`       | Not supported yet                                                     |
+| `>=3.1.0 <4.0.0` | Not supported                                                         |
+| `>=4.0.0 <5.0.0` | `4.0.0`                                                               |
 
 ## Compatible Message Types
 
@@ -939,7 +940,7 @@ ChatView supports editing previously sent text messages, similar to WhatsApp and
 3. The original text is pre-filled into the input field with an *Editing* indicator above it.
 4. Modify the text and press Send.
 5. Your `onEditTap` callback is called with the **original `Message`** (`oldMessage`) and the **updated `Message`** (`newMessage`).
-6. Messages that have been edited display a subtle _Edited_ label below the bubble.
+6. Messages with `Message.editedAt` set display a subtle _Edited_ label above the bubble. The updated message already has it set, so save it with the message to keep the label. Its `updatedAt` is not changed.
 
 ### Basic Integration
 
@@ -955,6 +956,25 @@ ChatView(
 )
 ```
 
+
+### Custom Edited Check
+
+By default, a text message shows the _Edited_ label when `Message.editedAt` is set. If your database
+marks edited messages in its own way, decide it yourself with `MessageConfig.isMessageEdited`:
+
+```dart
+ChatView(
+  // ...
+  messageConfig: MessageConfig(
+    // For example, when your backend sets updatedAt only for edits. ChatView
+    // sets editedAt when the user edits a message.
+    isMessageEdited: (message) =>
+        message.editedAt != null || message.updatedAt != null,
+  ),
+)
+```
+
+Return `false` for every message to hide the label. Edited messages then also stay in their group.
 
 ## Text Selection Config
 
@@ -1597,6 +1617,47 @@ ChatView(
     },
   ),
 )
+```
+
+### Edited label uses `editedAt`
+
+The *Edited* label used to show on text messages with `Message.updatedAt` set, which also changes for
+other updates, such as reactions. It now shows only when `Message.editedAt` is set.
+
+A message that shows the *Edited* label also starts a new message group. Before, any message with
+`updatedAt` set started one, even an image or a message that only got a reaction. Now those messages
+stay in their group.
+
+The updated message passed to `ChatView.onEditTap` now has `editedAt` set, and its `updatedAt` is no
+longer changed. If you use `updatedAt`, for example to sync messages, set it yourself in `onEditTap`.
+
+If you build messages yourself, for example from your backend, set `editedAt` on the edited ones to
+keep the label:
+
+```dart
+// Before
+Message(
+  // ...
+  updatedAt: editTime,
+)
+
+// After
+Message(
+  // ...
+  editedAt: editTime,
+)
+```
+
+Version 3.x did not set `editedAt` when a user edited a message, only `updatedAt`. If your database
+has messages that were edited in 3.x, they no longer show the label after you upgrade. To keep it,
+set `editedAt` on those messages in your database, or keep the old check for text messages with
+`MessageConfig.isMessageEdited`:
+
+```dart
+messageConfig: MessageConfig(
+  isMessageEdited: (message) =>
+      message.editedAt != null || message.updatedAt != null,
+),
 ```
 
 ### Locale follows the app

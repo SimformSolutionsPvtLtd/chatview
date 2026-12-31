@@ -32,6 +32,7 @@ import '../inherited_widgets/configurations_inherited_widgets.dart';
 import '../inherited_widgets/suggestions_config_inherited_widget.dart';
 import '../models/config_models/chat_list/typing_status_config.dart';
 import '../models/config_models/chat_view/bubble/chat_bubble_config.dart';
+import '../models/config_models/chat_view/message/message_config.dart';
 import '../models/config_models/chat_view/message_list/chat_background_config.dart';
 import '../models/config_models/chat_view/message_input/reply_suggestions_config.dart';
 import '../utils/constants/constants.dart';
@@ -532,6 +533,13 @@ extension MessageStatusExtension on MessageStatus {
     MessageStatus.undelivered => Colors.red,
     MessageStatus.delivered || MessageStatus.pending => Colors.grey,
   };
+}
+
+extension MessageEditedExtension on MessageConfig? {
+  /// Whether [message] shows the "Edited" label. Only text messages do.
+  bool showsEditedLabel(Message message) =>
+      message.messageType.isText &&
+      (this?.isMessageEdited?.call(message) ?? message.editedAt != null);
 }
 
 extension MessageUrls on Message {

@@ -23,6 +23,7 @@
 import 'package:chatview_utils/chatview_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../extensions/extensions.dart';
 import '../../inherited_widgets/configurations_inherited_widgets.dart';
 import '../../models/config_models/chat_view/chat_view_features.dart';
 import '../../models/config_models/chat_view/bubble/receipts_config.dart';
@@ -146,7 +147,7 @@ class MessagesWidgetColumn extends StatelessWidget {
                 config: repliedMessageConfig,
                 onTap: () => onReplyTap?.call(replyMessage.messageId),
               ),
-        if (message.updatedAt != null && message.messageType.isText)
+        if (chatListConfig.messageConfig.showsEditedLabel(message))
           Padding(
             padding: EdgeInsets.only(
               left: isMessageBySender ? 0 : horizontalPadding,

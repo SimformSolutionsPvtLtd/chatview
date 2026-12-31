@@ -43,9 +43,7 @@ Future<void> _mount(
           chatController: controller,
           chatViewState: ChatViewState.hasMessages,
           messageConfig: messageConfig,
-          features: const ChatViewFeatures(
-            enableTextField: false,
-          ),
+          features: const ChatViewFeatures(enableTextField: false),
         ),
       ),
     ),
@@ -107,9 +105,7 @@ void main() {
       tester,
       [_message('1', '😀😀', MessageType.text)],
       messageConfig: const MessageConfig(
-        emojiMessageConfig: EmojiMessageConfig(
-          maxOutSideBubbleEmojis: 1,
-        ),
+        emojiMessageConfig: EmojiMessageConfig(maxOutSideBubbleEmojis: 1),
       ),
     );
 

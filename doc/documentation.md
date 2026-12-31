@@ -1675,6 +1675,24 @@ ChatView(
 )
 ```
 
+### Emoji search in other languages
+
+ChatView now uses `emoji_picker_flutter` 5, which searches emojis in English unless you choose
+another emoji set. If you set `Config.locale` to another language, also set `emojiSet`:
+
+```dart
+ChatView(
+  // ...
+  emojiPickerSheetConfig: const Config(
+    locale: Locale('es'),
+    emojiSet: getEmojiSetFromAllLocales,
+  ),
+  // ...
+)
+```
+
+`getEmojiSetFromAllLocales` adds the emoji names of every language to your app, about 2 MB.
+
 ### Voice messages on macOS
 
 The microphone button now also shows in macOS apps. If your app runs on macOS, add the microphone

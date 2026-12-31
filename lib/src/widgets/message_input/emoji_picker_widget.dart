@@ -21,12 +21,6 @@
  */
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
-// TODO: Remove once emoji_picker_flutter releases its material_ui migration
-// (https://github.com/Fintasys/emoji_picker_flutter/pull/278, unreleased).
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart'
-    as framework
-    show DefaultMaterialLocalizations, MaterialLocalizations;
 import 'package:material_ui/material_ui.dart';
 
 import '../../extensions/extensions.dart';
@@ -73,45 +67,33 @@ class EmojiPickerWidget extends StatelessWidget {
             ),
           ),
           Expanded(
-            // emoji_picker_flutter 4.5.4 builds framework Material widgets,
-            // which need the framework's MaterialLocalizations. A material_ui
-            // MaterialApp only provides its own, so add the framework default
-            // when it is missing, without shadowing an app's own translations.
-            child: Localizations.override(
-              context: context,
-              delegates:
-                  Localizations.of<framework.MaterialLocalizations>(
-                        context,
-                        framework.MaterialLocalizations,
-                      ) ==
-                      null
-                  ? const [framework.DefaultMaterialLocalizations.delegate]
-                  : null,
-              child: EmojiPicker(
-                onEmojiSelected: (category, emoji) => onSelected(emoji.emoji),
-                config:
-                    emojiPickerSheetConfig ??
-                    Config(
-                      emojiViewConfig: EmojiViewConfig(
-                        columns: 7,
-                        emojiSizeMax:
-                            32 *
-                            (defaultTargetPlatform.isNativeIOS ? 1.30 : 1.0),
-                        backgroundColor: Colors.white,
-                      ),
-                      searchViewConfig: const SearchViewConfig(
-                        buttonIconColor: Colors.black,
-                      ),
-                      categoryViewConfig: const CategoryViewConfig(
-                        recentTabBehavior: RecentTabBehavior.NONE,
-                      ),
-                      bottomActionBarConfig: const BottomActionBarConfig(
-                        backgroundColor: Colors.white,
-                        buttonIconColor: Colors.black,
-                        buttonColor: Colors.white,
-                      ),
+            child: EmojiPicker(
+              onEmojiSelected: (category, emoji) => onSelected(emoji.emoji),
+              config:
+                  emojiPickerSheetConfig ??
+                  Config(
+                    emojiViewConfig: EmojiViewConfig(
+                      columns: 7,
+                      emojiSizeMax:
+                          32 * (defaultTargetPlatform.isNativeIOS ? 1.30 : 1.0),
+                      backgroundColor: Colors.white,
                     ),
-              ),
+                    searchViewConfig: const SearchViewConfig(
+                      buttonIconColor: Colors.black,
+                      // The search bar is light in every theme, so its text
+                      // can't take the app theme's colors.
+                      inputTextStyle: TextStyle(color: Colors.black),
+                      hintTextStyle: TextStyle(color: Color(0xFF616161)),
+                    ),
+                    categoryViewConfig: const CategoryViewConfig(
+                      recentTabBehavior: RecentTabBehavior.NONE,
+                    ),
+                    bottomActionBarConfig: const BottomActionBarConfig(
+                      backgroundColor: Colors.white,
+                      buttonIconColor: Colors.black,
+                      buttonColor: Colors.white,
+                    ),
+                  ),
             ),
           ),
         ],
